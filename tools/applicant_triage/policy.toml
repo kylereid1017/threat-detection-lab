@@ -1,0 +1,60 @@
+# Applicant Triage Policy Configuration
+# Controls deterministic thresholds, overrides, graph limits, and family caps.
+
+[thresholds]
+auto_critical_min_score = 70
+# Require >=2 independent signal families so single-family or noisy infra cannot solo auto-critical.
+auto_critical_min_families = 2
+lean_critical_min_score = 35
+auto_time_waster_min_score = 40
+auto_safe_max_score = 0
+
+[overrides]
+# Late-stage candidates with any risk hit require human review rather than silent auto-triage.
+escalate_possible_hire_on_any_risk = true
+escalate_possible_hire_on_coverage_gap = false
+# Unverified coverage (e.g., foreign or non-US NANP phone) routes to PASS_UNVERIFIED / ABSTAIN_COVERAGE_GAP.
+require_full_coverage_for_auto_safe = true
+
+[graph]
+# Suppress shared-infra nodes above this batch degree to avoid campus NAT / public VPN supernode clustering.
+supernode_max_degree = 5
+# Max differing bits (out of 64) for near-duplicate template variants (baseline: 4-word header swap = 6 bits; distinct same-role backend = 22 bits; tune in Phase 4).
+simhash_max_hamming = 8
+# Skip SimHash below this token count so blank or failed-parse stub resumes cannot collide.
+simhash_min_tokens = 25
+# Same candidate_id applying across >= N distinct reqs triggers non-malicious TIME_WASTER.
+mass_apply_min_reqs = 5
+high_specificity_pivots = ["phone", "email", "linkedin_url", "resume_simhash", "pdf_fingerprint"]
+low_specificity_pivots = ["ip_address", "asn", "vpn_exit", "email_domain_generic"]
+
+[family_weight_caps]
+# Per-family caps stop correlated sub-checks in one domain from compounding into false AUTO_CRITICALs.
+network = 30
+telecom = 45
+email_domain = 35
+identity_doc = 45
+cross_batch_graph = 50
+opportunistic_osint = 35
+# Upstream rollups (e.g., multiple_suspicious_signals) are kept for auditability without double-counting.
+upstream_context = 0
+
+[weights]
+known_bad_phone = 45
+known_bad_email = 45
+known_bad_ip = 20
+burner_carrier = 35
+landline_geo_mismatch = 20
+throwaway_domain = 30
+astrill_vpn = 20
+multi_vpn = 15
+tor_exit = 25
+shared_30d_high_spec = 40
+shared_30d_ip_only = 10
+seed_ioc_high_spec = 50
+batch_high_spec_overlap = 40
+batch_simhash_overlap = 40
+batch_ip_overlap = 10
+seed_ioc_2hop = 35
+seed_ioc_ip_only = 15
+mass_apply_time_waster = 40

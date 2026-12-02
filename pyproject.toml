@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "threat-detection-lab"
+version = "0.2.0"
+description = "Public-safe, empirically grounded detection engineering, MCP runtime provenance, and security ML evaluation lab."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Kyle Reid" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "yara-python==4.5.4",
+    "pySigma==1.5.0",
+    "pyparsing==3.3.2",
+    "pySigma-backend-splunk==2.1.0",
+    "pySigma-backend-elasticsearch==2.1.1",
+    "pySigma-backend-crowdstrike==3.0.0",
+    "pySigma-backend-sqlite==1.2.4",
+    "coverage>=7.0.0",
+    "python-evtx==0.8.1",
+]
+
+[project.scripts]
+ghostwire = "tools.ghostwire.cli:main"
+agent-exposure-review = "tools.agent_graph.exposure_review:main"
+sigma-brittleness = "tools.brittleness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*"]

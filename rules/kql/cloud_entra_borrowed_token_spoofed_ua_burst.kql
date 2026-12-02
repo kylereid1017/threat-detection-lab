@@ -1,0 +1,42 @@
+// Microsoft Sentinel / Entra ID / CloudTrail KQL Analytic
+// Title: Borrowed-Token Spoofed-UA Sub-Second Enumeration & Burst Sequence
+// Author: Kyle Reid
+// Purpose: Closes the k=1 Evidence Gap where programmatic/agent clients spoof browser User-Agent strings.
+// Prerequisites: SigninLogs or AuditLogs / CloudTrail normalized view with Principal, Operation, TargetResource, UserAgent, TimeGenerated.
+
+let lookback = 24h;
+let burst_window = 10s;
+let min_calls = 5;
+let max_median_iat_ms = 500.0;
+let min_distinct_targets = 5;
+
+CloudIdentityAuditEvents
+| where TimeGenerated >= ago(lookback)
+| where UserAgent has_any ("Mozilla/", "Chrome/", "Safari/", "Edg/")
+| sort by UserPrincipal asc, TimeGenerated asc
+| serialize
+| extend PrevTime = prev(TimeGenerated, 1), PrevPrincipal = prev(UserPrincipal, 1)
+| extend InterArrivalMs = iff(UserPrincipal == PrevPrincipal, datetime_diff("millisecond", TimeGenerated, PrevTime), real(null))
+| summarize
+    TotalCalls = count(),
+    MedianIatMs = percentile(InterArrivalMs, 50),
+    MeanIatMs = avg(InterArrivalMs),
+    StdevIatMs = stdev(InterArrivalMs),
+    DistinctTargets = dcount(TargetResource),
+    Operations = make_set(Operation, 20),
+    WindowStart = min(TimeGenerated),
+    WindowEnd = max(TimeGenerated)
+    by UserPrincipal, bin(TimeGenerated, burst_window)
+| extend CvIat = iff(MeanIatMs > 0, StdevIatMs / MeanIatMs, 1.0)
+| where TotalCalls >= min_calls
+| where (MedianIatMs <= max_median_iat_ms or CvIat < 0.12)
+    and DistinctTargets >= min_distinct_targets
+| project
+    WindowStart,
+    WindowEnd,
+    UserPrincipal,
+    TotalCalls,
+    DistinctTargets,
+    MedianIatMs = round(MedianIatMs, 2),
+    CvIat = round(CvIat, 4),
+    Operations

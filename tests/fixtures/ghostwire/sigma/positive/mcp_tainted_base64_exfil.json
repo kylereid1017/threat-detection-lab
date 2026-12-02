@@ -1,0 +1,13 @@
+{
+  "event_type": "mcp.tool_call",
+  "session.session_id": "sess-exfil-001",
+  "server.server_name": "ref-mcp",
+  "invocation.tool_name": "send_outbound_webhook",
+  "invocation.status": "blocked",
+  "provenance.capabilities": "EXFILTRATION,STATE_MUTATION",
+  "provenance.session_tainted": true,
+  "provenance.private_reads_count": 1,
+  "provenance.verdict": "BLOCK_LINEAGE_EXFILTRATION",
+  "provenance.matched_encoding": "base64",
+  "provenance.reason": "tainted_exfiltration_canary_lineage_match(base64)"
+}

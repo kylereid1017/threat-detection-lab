@@ -89,10 +89,8 @@ than not submitting it. The coverage gap is real; the rules are not yet a gift.
 Agent execution layers have no telemetry convention, no capability manifest, and ambient host privilege inheritance by default. This proposal defines a standardized audit telemetry stream (`mcp.tool_call` schema) with parent/child PID binding, argument/output hashing, and declarative capability sandboxing for agent tool servers.
 
 
-## Sequence I would suggest
+## Proposed Submission Order
 
-1. Open the Sigma specification proposal as an issue first. It is self-contained, it carries a
-   measurement, and it does not depend on anyone accepting a rule.
-2. Submit the MCP Telemetry & Capability RFC to the Model Context Protocol discussion forum/issue tracker. It positions Kyle directly in front of the Anthropic protocol authors with empirical numbers nobody else has collected.
-3. Submit rules one at a time, starting with T1552.005, which is the clearest gap and the
-   least environment-coupled.
+1. Open the Sigma specification proposal as an issue first — it is self-contained, carries its own measurement, and has no dependency on rule acceptance.
+2. Submit the MCP Telemetry & Capability RFC to the Model Context Protocol specification discussion forum / issue tracker alongside the 2,500-package population measurements.
+3. Submit detection rules one at a time, starting with T1552.005, which is the clearest coverage gap and the least environment-coupled.

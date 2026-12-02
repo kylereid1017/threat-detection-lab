@@ -1,90 +1,515 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Threat Detection Lab — interactive artifacts</title>
+<title>Threat Detection Lab — Empirical Security Research &amp; Interactive Workbenches</title>
+<link rel="stylesheet" href="docs/assets/lab-shell.css">
 <style>
-  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: #0b0f17; color: #e5e7eb;
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    line-height: 1.6;
+    margin: 0;
+    background: #0d0e10;
+    color: #f0ede6;
+    font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
   }
-  main { max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; }
-  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
-  .tag { color: #9ca3af; font-size: 15px; margin: 0 0 32px; }
-  .card {
-    display: block; border: 1px solid #1f2937; background: #111827;
-    border-radius: 12px; padding: 20px 22px; margin: 0 0 16px;
-    text-decoration: none; color: inherit;
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px 72px;
   }
-  .card:hover { border-color: #374151; background: #131c2e; }
-  .card h2 { font-size: 17px; margin: 0 0 6px; }
-  .card p { margin: 0; color: #9ca3af; font-size: 14.5px; }
-  .pill {
-    display: inline-block; border: 1px solid #374151; color: #9ca3af;
-    border-radius: 999px; font-size: 12px; padding: 1px 10px;
-    margin-left: 8px; vertical-align: 2px;
+
+  /* Asymmetric Masthead */
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+    gap: 24px;
+    padding: 18px 0 28px;
+    border-bottom: 1px solid #26282e;
+    margin-bottom: 32px;
+    align-items: end;
   }
-  .meta { margin-top: 36px; padding-top: 20px; border-top: 1px solid #1f2937; color: #9ca3af; font-size: 14px; }
-  a { color: #7dd3fc; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #d94f30;
+    margin-bottom: 10px;
+  }
+  .masthead h1 {
+    font-size: clamp(32px, 4.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+    color: #f0ede6;
+  }
+  .masthead .dek {
+    margin: 0;
+    font-size: 15.5px;
+    color: #9c9b97;
+    max-width: 62ch;
+    line-height: 1.55;
+  }
+
+  /* Lab Telemetry Readout Box */
+  .readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #26282e;
+    background: #131417;
+  }
+  .readout-cell {
+    padding: 12px 14px;
+    border-right: 1px solid #26282e;
+    border-bottom: 1px solid #26282e;
+  }
+  .readout-cell:nth-child(2n) { border-right: none; }
+  .readout-cell:nth-child(n+3) { border-bottom: none; }
+  .readout-num {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0ede6;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  .readout-num.signal { color: #d94f30; }
+  .readout-num.pine { color: #2a9d74; }
+  .readout-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9c9b97;
+    margin-top: 3px;
+  }
+
+  /* Section Headings */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin: 0 0 16px;
+    border-bottom: 1px solid #26282e;
+  }
+  .sec-title {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #f0ede6;
+  }
+  .sec-title .idx { color: #d94f30; margin-right: 6px; }
+  .sec-note {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #686865;
+  }
+
+  /* Flagship 3-Column Instrument Grid */
+  .flagship-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .inst-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #131417;
+    border: 1px solid #26282e;
+    border-top: 2px solid #d94f30;
+    padding: 18px 18px 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .inst-card.pine { border-top-color: #2a9d74; }
+  .inst-card:hover {
+    background: #1a1c20;
+    border-color: #4b4f5c;
+    border-top-color: #e86243;
+  }
+  .inst-card.pine:hover { border-top-color: #2a9d74; }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9c9b97;
+    margin-bottom: 10px;
+  }
+  .code-id { color: #d94f30; font-weight: 700; }
+  .inst-card.pine .code-id { color: #2a9d74; }
+  .tag-chip {
+    padding: 2px 6px;
+    border: 1px solid #363942;
+    background: #0d0e10;
+    color: #c5bfb4;
+    font-size: 10px;
+  }
+  .inst-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    color: #f0ede6;
+  }
+  .inst-card p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: #9c9b97;
+    line-height: 1.5;
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 11px;
+    border-top: 1px solid #26282e;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-pill { color: #c5bfb4; }
+  .go-cue { color: #e86243; font-weight: 700; white-space: nowrap; }
+  .inst-card.pine .go-cue { color: #2a9d74; }
+
+  /* Section 02: Analyzers & Detection Harnesses */
+  .harness-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .harness-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #131417;
+    border: 1px solid #26282e;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .harness-card:hover {
+    background: #1a1c20;
+    border-color: #4b4f5c;
+  }
+  .harness-card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 7px;
+    color: #f0ede6;
+    line-height: 1.3;
+  }
+  .harness-card p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #9c9b97;
+    line-height: 1.5;
+  }
+
+  /* Section 03: Briefs & Strategic Cables Ledger */
+  .ledger {
+    border: 1px solid #26282e;
+    background: #131417;
+    margin-bottom: 32px;
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 12px 18px;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1px solid #26282e;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.15s ease;
+  }
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-row:hover { background: #1a1c20; }
+  .ledger-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #d49a3a;
+    letter-spacing: 0.06em;
+  }
+  .ledger-body h3 {
+    margin: 0 0 3px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f0ede6;
+  }
+  .ledger-body p {
+    margin: 0;
+    font-size: 13px;
+    color: #9c9b97;
+  }
+  .ledger-metric {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #c5bfb4;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-metric span {
+    display: block;
+    color: #e86243;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .archive-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 11px 16px;
+    background: #131417;
+    border: 1px solid #26282e;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #9c9b97;
+    margin-bottom: 32px;
+  }
+  .archive-strip a {
+    color: #c5bfb4;
+    text-decoration: underline;
+    text-decoration-color: #363942;
+  }
+  .archive-strip a:hover { color: #e86243; }
+
+  .meta {
+    padding-top: 20px;
+    border-top: 1px solid #26282e;
+    color: #9c9b97;
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .meta p { margin: 0; max-width: 72ch; }
+  .meta a { color: #e86243; font-family: var(--mono); font-size: 12px; }
+
+  @media (max-width: 960px) {
+    .masthead { grid-template-columns: 1fr; }
+    .flagship-grid, .harness-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .ledger-row { grid-template-columns: 1fr; gap: 6px; }
+    .ledger-metric { text-align: left; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Threat Detection Lab</h1>
-  <p class="tag">Interactive artifacts. Static, self-contained pages — no external scripts, no runtime fetches.</p>
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Empirical Threat Research // Offline Static Artifacts</div>
+      <h1>Threat Detection Lab</h1>
+      <p class="dek">
+        Self-contained interactive workbenches and pre-registered empirical briefs spanning AI agent runtime security,
+        cross-seam PhaaS attribution, multimodal link triage, static malware reverse engineering, and detection-boundary modeling.
+      </p>
+    </div>
+    <div class="readout" aria-label="Lab telemetry summary">
+      <div class="readout-cell">
+        <div class="readout-num signal">09</div>
+        <div class="readout-lbl">Active Artifacts</div>
+      </div>
+      <div class="readout-cell">
+        <div class="readout-num pine">689</div>
+        <div class="readout-lbl">Passing Tests</div>
+      </div>
+      <div class="readout-cell">
+        <div class="readout-num">0</div>
+        <div class="readout-lbl">External CDN Calls</div>
+      </div>
+      <div class="readout-cell">
+        <div class="readout-num">100%</div>
+        <div class="readout-lbl">Client-Side Portable</div>
+      </div>
+    </div>
+  </header>
 
-  <a class="card" href="docs/research/agent-capability-composition.html">
-    <h2>Agent Exposure Review — capability composition analyzer <span class="pill">flagship</span></h2>
-    <p>&ldquo;What changes if I add this tool to my agent?&rdquo; Paste an agent configuration and see the capability
-    graph, the minimal exfiltration closures, and which removal actually breaks every chain. The taxonomy is
-    evaluated over 336 real public configurations, and every finding states its evidence.</p>
-  </a>
+  <section aria-labelledby="sec-flagship">
+    <div class="sec-head">
+      <div id="sec-flagship" class="sec-title"><span class="idx">01 //</span>Flagship Interactive Workbenches</div>
+      <div class="sec-note">LIVE CLIENT-SIDE EXECUTION &amp; PROVENANCE</div>
+    </div>
+    <div class="flagship-grid">
+      <a class="inst-card" href="docs/research/agent-capability-composition.html">
+        <div>
+          <div class="card-meta"><span class="code-id">A-01 // GRAPH</span><span class="tag-chip">FLAGSHIP</span></div>
+          <h2>Agent Exposure Review</h2>
+          <p>Paste an <code>mcpServers</code> configuration to inspect its capability graph, minimal exfiltration closures, and which single tool removal breaks every 3-leg chain.</p>
+        </div>
+        <div class="card-foot">
+          <span class="stat-pill">336 configs &middot; 80 closed</span>
+          <span class="go-cue">OPEN &rarr;</span>
+        </div>
+      </a>
 
-  <a class="card" href="docs/research/eg2-url-benchmark/brief.html">
-    <h2>Seeing the Page Behind the Link — multimodal &amp; OCR link triage benchmark <span class="pill">new</span></h2>
-    <p>Pre-registered evaluation across 1,995 phishing and legitimate pages (Phishpedia &amp; 2026 screenshot corpus):
-    reading the rendered page lifts trusted-host phishing recall from 37.5% (link-only) to 91.0% (page OCR) and
-    99.0% (EmbeddingGemma-2 multimodal), while cutting false alarms in half. 28 registered criteria (22 PASS / 6 MISS).</p>
-  </a>
+      <a class="inst-card pine" href="docs/research/ghostwire-runtime-workbench.html">
+        <div>
+          <div class="card-meta"><span class="code-id">A-02 // RUNTIME</span><span class="tag-chip">MCP PROXY</span></div>
+          <h2>GhostWire Runtime Proxy</h2>
+          <p>Step through intercepted <code>stdio</code> JSON-RPC 2.0 frames, dual-lattice taint tracking, multi-encoding canary lineage, and spoofed-UA cloud cadence attribution.</p>
+        </div>
+        <div class="card-foot">
+          <span class="stat-pill">n=2,108 &middot; 5/6 PASS (1 MISS)</span>
+          <span class="go-cue">OPEN &rarr;</span>
+        </div>
+      </a>
 
-  <a class="card" href="docs/research/eg2-url-benchmark/gallery.html">
-    <h2>Shared-Host Phishing &amp; Kit Visual Gallery — side-by-side reader verdicts</h2>
-    <p>Visual companion to the link triage study: rendered pages on trusted hosts (Canva, Google Sites, Azure Web Apps),
-    multi-domain phishing kit clusters (66% of pages in shared kits, 91.5% brand-pure), and side-by-side verdicts from
-    link-only, multimodal embedding, and vision-LLM readers.</p>
-  </a>
+      <a class="inst-card" href="docs/research/strata-phaas-attribution.html">
+        <div>
+          <div class="card-meta"><span class="code-id">A-03 // ATTRIBUTION</span><span class="tag-chip">9/9 GATES</span></div>
+          <h2>Project STRATA Workbench</h2>
+          <p>Glass-box bipartite PhaaS attribution linking Stage 1 MIME Auth Paradoxes, JS anti-analysis gates, and post-auth token replay with an in-browser sandbox.</p>
+        </div>
+        <div class="card-foot">
+          <span class="stat-pill">29,769 artifacts &middot; 0 benign FPs</span>
+          <span class="go-cue">OPEN &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
 
-  <a class="card" href="docs/research/malware-endpoint-forensics.html">
-    <h2>Static Malware Triage, Cross-OS Endpoint Forensics &amp; Hunt Pack <span class="pill">new</span></h2>
-    <p>Zero-execution PE binary header &amp; Shannon entropy packer detector (UPX, Themida, VMProtect), Windows API Import Address
-    Table (IAT) capability mapper (26 Win32/NT APIs), 4-layer staged loader unpacker (Lumma Stealer, Cobalt Strike, ClickFix,
-    EvilProxy), and Hayabusa / Chainsaw / RegRipper / OSquery / Velociraptor forensic triage across Windows, Linux, macOS, and M365/Azure.</p>
-  </a>
+  <section aria-labelledby="sec-harnesses">
+    <div class="sec-head">
+      <div id="sec-harnesses" class="sec-title"><span class="idx">02 //</span>Analyzers &amp; Detection Harnesses</div>
+      <div class="sec-note">BINARY TRIAGE, ECOSYSTEM TELEMETRY &amp; KILL-CHAIN DAG</div>
+    </div>
+    <div class="harness-grid">
+      <a class="harness-card" href="docs/research/malware-endpoint-forensics.html">
+        <div>
+          <div class="card-meta"><span class="code-id">B-01 // DFIR</span><span class="tag-chip">HUNT PACK</span></div>
+          <h2>Static Malware Triage &amp; Cross-OS Forensics</h2>
+          <p>Zero-execution PE section Shannon entropy packer detector, 26-API Win32 IAT mapper, 4-layer script unpacker, and OSquery / VQL / KQL / SPL / ES|QL queries.</p>
+        </div>
+        <div class="card-foot">
+          <span class="stat-pill">13 detectors &middot; 5 engines</span>
+          <span class="go-cue">OPEN &rarr;</span>
+        </div>
+      </a>
 
-  <a class="card" href="docs/research/agent-execution-layer-dashboard.html">
-    <h2>AI Agent Execution Layer — empirical dossier</h2>
-    <p>Five-tab dashboard over a 2,500-package population study of the MCP / agent tool tier: ecosystem growth,
-    maintainer concentration, advisory triage, an interactive kill-chain simulator, and a config scanner demo.</p>
-  </a>
+      <a class="harness-card" href="docs/research/agent-execution-layer-dashboard.html">
+        <div>
+          <div class="card-meta"><span class="code-id">B-02 // ECOSYSTEM</span><span class="tag-chip">N=2,500</span></div>
+          <h2>AI Agent Execution Layer Dossier</h2>
+          <p>Five-tab population study across npm and PyPI MCP tooling: growth inflection, lifecycle hook rates, OpenSSF advisory triage, kill-chain replay, and config audit demo.</p>
+        </div>
+        <div class="card-foot">
+          <span class="stat-pill">2,500 pkgs &middot; 232k records</span>
+          <span class="go-cue">OPEN &rarr;</span>
+        </div>
+      </a>
 
-  <a class="card" href="swarm_workbench.html">
-    <h2>Detection Boundary Workbench — kill-chain state machine</h2>
-    <p>The DAG canvas from the deterministic mutation harness: walk the kill chain, watch an evasion branch to
-    compensating controls, and read Depth-of-Defense and path-to-objective against this repository's own rules.
-    An internal regression and teaching artifact, not a field measurement.</p>
-  </a>
+      <a class="harness-card" href="swarm_workbench.html">
+        <div>
+          <div class="card-meta"><span class="code-id">B-03 // HARNESS</span><span class="tag-chip">INTERNAL</span></div>
+          <h2>Detection Boundary Workbench</h2>
+          <p>Interactive kill-chain DAG state machine from the deterministic mutation harness: toggle adversary evasions to trace compensating Sigma/YARA detections.</p>
+        </div>
+        <div class="card-foot">
+          <span class="stat-pill">3 campaigns &middot; DoD &amp; MTTD</span>
+          <span class="go-cue">OPEN &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
 
-  <p class="meta">
-    Everything here is a static file in the repository. Figures follow the repository&rsquo;s measurement policy:
-    external measurements come from data the repository did not author; internal harness numbers are regression
-    signals inside a closed system, never field-efficacy claims.
-    Source, detections, research notes, and measured results:
-    <a href="https://github.com/kylereid1017/threat-detection-lab">github.com/kylereid1017/threat-detection-lab</a>.
-  </p>
+  <section aria-labelledby="sec-briefs">
+    <div class="sec-head">
+      <div id="sec-briefs" class="sec-title"><span class="idx">03 //</span>Empirical Briefs &amp; Strategic Cables</div>
+      <div class="sec-note">PRE-REGISTERED BENCHMARKS &amp; INTELLIGENCE ASSESSMENTS</div>
+    </div>
+    <div class="ledger">
+      <a class="ledger-row" href="docs/research/eg2-url-benchmark/brief.html">
+        <div class="ledger-id">C-01 // BRIEF</div>
+        <div class="ledger-body">
+          <h3>Seeing the Page Behind the Link — Multimodal &amp; OCR Link Triage</h3>
+          <p>Pre-registered evaluation across 1,995 phishing and legitimate URLs: page readers lift trusted-host recall from 37.5% to 91.0% (OCR) and 99.0% (EG2 multimodal) while halving false alarms.</p>
+        </div>
+        <div class="ledger-metric">22 PASS / 6 MISS<span>READ BRIEF &rarr;</span></div>
+      </a>
+
+      <a class="ledger-row" href="docs/research/eg2-url-benchmark/gallery.html">
+        <div class="ledger-id">C-02 // GALLERY</div>
+        <div class="ledger-body">
+          <h3>Shared-Host Phishing &amp; Kit Visual Gallery</h3>
+          <p>Side-by-side rendered screenshots and verdicts comparing link-only triage, EmbeddingGemma-2 multimodal embeddings, and vision-LLM readers across multi-domain kit clusters.</p>
+        </div>
+        <div class="ledger-metric">66% IN SHARED KITS<span>VIEW GALLERY &rarr;</span></div>
+      </a>
+
+      <a class="ledger-row" href="docs/cables/CABLE-2026-STRAT-006.html">
+        <div class="ledger-id">C-03 // CABLE</div>
+        <div class="ledger-body">
+          <h3>Strategic Brief (STRAT-006) — The 2024&ndash;2025 Authentication Paradox</h3>
+          <p>Why 66.7% (590/884) of real 2024&ndash;2025 phishing passes both SPF and DKIM, counterfactual evasion bounds verified at Gate 9, and turnkey Phase 1 shadow batch deployment.</p>
+        </div>
+        <div class="ledger-metric">590 / 884 AUTH PASS<span>READ CABLE &rarr;</span></div>
+      </a>
+    </div>
+
+    <div class="archive-strip">
+      <span>PROVENANCE ARCHIVE (RETRACTED AGGREGATES &mdash; SEE ERRATA):</span>
+      <a href="docs/cables/CABLE-2026-STRAT-001.html">STRAT-001</a>
+      <a href="docs/cables/CABLE-2026-STRAT-002.html">STRAT-002</a>
+      <a href="docs/cables/CABLE-2026-STRAT-003.html">STRAT-003</a>
+      <a href="docs/cables/ERRATA-2026-09-10.md">ERRATA-2026-09-10</a>
+    </div>
+  </section>
+
+  <footer class="meta">
+    <p>
+      Every artifact is self-contained and offline-portable. Figures follow the repository&rsquo;s measurement policy:
+      external measurements come from corpora not authored here; internal harness metrics are closed-system regression signals, never field-efficacy claims.
+    </p>
+    <div>
+      <a href="https://github.com/kylereid1017/threat-detection-lab">github.com/kylereid1017/threat-detection-lab &rarr;</a>
+    </div>
+  </footer>
 </main>
+<script id="lab-guide-data" type="application/json">
+{
+  "home": null,
+  "badge": "Lab Hub",
+  "title": "Threat Detection Lab",
+  "summary": "Self-contained interactive workbenches and empirical briefs. Zero external network fetches.",
+  "steps": [
+    "Pick a flagship workbench in Section 01 (Agent Exposure Review, GhostWire, or Project STRATA) to test live inputs locally in your browser.",
+    "Open any product's [? GUIDE] drawer in the top bar for a 3-step operator walkthrough without losing your scroll position.",
+    "Hover or click any [?] badge next to controls and metrics to pin inline technical notes."
+  ],
+  "tips": [
+    {"selector": "a[href*='agent-capability-composition'] h2", "text": "Paste any mcpServers JSON config to compute minimal exfiltration cut-sets across 336 real packages."},
+    {"selector": "a[href*='ghostwire-runtime-workbench'] h2", "text": "Step through intercepted stdio JSON-RPC frames and watch Dual-Lattice taint block exfiltration."},
+    {"selector": "a[href*='strata-phaas-attribution'] h2", "text": "Inspect bipartite PhaaS campaign graphs, Gate 9 counterfactuals, and run the in-browser disposition sandbox."},
+    {"selector": "a[href*='swarm_workbench'] h2", "text": "Walk the kill-chain DAG state machine and toggle evasions to see compensating detections fire."}
+  ]
+}
+</script>
+<script src="docs/assets/lab-guide.js"></script>
 </body>
 </html>

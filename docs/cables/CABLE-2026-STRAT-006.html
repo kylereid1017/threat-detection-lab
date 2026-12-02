@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-lab-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CABLE-2026-STRAT-006 | The Authentication Paradox &amp; Cross-Seam PhaaS Attribution</title>
+<link rel="stylesheet" href="../assets/lab-shell.css">
+<style>
+  :root {
+    --bg: #0b0f17;
+    --card: #111827;
+    --surface-alt: #182235;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #1f2937;
+    --teal: #14b8a6;
+    --crimson: #f87171;
+    --amber: #fbbf24;
+    --blue: #60a5fa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+  main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 30px 24px 72px;
+  }
+  .topnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+  a { color: #e86243; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header-card, .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    margin-right: 6px;
+  }
+  .pill-teal { color: var(--teal); border-color: rgba(42, 157, 116, 0.42); background: rgba(42, 157, 116, 0.13); }
+  .pill-crimson { color: var(--crimson); border-color: rgba(217, 79, 48, 0.44); background: rgba(217, 79, 48, 0.13); }
+  .pill-blue { color: var(--amber); border-color: rgba(212, 154, 58, 0.42); background: rgba(212, 154, 58, 0.13); }
+  .pill-amber { color: var(--amber); border-color: rgba(212, 154, 58, 0.42); background: rgba(212, 154, 58, 0.13); }
+  h1 { font-size: 27px; line-height: 1.25; margin: 12px 0 8px; }
+  h2 { font-size: 19px; margin: 0 0 12px; border-left: 3px solid #d94f30; padding-left: 10px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .kpi-lbl { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0; color: var(--teal); }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); }
+  .callout {
+    border-left: 4px solid var(--blue);
+    background: var(--surface-alt);
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--muted); background: var(--surface-alt); }
+  code, pre { font-family: var(--mono); font-size: 12px; }
+  pre {
+    background: #090a0c;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    color: #e2e8f0;
+  }
+  @media print {
+    body { background: #ffffff; color: #111827; }
+    .card, .header-card, .kpi { border-color: #cbd5e1; background: #ffffff; }
+    pre { background: #f8fafc; color: #111827; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <div>
+      <a href="../../index.html" data-lab-legacy-back="1">&larr; Threat Detection Lab Index</a> &nbsp;&middot;&nbsp;
+      <a href="INDEX.md">All Strategic Cables</a> &nbsp;&middot;&nbsp;
+      <a href="../research/strata-phaas-attribution.html">Open Interactive STRATA Workbench &rarr;</a>
+    </div>
+    <div>
+      <span class="pill pill-teal">TLP: CLEAR</span>
+      <span class="pill pill-blue">STRATEGIC ASSESSMENT</span>
+      <span class="pill pill-amber">9 GATES VERIFIED</span>
+    </div>
+  </div>
+
+  <header class="header-card">
+    <div style="font-family:var(--mono);font-size:12px;color:var(--muted);">
+      DOC ID: <strong>CABLE-2026-STRAT-006</strong> &middot; DATE: <strong>2026-11-20</strong> &middot; ENGINE: <strong>Project STRATA</strong>
+    </div>
+    <h1>The Authentication Paradox: Fingerprinting PhaaS Builders After SPF &amp; DKIM Pass</h1>
+    <p style="color:var(--muted);margin:6px 0 0;">
+      Empirical findings across <strong>29,769</strong> artifacts spanning 2024&ndash;2025 raw phishing archives, 2024&ndash;2025 legitimate mailing-list mail,
+      23,475 URLScan web captures, and live 4-cloud session telemetry.
+    </p>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-lbl">Artifacts Evaluated</div>
+      <div class="kpi-val">29,769</div>
+      <div class="kpi-sub">9 external validation gates</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">24&ndash;25 Auth Paradox</div>
+      <div class="kpi-val" style="color:var(--crimson);">66.7%</div>
+      <div class="kpi-sub">590 / 884 pass SPF &amp; DKIM</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Modern Kit Clusters</div>
+      <div class="kpi-val">54</div>
+      <div class="kpi-sub">340 msgs deterministically linked</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Combined Benign FPs</div>
+      <div class="kpi-val">0 / 3,481</div>
+      <div class="kpi-sub">0 TIER_1 or TIER_2 interdicts</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">URLScan Web Kits</div>
+      <div class="kpi-val">4 Multi-Host</div>
+      <div class="kpi-sub">166 shared bundles suppressed</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Evasion Error (Gate 9)</div>
+      <div class="kpi-val">0</div>
+      <div class="kpi-sub">Exact counterfactual bound match</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Bottom Line Up Front (BLUF)</h2>
+    <p>
+      Perimeter mail security still leans heavily on domain age, sender reputation, and cryptographic authentication. Across
+      <strong>884</strong> real 2024&ndash;2025 RFC-822 phishing emails from the Nazario archive, <strong>590 messages (66.7%) pass both
+      <code>SPF=pass</code> and <code>DKIM=pass</code></strong> through compromised relays and legitimate mail routers.
+      Yet while operators swap domains and brand lures daily, programmatic sending code continues leaking builder-level serializer invariants.
+    </p>
+    <div class="callout">
+      <strong>Core Strategic Judgment:</strong> Attribution must move from disposable surface strings to
+      <strong>glass-box builder invariants</strong> spanning Stage 1 delivery (<code>LureDNA</code>), Stages 2&ndash;3 gate JS/bundles (<code>GateLens</code>),
+      and Stages 4&ndash;5 token replay (<code>GhostTrace</code>), gated by empirical benign prevalence (<code>DispositionEngine</code>).
+      Calibrated against <strong>3,481 benign RFC-822 emails</strong> (2,750 historical SpamAssassin ham + 731 real 2024&ndash;2025 Apache developer/user messages,
+      489 DKIM/SPF authenticated), STRATA produced <strong>0 false-positive clusters and 0 Tier 1/Tier 2 auto-quarantine errors</strong>.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Dominant 2024&ndash;2025 Authenticated PhaaS Serializer Archetypes (Gate 5)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cluster ID</th><th>Msgs</th><th>Disposition Tier</th><th>LLR</th><th>Dominant Builder &amp; Auth-Paradox Invariants</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>MOD-CLU-001</code></td><td><strong>67</strong></td><td><span class="pill pill-amber">TIER_2_HIGH_CONFIDENCE_KIT_CLUSTER</span></td><td>15.57</td><td><code>spf_dkim_pass_with_golang_multipart</code> + Go 60-hex MIME boundary + DOM skeleton</td></tr>
+          <tr><td><code>MOD-CLU-002</code></td><td><strong>44</strong></td><td><span class="pill pill-crimson">TIER_1_CONFIRMED_PHAAS_CAMPAIGN</span></td><td>20.75</td><td>Coupled PHPMailer <code>b1_&lt;md5&gt;</code> boundary &amp; <code>&lt;md5@&gt;</code> Message-ID + <code>spf_dkim_pass_with_phpmailer_md5</code></td></tr>
+          <tr><td><code>MOD-CLU-003</code></td><td><strong>42</strong></td><td><span class="pill pill-amber">TIER_2_HIGH_CONFIDENCE_KIT_CLUSTER</span></td><td>15.57</td><td><code>timestamp14_hex16_msgid</code> + Base64 email URL <code>#fragment</code> + shared DOM SimHash</td></tr>
+          <tr><td><code>MOD-CLU-004</code></td><td><strong>33</strong></td><td><span class="pill pill-crimson">TIER_1_CONFIRMED_PHAAS_CAMPAIGN</span></td><td>25.94</td><td>Python <code>email.mime</code> 19-digit boundary + stdlib <code>make_msgid</code> + <code>spf_dkim_pass_with_python_stdlib</code> + double-Base64 fragment</td></tr>
+          <tr><td><code>MOD-CLU-005</code></td><td><strong>24</strong></td><td><span class="pill pill-crimson">TIER_1_CONFIRMED_PHAAS_CAMPAIGN</span></td><td>25.94</td><td><code>timestamp14_hex10_dash_hex10_msgid</code> + <code>spf_dkim_pass_with_ts14_hex10_kit</code></td></tr>
+          <tr><td><code>MOD-CLU-006</code></td><td><strong>16</strong></td><td><span class="pill pill-amber">TIER_2_HIGH_CONFIDENCE_KIT_CLUSTER</span></td><td>15.57</td><td><code>autogen_java_uuid_msgid</code> + <code>spf_dkim_pass_with_autogen_java_kit</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-top:10px;">
+      <strong>Wild Cross-Stage Bridge:</strong> Unfolding Quoted-Printable soft wraps across the 884 modern phishing messages triples visible
+      <code>#fragment</code> payloads from <strong>110 to 364 emails</strong>, while <strong>127 emails</strong> deliver onto ephemeral serverless/object-storage
+      gateways (<code>ipfs_gateway=120</code>, <code>cloud_object_storage=37</code>, <code>cloudflare_dev=30</code>, <code>vercel_app=25</code>, <code>serverless_paas=3</code>)
+      matching Gate 6 URLScan runtime infrastructure.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>3. Adversarial Perturbation &amp; Counterfactual Proof (Gate 9)</h2>
+    <p>
+      Rather than relying on opaque confidence scores, <code>DispositionEngine</code> computes the minimum number of independent invariant
+      families <em>k</em> an operator must simultaneously rewrite to drop a cluster below Tier 2 quarantine/clustering. Gate 9 tests this
+      claim empirically by progressively deleting the top-weighted invariant families from each recovered PhaaS suite:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Suite</th><th>Analytic <em>k</em></th><th>Empirical Drop Step</th><th>Survived at <em>k&minus;1</em></th><th>Error</th><th>Concrete Raw Mutation Result</th></tr></thead>
+        <tbody>
+          <tr><td><code>STRATA-CLU-001</code> (VENOM)</td><td><strong>8</strong></td><td>8</td><td><span class="pill pill-teal">YES</span></td><td><code>0</code></td><td><code>VENOM-04</code> with forged boundary, stripped junk DOM &amp; swapped prose still linked across <strong>6 families</strong></td></tr>
+          <tr><td><code>STRATA-CLU-002</code> (EvilTokens)</td><td><strong>8</strong></td><td>8</td><td><span class="pill pill-teal">YES</span></td><td><code>0</code></td><td>Multi-stage defense across AES-GCM Worker, DeviceCode, BAV2ROPC &amp; LLaMA sweep</td></tr>
+          <tr><td><code>STRATA-CLU-003</code> (Tycoon2FA)</td><td><strong>6</strong></td><td>6</td><td><span class="pill pill-teal">YES</span></td><td><code>0</code></td><td>Turnstile + AiTM relay + HTML table QR + Nodemailer + Telegram hash sink</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Operational Deployment: Turnkey Phase 1 Shadow Batch</h2>
+    <p>
+      Organizations can validate STRATA on historical near-misses or syslog/mbox exports in a single offline command using mandatory
+      <code>HMAC-SHA256</code> victim/tenant scrubbing prior to clustering:
+    </p>
+    <pre>python -m tools.strata.cli --shadow-batch ./near_miss_export.jsonl --benign-baseline ./benign_slice.jsonl --out-dossier ./shadow_dossier.html --export-json ./shadow_summary.json</pre>
+    <p style="margin:10px 0 0;font-size:13.5px;">
+      Explore every bipartite graph proof, auto-synthesized YARA/Sigma rule, and the live in-browser Disposition Sandbox in the full
+      <a href="../research/strata-phaas-attribution.html">Project STRATA Interactive Workbench</a>.
+    </p>
+  </section>
+</main>
+<script id="lab-guide-data" type="application/json">
+{
+  "home": "../../index.html",
+  "badge": "Strategic Cable",
+  "title": "CABLE-2026-STRAT-006",
+  "summary": "Executive brief on why 66.7% of 2024-2025 phishing passes SPF+DKIM and how structural builder invariants still catch it.",
+  "steps": [
+    "Read Section 1 (BLUF) and the KPI cards for the 590/884 SPF+DKIM pass rate and 0/3,481 benign false-positive clusters.",
+    "Review Section 2 & 3 to see how MIME/DOM/JS invariants link kits even when domains and lures rotate.",
+    "Follow the link in Section 4 to open the interactive Project STRATA Workbench for live graph and sandbox inspection."
+  ],
+  "tips": [
+    {"selector": ".kpi-grid", "text": "Headline external gate measurements across 884 modern phishing messages, 3,481 benign emails, and 23,475 URLScan scans."},
+    {"selector": "a[href*='strata-phaas-attribution']", "text": "Opens the interactive 6-tab Project STRATA workbench with bipartite graph exploration and live deconstructor."}
+  ]
+}
+</script>
+<script src="../assets/lab-guide.js"></script>
+</body>
+</html>

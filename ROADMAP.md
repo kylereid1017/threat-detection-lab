@@ -47,8 +47,8 @@
 23. DONE (2026-09-04): Synthesized overnight 8,033-probe run in `docs/cables/CABLE-2026-STRAT-002-empirical-swarm-synthesis.md` and interactive executive dashboard (`CABLE-2026-STRAT-002.html`), demonstrating exact statistical convergence at 71.4% resilience (95% Wilson binomial CI: [70.43%, 72.39%]) and categorizing 2,296 evasion gaps into 4 forensic taxonomies. *(Aggregate figures since withdrawn — see retraction note above.)*
 24. DONE (2026-09-04): Built the Dual-Mode Real-World Telemetry Replay Engine (`tools/swarm/telemetry_replay.py`), telemetry acquisition CLI with SHA-256 lockfile (`tools/acquire_telemetry.py` & `tools/telemetry_manifest.json`), curated ~89KB in-repo EVTX/JSONL fixtures (`tests/fixtures/telemetry/`), `--replay-telemetry` CLI integration, and strategic synthesizer grounding, raising test suite to 160 tests passing in <1.8s with 89% coverage.
 
-25. DONE (2026-09-05): Staff-Level Multi-Campaign Adversarial Swarm Workbench Expansion:
-    - Extended swarm attack surface with two high-threat campaign archetypes directly matching the Anthropic Staff Threat Intel Engineer / Frontier AI threat model:
+25. DONE (2026-09-05): Multi-Campaign Adversarial Swarm Workbench Expansion:
+    - Extended swarm attack surface with two high-threat campaign archetypes modeling frontier AI developer and training-cluster threats:
       (a) DPRK "Contagious Interview" & AI Developer Supply Chain (`SupplyChainCraftsman`, `package.json`/`setup.py` lifecycle hooks, macOS credential harvesting targeting `~/.aws/credentials`, `~/.ssh/id_rsa`, and Chrome cookies, and AWS STS operationalization).
       (b) Frontier AI Lab GPU Training Cluster & Model Weight Exfiltration (`CloudClusterCraftsman`, privileged container breakouts via `nsenter`, EC2 IMDSv2 metadata token acquisition for worker node IAM roles, model checkpoint reconnaissance, and multi-gigabyte S3 multipart weight exfiltration).
     - Added high-fidelity detection rules: YARA for malicious package lifecycle scripts (`rules/yara/developer_malicious_package_hooks.yar`), Sigma for macOS developer credential access (`rules/sigma/proc_creation_macos_dev_credential_theft.yml`), Sigma for cloud AI cluster IMDS/checkpoint exfiltration (`rules/sigma/proc_creation_cloud_imds_checkpoint_exfiltration.yml`), and multi-event correlation rules.
@@ -63,7 +63,7 @@
     - Fixed two degenerate correlation rules that declared `temporal_ordered` while referencing a single stage. Added `rules/sigma/proc_creation_macos_package_manager_hook_execution.yml` as the missing first stage, and fixed rule reference resolution in `tools/swarm/telemetry_replay.py`, which indexed component rules by id only and silently produced correlations that could never fire.
     - Suite raised from 206 to 231 tests, all passing.
 
-27. DONE (2026-09-05): Built the CTI Collection, Enrichment and Operationalization Pipeline (`tools/cti/`), the highest-matching unbuilt item in the North Star roadmap:
+27. DONE (2026-09-05): Built the CTI Collection, Enrichment and Operationalization Pipeline (`tools/cti/`):
     - Collectors normalizing Certificate Transparency, package registry, and malicious URL feed records into one provenance-carrying indicator model, with malformed records counted rather than swallowed.
     - Cross-source deduplication that keeps the strongest confidence, the earliest sighting, and records corroborating sources instead of picking an arbitrary winner.
     - An explainable relevance scorer for the frontier AI lab threat model: Damerau-Levenshtein typosquat detection with homoglyph normalization, brand, lure, asset, and supply chain vocabularies, and a stated reason for every point awarded.

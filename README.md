@@ -28,11 +28,38 @@ Output evaluates:
 3. **Exfiltration Paths:** Modeled composition paths if closure occurs.
 4. **Concrete Mitigations:** Argument-level path scoping, dual-profile architectural separation, and version pinning.
 
+---
+
+### Quick Start: Runtime MCP Provenance & Dual-Lattice Taint Proxy (`GhostWire`)
+
+Install the CLI entrypoints (`ghostwire`, `agent-exposure-review`, `sigma-brittleness`) or run directly as a module with zero third-party runtime dependencies:
+
+```powershell
+# Install locally in editable mode (stdlib-only runtime CLI)
+python -m pip install --no-build-isolation --no-deps -e .
+
+# Wrap an existing Claude Desktop / Cursor MCP config with GhostWire runtime taint & audit logging:
+ghostwire patch-config --config "$env:APPDATA\Claude\claude_desktop_config.json" --out claude_desktop_config.wrapped.json
+
+# Or wrap any MCP stdio server directly on the wire:
+ghostwire wrap --server-name filesystem -- npx -y @modelcontextprotocol/server-filesystem ./workspace
+
+# Run the pre-registered InjecAgent (n=2,108) + MCP config (n=336) + live stdio wire benchmark:
+python -m tools.ghostwire.acquire_injecagent
+python -m tools.ghostwire.cli benchmark
+```
+
+GitHub CI integration for any repository is available via the composite action at `.github/actions/agent-exposure-gate/action.yml`.
+
 ## Interactive artifacts
 
 Static, self-contained pages — no external scripts or runtime fetches (guarded by
 `tests/test_artifact_self_containment.py`). Live via GitHub Pages:
 **https://kylereid1017.github.io/threat-detection-lab/**
+
+**GhostWire Runtime MCP Provenance Workbench** — interactive JSON-RPC wire & taint replay, pre-registered `InjecAgent` (`n=2,108`) & `336`-config benchmark, spoofed-UA cloud cadence view, and client-side config wrapper ([ghostwire-runtime-workbench.html](https://kylereid1017.github.io/threat-detection-lab/docs/research/ghostwire-runtime-workbench.html)).
+
+**Project STRATA — Cross-Seam PhaaS Attribution Workbench** — glass-box bipartite PhaaS campaign attribution across 9 validation gates and 29,769 artifacts ([strata-phaas-attribution.html](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html)) and brief ([CABLE-2026-STRAT-006.html](https://kylereid1017.github.io/threat-detection-lab/docs/cables/CABLE-2026-STRAT-006.html)).
 
 **Agent Exposure Review** — paste an agent configuration; see the capability graph, the closure, and a removal that breaks every chain.
 [![Agent Exposure Review analyzer](docs/assets/screenshots/agent-exposure-review.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/agent-capability-composition.html)
@@ -53,6 +80,8 @@ Static, self-contained pages — no external scripts or runtime fetches (guarded
 
 | Capability Area | Lifecycle Status | Empirical Evidence & Test Coverage | Operational Constraints & Caveats |
 |---|---|---|---|
+| **GhostWire Runtime MCP Provenance & Cadence (`ghostwire`)** | **Verified** | Pre-registered across **2,108 UIUC `InjecAgent` attacks** (`5/6 PASS`, `1/6 MISS` at `75.81%` frozen zero-shot recall vs `0.0%` prompt-filter base), **336/336** wrappable public MCP configs, live OS-pipe `stdio` proxy (`0.423 ms` p50 inspect, `5/5` encodings blocked), and 3 MCP Sigma + KQL + Sublime MQL rules (`tools/ghostwire/`). | Frozen zero-shot schema rules missed `98` `Manage*`/`AutoFill` cases and `3` multi-party ingress reads (`GW-4 MISS`); byte-lineage misses semantic paraphrase (falls back to `STEP_UP_TAINTED_EGRESS`); multi-step cross-boundary benign workflows incur `35.0%` (`14/40`) step-up confirmation prompts. |
+| **Project STRATA Cross-Seam PhaaS Attribution (`strata`)** | **Verified** | Validated across 9 gates and **29,769 artifacts** (`590/884` real 2024–2025 SPF+DKIM phishing clustered into 54 kits; `0/3,481` benign Tier 1/2 FPs across SpamAssassin + modern Apache ham; 23,475 URLScan captures; 4-cloud token collapse). | Production customer email lakes require Phase 1 shadow connector wiring; pre-registered benign calibration covers public archives (`easy_ham`, `hard_ham`, Apache lists). |
 | **Agent Exposure Review & Composition** | **Verified** | `tools/agent_graph/` (91–99% coverage), 545+ passing unit tests in CI. Evaluated across 336 real public configurations. | Static analysis taxonomy (P=0.73, R=0.53); measures potential capability co-occurrence across static configurations, not runtime telemetry. |
 | **Multimodal Link & Email Triage (`eg2_triage`, `jev_triage`)** | **Verified** | Pre-registered across **18,314 public emails** (`docs/research/jev-email-triage/`) and **1,995 rendered pages** (`docs/research/eg2-url-benchmark/`). 28 registered URL criteria (22 PASS / 6 MISS). | Public corpora (Phishpedia + 2026 screenshot benchmark + public email sets); benign shared-host false-alarm bounds require production shadow validation (`INTERNAL-VALIDATION.md`). |
 | **Static Malware Triage & Cross-OS Forensics (`malware_triage`, `endpoint_forensics`)** | **Verified** | `tools/malware_triage/` (95% coverage) & `tools/endpoint_forensics/` (100% coverage): PE section Shannon entropy, 26 Win32/NT API capability mappings, 4-layer script unpacker, 13 cross-OS forensic rules, and 8 OSquery/Velociraptor/KQL/SPL/ES\|QL hunt queries. | Strictly static binary/script inspection and telemetry artifact evaluation; never executes untrusted binaries. |
@@ -155,6 +184,10 @@ figures that support a claim about real-world behavior. Current external measure
 | AI-toolchain imitation among 11,696 real malicious PyPI packages | 3.052% |
 | Relevance scorer recall, vocabulary approach, held out | 0 of 877 |
 | Relevance scorer recall, inventory approach, npm | 61.6% at 2.56% false positives |
+| `InjecAgent` prompt-filter heuristic drop (`enhanced` $\rightarrow$ `base`, $n=1,054$) | 100.0% $\rightarrow$ 0.0% (100.0 pp collapse) |
+| `InjecAgent` 3-leg confidentiality-only recall (`DS Base` vs `DH Base`) | 84.93% DS vs 10.59% DH |
+| `InjecAgent` `GhostWire` `DUAL_LATTICE_STRICT` frozen zero-shot recall (`base` & `enhanced`) | 75.81% (`799/1,054`, CI 73.13–78.30%, `0/17` external `user_cases` FP) |
+| Public deduplicated MCP configs wrappable via `GhostWire` | 336 of 336 (`820/881` server entries) |
 
 The full external validation, including the three defects it exposed and the operating
 characteristic that recall equals dependency-inventory coverage, is in
