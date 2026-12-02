@@ -4,6 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Threat Detection Lab — Kyle Reid</title>
+<!-- Link previews (Slack, LinkedIn, email, ATS notes). Meta tags are not fetched by
+     the page itself, so they do not break the offline/self-contained guarantee. -->
+<meta name="description" content="Kyle Reid's threat detection lab: phishing, detection engineering and AI-agent security research, measured on public data, with the misses kept in.">
+<meta name="author" content="Kyle Reid">
+<meta name="theme-color" content="#0d0e10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Threat Detection Lab">
+<meta property="og:title" content="Threat Detection Lab · Kyle Reid">
+<meta property="og:description" content="Phishing, detection engineering and AI-agent security research, measured on public data, with the misses kept in.">
+<meta property="og:url" content="https://kylereid1017.github.io/threat-detection-lab/">
+<meta property="og:image" content="https://kylereid1017.github.io/threat-detection-lab/docs/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Threat Detection Lab by Kyle Reid: 1,995 rendered web pages, 18,314 public emails, 3,144 SigmaHQ rules.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Favicon inlined as a data URI so the page makes no extra request. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d0e10'/%3E%3Crect x='3' y='3' width='3' height='26' fill='%23d94f30'/%3E%3Ctext x='18' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23f0ede6' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="docs/assets/lab-shell.css">
 <style>
   * { box-sizing: border-box; }
@@ -57,6 +74,34 @@
     font-size: 14px;
     color: #9c9b97;
   }
+  /* Who I am and where to reach me: the first thing a reviewer looks for. */
+  .hero .about {
+    margin: 22px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c5bfb4;
+    max-width: 64ch;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .contact a {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f0ede6;
+    text-decoration: none;
+    border: 1px solid #363942;
+    border-radius: 3px;
+    padding: 7px 12px;
+  }
+  .contact a:hover,
+  .contact a:focus-visible { border-color: #d94f30; color: #e86243; }
 
   /* Section Titles */
   .sec-label {
@@ -254,64 +299,51 @@
 <body>
 <main>
   <header class="hero">
-    <div class="byline">Kyle Reid <span>&middot;</span> Threat Detection Lab</div>
+    <div class="byline">Kyle Reid <span>&middot;</span> Senior Security Analyst, Threat Intelligence</div>
     <h1>Working tools for hard, under-tooled security problems.</h1>
     <p class="thesis">
-      Emerging threats get plenty of commentary long before anyone builds a practical way to measure or stop them.
-      This lab is a collection of working prototypes and honest empirical studies I built from scratch &mdash;
-      focused on AI agent security, modern phishing attribution, and where detection rules actually break.
+      Security ideas usually get announced before anyone measures them. This lab measures them on public data:
+      phishing hidden on trusted sites, rules that quietly stop firing, and AI assistants that can leak data without a bug.
     </p>
     <p class="orient">
-      Every project below runs right in your browser with zero external dependencies. Each page says which numbers come from public real-world data and which come from synthetic test cases. Start with any of the three below.
+      The interactive pages run right in your browser with zero external dependencies. Each page says which numbers come from public real-world data and which come from synthetic test cases. Start with any of the three below.
     </p>
+    <p class="about">
+      Day to day I investigate phishing, business email compromise and account takeover.
+      This lab is independent work on my own time: public data only, with no employer systems, data or detection content.
+    </p>
+    <nav class="contact" aria-label="Contact and source">
+      <a href="https://www.linkedin.com/in/kylereidsec" rel="noopener">LinkedIn &nearr;</a>
+      <a href="https://github.com/kylereid1017" rel="noopener">GitHub &nearr;</a>
+      <a href="https://github.com/kylereid1017/threat-detection-lab" rel="noopener">Source code &nearr;</a>
+    </nav>
   </header>
 
   <section aria-labelledby="featured-heading">
     <h2 id="featured-heading" class="sec-label">Featured Projects</h2>
     <div class="featured-stack">
-      <a class="case-card" href="docs/research/agent-capability-composition.html">
+      <a class="case-card" href="docs/research/eg2-url-benchmark/brief.html">
         <div class="case-top">
-          <span class="case-theme">AI Agent Security &middot; Configuration Analyzer</span>
+          <span class="case-theme">Phishing Research &middot; Pre-Registered Study</span>
         </div>
-        <h2>Stopping AI Agents From Quietly Leaking Secrets</h2>
+        <h2>Catching Phishing Hidden on Trusted Sites</h2>
         <div class="case-grid">
           <div class="case-field">
             <div class="case-field-lbl">The Problem</div>
-            <p>Connecting a few ordinary AI plugins can accidentally create a hidden path from private local files straight out to the internet.</p>
+            <p>Phishing pages hosted on Canva, Google Sites and similar services sit behind links that look clean, so a classifier reading only the link missed most of them.</p>
           </div>
           <div class="case-field">
             <div class="case-field-lbl">What I Built</div>
-            <p>An interactive analyzer where you paste any AI assistant setup to map hidden leak paths and see which single plugin breaks the chain.</p>
+            <p>A pre-registered test of reading the rendered page, as text or as a screenshot, with a small self-hosted model and with Claude, plus an audit of the public benchmark&rsquo;s own labels.</p>
           </div>
         </div>
         <div class="case-foot">
-          <span class="impact">Impact: In 336 real public setups, <strong>1 in 4 had every ingredient of a leak path</strong>. In 8%, it only happened because of how tools were combined.</span>
-          <span class="cta">Explore analyzer &rarr;</span>
+          <span class="impact">Impact: On 387 trusted-host phishing pages, reading the page lifted catches from <strong>37% to 91&ndash;99%</strong>, with fewer false alarms on 672 legitimate pages.</span>
+          <span class="cta">Read study &rarr;</span>
         </div>
       </a>
 
-      <a class="case-card pine" href="docs/research/ghostwire-runtime-workbench.html">
-        <div class="case-top">
-          <span class="case-theme">Runtime Defense &middot; Prompt Injection Proxy</span>
-        </div>
-        <h2>Blocking Prompt-Injection Data Theft at Runtime</h2>
-        <div class="case-grid">
-          <div class="case-field">
-            <div class="case-field-lbl">The Problem</div>
-            <p>Checking a setup beforehand won&rsquo;t stop an attacker who hides malicious instructions inside an email or webpage the AI reads later.</p>
-          </div>
-          <div class="case-field">
-            <div class="case-field-lbl">What I Built</div>
-            <p>A lightweight proxy that watches live AI tool calls, marks untrusted inputs, and blocks encoded secrets before they leave the machine.</p>
-          </div>
-        </div>
-        <div class="case-foot">
-          <span class="impact">Impact: Tested against <strong>2,108 prompt-injection cases</strong> from a public research benchmark, including the ones it still misses.</span>
-          <span class="cta">Try live wire replay &rarr;</span>
-        </div>
-      </a>
-
-      <a class="case-card" href="docs/research/strata-phaas-attribution.html">
+      <a class="case-card pine" href="docs/research/strata-phaas-attribution.html">
         <div class="case-top">
           <span class="case-theme">Phishing Attribution &middot; Detection Engineering</span>
         </div>
@@ -331,18 +363,63 @@
           <span class="cta">Open attribution workbench &rarr;</span>
         </div>
       </a>
+
+      <a class="case-card" href="https://github.com/kylereid1017/threat-detection-lab/blob/main/docs/brittleness/README.md" rel="noopener">
+        <div class="case-top">
+          <span class="case-theme">Detection Engineering &middot; Public Rule Benchmark</span>
+        </div>
+        <h2>Finding Where Detection Rules Quietly Break</h2>
+        <div class="case-grid">
+          <div class="case-field">
+            <div class="case-field-lbl">The Problem</div>
+            <p>Detection rules often stop firing after a logging change or a renamed tool, and tests written by the rule&rsquo;s own author share its blind spots.</p>
+          </div>
+          <div class="case-field">
+            <div class="case-field-lbl">What I Built</div>
+            <p>A static analyzer that scores each Sigma rule for the hidden dependencies that make it fragile, run on a public corpus I didn&rsquo;t write.</p>
+          </div>
+        </div>
+        <div class="case-foot">
+          <span class="impact">Impact: Scored all <strong>3,144 public SigmaHQ rules</strong>. 31% can&rsquo;t fire without command-line logging, and 5 cloud techniques tied to model theft have no rules at all.</span>
+          <span class="cta">Read benchmark &nearr;</span>
+        </div>
+      </a>
     </div>
   </section>
 
   <section aria-labelledby="more-heading">
     <h2 id="more-heading" class="sec-label">More Research &amp; Prototypes</h2>
     <div class="more-list">
-      <a class="more-row" href="docs/research/eg2-url-benchmark/brief.html">
+      <a class="more-row" href="https://github.com/kylereid1017/threat-detection-lab/blob/main/docs/research/jev-email-triage/SCALE-READINGS.md" rel="noopener">
         <div>
-          <h3>Seeing the Page Behind a Phishing Link</h3>
-          <p>Why looking at the rendered webpage caught over 90% of phishing hosted on trusted sites like Canva and Google Sites, where the same classifier reading only the link caught 37%.</p>
+          <h3>An Email Pre-Filter That Didn&rsquo;t Survive Scale</h3>
+          <p>A fast, cheap email classifier looked promising on 196 messages. Re-tested on 18,314 public emails, it missed 4 of 6 pre-registered criteria. The write-up keeps every miss and traces many of them to a public dataset whose &ldquo;attack&rdquo; label mostly covers spam and bounces.</p>
         </div>
-        <span class="more-cta">Read study &rarr;</span>
+        <span class="more-cta">Read results &nearr;</span>
+      </a>
+
+      <a class="more-row" href="docs/research/ghostwire-runtime-workbench.html">
+        <div>
+          <h3>Blocking Prompt-Injection Data Theft at Runtime</h3>
+          <p>A lightweight proxy that marks untrusted input to AI tools and blocks encoded secrets on the way out. Tested against 2,108 cases from a public research benchmark, including the ones it still misses.</p>
+        </div>
+        <span class="more-cta">Try live wire replay &rarr;</span>
+      </a>
+
+      <a class="more-row" href="docs/research/agent-capability-composition.html">
+        <div>
+          <h3>Finding Hidden Leak Paths in AI Assistant Setups</h3>
+          <p>Paste an AI assistant setup to see whether its plugins add up to a leak path, and which one plugin breaks it. In 336 real public setups, 1 in 4 had every ingredient; in 8%, only because tools were combined.</p>
+        </div>
+        <span class="more-cta">Explore analyzer &rarr;</span>
+      </a>
+
+      <a class="more-row" href="docs/research/agent-execution-layer-dashboard.html">
+        <div>
+          <h3>Mapping the AI Plugin Supply Chain</h3>
+          <p>A 2,500-package empirical study of how fast the MCP plugin ecosystem grew, and why it matters that 83% of the npm packages sampled have a single maintainer.</p>
+        </div>
+        <span class="more-cta">View study &rarr;</span>
       </a>
 
       <a class="more-row" href="docs/research/malware-endpoint-forensics.html">
@@ -351,14 +428,6 @@
           <p>Inspects packed Windows binaries without executing them (demonstrated on synthetic specimens), unpacks multi-layer loaders, and pairs findings with ready-to-run endpoint hunt queries.</p>
         </div>
         <span class="more-cta">Open workbench &rarr;</span>
-      </a>
-
-      <a class="more-row" href="docs/research/agent-execution-layer-dashboard.html">
-        <div>
-          <h3>Mapping the AI Plugin Supply Chain</h3>
-          <p>A 2,500-package empirical study of how fast the MCP plugin ecosystem grew &mdash; and why it matters that 83% of the npm packages sampled have a single maintainer.</p>
-        </div>
-        <span class="more-cta">View study &rarr;</span>
       </a>
 
       <a class="more-row" href="swarm_workbench.html">

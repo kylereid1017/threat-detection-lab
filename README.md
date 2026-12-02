@@ -1,12 +1,71 @@
 # Threat Detection Lab
 
-A public-safe, test-driven detection engineering and AI agent execution security lab.
+**Kyle Reid** · Senior Security Analyst, Threat Intelligence · [LinkedIn](https://www.linkedin.com/in/kylereidsec) · [Live site](https://kylereid1017.github.io/threat-detection-lab/)
 
-> **"What changes if I add this tool to my agent?"**
->
-> Most agent tools appear harmless in isolation. Risk emerges through **capability composition**: connecting a routine web fetcher alongside an outbound communication tool and a local filesystem reader completes the lethal trifecta (Private Data + Untrusted Ingress + Exfiltration), creating an autonomous exfiltration path without requiring a software vulnerability.
+Security ideas usually get announced before anyone measures them. This lab measures them on
+public data: phishing hidden on trusted sites, rules that quietly stop firing, and AI
+assistants that can leak data without a bug. The misses stay in. Built on my own time: no
+employer systems, data or detection content.
+
+## Start here
+
+Four results, each a few minutes to check. The last column opens the study behind each one.
+
+| Study | Result | Open |
+|---|---|---|
+| **Phishing on trusted sites** (pre-registered) | On 387 phishing pages hosted on services like Canva and Google Sites, reading the rendered page lifted catches from **37% to 91–99%**, with fewer false alarms on 672 legitimate pages. | [Brief](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html) |
+| **Phishing kit attribution** | Grouped **340 of 884** real 2024–25 phishing emails into 54 structural clusters. Of 3,481 legitimate emails, none were blocked and 7.6% were held for inspection. | [Workbench](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html) |
+| **Detection rule durability** | Scored all **3,144** public SigmaHQ rules for hidden dependencies: 31% can't fire without command-line logging. | [Benchmark](docs/brittleness/README.md) |
+| **A study that didn't survive scale** | A cheap email pre-filter that looked good on 196 messages missed **4 of 6** pre-registered criteria on 18,314. | [Results](docs/research/jev-email-triage/SCALE-READINGS.md) |
+
+**How to read the numbers.** External measurements (data this repo didn't write) are the only
+ones that support a real-world claim. Internal ones (the repo testing its own rules) are
+regression signals. See [Measurement policy](#measurement-policy).
 
 ---
+
+## Interactive pages
+
+Each page runs offline in the browser, with no external scripts or network calls
+(enforced by `tests/test_artifact_self_containment.py`). Live at
+**https://kylereid1017.github.io/threat-detection-lab/**
+
+**Phishing on trusted sites.** The pre-registered study of reading the page behind a link,
+plus a gallery of real pages and what each model said about them.
+[Brief](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html) ·
+[Gallery](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/gallery.html)
+[![Phishing on trusted sites study](docs/assets/screenshots/phishing-page-study.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html)
+
+**Phishing kit attribution (STRATA).** Groups phishing campaigns by how their emails and
+landing pages were built, with the evidence behind every grouping.
+[Workbench](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html) ·
+[One-page summary](https://kylereid1017.github.io/threat-detection-lab/docs/cables/CABLE-2026-STRAT-006.html)
+[![Phishing kit attribution workbench](docs/assets/screenshots/strata-workbench.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html)
+
+**Leak paths in AI assistant setups.** Paste a setup; see whether its plugins add up to a
+leak path and which single plugin breaks it.
+[![AI setup leak-path analyzer](docs/assets/screenshots/agent-exposure-review.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/agent-capability-composition.html)
+
+**Where detection rules break.** Step through an attack chain, switch on evasions, and
+watch backup detections catch what the first rule misses. Synthetic telemetry.
+[![Detection rule simulator](docs/assets/screenshots/detection-boundary-workbench.png)](https://kylereid1017.github.io/threat-detection-lab/swarm_workbench.html)
+
+**AI plugin supply chain.** The MCP package population study as a dashboard.
+[![AI plugin supply chain dashboard](docs/assets/screenshots/agent-execution-layer-dashboard.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/agent-execution-layer-dashboard.html)
+
+**Also:** the [prompt-injection proxy replay](https://kylereid1017.github.io/threat-detection-lab/docs/research/ghostwire-runtime-workbench.html)
+and [malware triage on synthetic specimens](https://kylereid1017.github.io/threat-detection-lab/docs/research/malware-endpoint-forensics.html).
+
+---
+
+## AI Agent Security Tools
+
+**What they check.** An AI assistant can leak data with no software bug at all, if its plugins
+together give it three things: access to private data (a file reader), exposure to content an
+attacker controls (a web fetcher), and a way to send data out (an email or HTTP tool). Simon
+Willison calls this combination the "lethal trifecta". Each plugin can look harmless alone.
+These tools find the plugins that complete the combination, before installing them
+(Agent Exposure Review) and while the assistant runs (GhostWire).
 
 ### Quick Start: Agent Exposure Review
 
@@ -30,7 +89,7 @@ Output evaluates:
 
 ---
 
-### Quick Start: Runtime MCP Provenance & Dual-Lattice Taint Proxy (`GhostWire`)
+### Quick Start: GhostWire Runtime Proxy
 
 Install the CLI entrypoints (`ghostwire`, `agent-exposure-review`, `sigma-brittleness`) or run directly as a module with zero third-party runtime dependencies:
 
@@ -51,29 +110,6 @@ python -m tools.ghostwire.cli benchmark
 
 GitHub CI integration for any repository is available via the composite action at `.github/actions/agent-exposure-gate/action.yml`.
 
-## Interactive artifacts
-
-Static, self-contained pages — no external scripts or runtime fetches (guarded by
-`tests/test_artifact_self_containment.py`). Live via GitHub Pages:
-**https://kylereid1017.github.io/threat-detection-lab/**
-
-**GhostWire Runtime MCP Provenance Workbench** — interactive JSON-RPC wire & taint replay, pre-registered `InjecAgent` (`n=2,108`) & `336`-config benchmark, spoofed-UA cloud cadence view, and client-side config wrapper ([ghostwire-runtime-workbench.html](https://kylereid1017.github.io/threat-detection-lab/docs/research/ghostwire-runtime-workbench.html)).
-
-**Project STRATA — Cross-Seam PhaaS Attribution Workbench** — glass-box bipartite PhaaS campaign attribution across 9 validation gates and 29,769 artifacts ([strata-phaas-attribution.html](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html)) and brief ([CABLE-2026-STRAT-006.html](https://kylereid1017.github.io/threat-detection-lab/docs/cables/CABLE-2026-STRAT-006.html)).
-
-**Agent Exposure Review** — paste an agent configuration; see the capability graph, the closure, and a removal that breaks every chain.
-[![Agent Exposure Review analyzer](docs/assets/screenshots/agent-exposure-review.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/agent-capability-composition.html)
-
-**Detection Boundary Workbench** — walk the kill-chain DAG from the deterministic mutation harness.
-[![Detection boundary workbench](docs/assets/screenshots/detection-boundary-workbench.png)](https://kylereid1017.github.io/threat-detection-lab/swarm_workbench.html)
-
-**AI Agent Execution Layer dossier** — the MCP population study as a five-tab dashboard.
-[![Agent execution layer dashboard](docs/assets/screenshots/agent-execution-layer-dashboard.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/agent-execution-layer-dashboard.html)
-
-**Seeing the Page Behind the Link (EG2 & Vision-LLM Link Triage)** — interactive research brief ([brief.html](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html)) and visual kit gallery ([gallery.html](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/gallery.html)).
-
-**Static Malware Triage, Cross-OS Endpoint Forensics & Hunt Pack** — zero-execution PE binary header/entropy packer detector, Windows API IAT capability mapper, 4-layer loader unpacker, and Hayabusa/Chainsaw/RegRipper/OSquery/Velociraptor forensic workbench ([malware-endpoint-forensics.html](https://kylereid1017.github.io/threat-detection-lab/docs/research/malware-endpoint-forensics.html)).
-
 ---
 
 ## Status & Governance Matrix
@@ -81,9 +117,9 @@ Static, self-contained pages — no external scripts or runtime fetches (guarded
 | Capability Area | Lifecycle Status | Empirical Evidence & Test Coverage | Operational Constraints & Caveats |
 |---|---|---|---|
 | **GhostWire Runtime MCP Provenance & Cadence (`ghostwire`)** | **Tested** | Pre-registered across **2,108 UIUC `InjecAgent` attacks** (`5/6 PASS`, `1/6 MISS` at `75.81%` frozen zero-shot recall vs `0.0%` prompt-filter base), **336/336** wrappable public MCP configs, live OS-pipe `stdio` proxy (`0.423 ms` p50 inspect, `5/5` encodings blocked), and 3 MCP Sigma + KQL + Sublime MQL rules (`tools/ghostwire/`). | Frozen zero-shot schema rules missed `98` `Manage*`/`AutoFill` cases and `3` multi-party ingress reads (`GW-4 MISS`); byte-lineage misses semantic paraphrase (falls back to `STEP_UP_TAINTED_EGRESS`); multi-step cross-boundary benign workflows incur `35.0%` (`14/40`) step-up confirmation prompts. |
-| **Project STRATA Cross-Seam PhaaS Attribution (`strata`)** | **Tested** | Tested across 9 gates and **29,769 artifacts**: `590/884` real 2024–2025 phishing emails passed SPF+DKIM; `340/884` grouped into 54 structural clusters; of `3,481` legitimate emails, `0` reached the block or quarantine tiers and `266` (7.6%) were held for inspection; 23,475 URLScan captures; 4-cloud token collapse. | Legitimate-mail calibration uses public archives only: SpamAssassin ham (2002–03) and Apache mailing-list posts. It contains no modern transactional SaaS mail, which shares the mailer fingerprints the clusters use, so the false-positive rate on current enterprise mail is untested. |
+| **Phishing Kit Attribution (`strata`)** | **Tested** | Tested across 9 gates and **29,769 artifacts**: `590/884` real 2024–2025 phishing emails passed SPF+DKIM; `340/884` grouped into 54 structural clusters; of `3,481` legitimate emails, `0` reached the block or quarantine tiers and `266` (7.6%) were held for inspection; 23,475 URLScan captures; 4-cloud token collapse. | Legitimate-mail calibration uses public archives only: SpamAssassin ham (2002–03) and Apache mailing-list posts. It contains no modern transactional SaaS mail, which shares the mailer fingerprints the clusters use, so the false-positive rate on current enterprise mail is untested. |
 | **Agent Exposure Review & Composition** | **Tested** | `tools/agent_graph/` (91–99% coverage), 545+ passing unit tests in CI. Evaluated across 336 real public configurations. | Static analysis taxonomy (P=0.73, R=0.53); measures potential capability co-occurrence across static configurations, not runtime telemetry. |
-| **Multimodal Link & Email Triage (`eg2_triage`, `jev_triage`)** | **Tested** | Pre-registered across **18,314 public emails** (`docs/research/jev-email-triage/`) and **1,995 rendered pages** (`docs/research/eg2-url-benchmark/`). 28 registered URL criteria (22 PASS / 6 MISS). | Public corpora (Phishpedia + 2026 screenshot benchmark + public email sets); benign shared-host false-alarm bounds require production shadow validation (`INTERNAL-VALIDATION.md`). |
+| **Multimodal Link & Email Triage (`eg2_triage`, `jev_triage`)** | **Tested** | Pre-registered across **18,314 public emails** (`docs/research/jev-email-triage/`; 4 of 6 criteria MISS at scale) and **1,995 rendered pages** (`docs/research/eg2-url-benchmark/`). 28 registered URL criteria (22 PASS / 6 MISS). | Public corpora (Phishpedia + 2026 screenshot benchmark + public email sets); benign shared-host false-alarm bounds require production shadow validation (`INTERNAL-VALIDATION.md`). |
 | **Static Malware Triage & Cross-OS Forensics (`malware_triage`, `endpoint_forensics`)** | **Tested** | `tools/malware_triage/` (95% coverage) & `tools/endpoint_forensics/` (100% coverage): PE section Shannon entropy, 26 Win32/NT API capability mappings, 4-layer script unpacker, 13 cross-OS forensic rules, and 8 OSquery/Velociraptor/KQL/SPL/ES\|QL hunt queries. | Strictly static binary/script inspection and telemetry artifact evaluation; never executes untrusted binaries. |
 | **Detection Engineering & Swarm Sparring** | **Tested** | 23 Sigma/YARA rules, with 0 false positives on 1,755 real benign package manifests and 2,079 real SVG files; closed-loop multi-campaign DAG engine for boundary testing. | Closed-loop mutations test detection boundaries; does not represent live adversary operational campaigns. |
 | **CTI Collection & Protected Names** | **Tested** | `tools/cti/` pipeline (96–99% coverage), Certificate Transparency live acquisition, inventory-derived typosquat detection evaluated on 232k OpenSSF records. | Zero recall on packages outside local inventory; complete SBOM is a prerequisite. |
@@ -102,9 +138,10 @@ Evaluates whether reading the rendered destination page closes the gap left by l
 - Interactive brief: [`docs/research/eg2-url-benchmark/brief.html`](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html) · Visual gallery: [`docs/research/eg2-url-benchmark/gallery.html`](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/gallery.html) · Production shadow validation plan: `docs/research/eg2-url-benchmark/INTERNAL-VALIDATION.md`.
 
 ### 2. High-Volume Email Triage Cascade (`tools/jev_triage/`, `docs/research/jev-email-triage/`)
-Pre-registered evaluation of a fast "System One" classifier (`jev`, 224ms p50, $\$0.041/1\text{k}$ emails) as a pre-gate in front of frontier LLM tiers (DeepSeek Flash, Claude Haiku 4.5, Sonnet 5, Opus 5), scaled to **$n = 18,314$ public emails**:
-- Demonstrates that while exact 4-class auto-decision misses its strict registered 2% error floor due to `gray`/`hard_ham` taxonomy ambiguity, harm-weighted gating at $t = 0.30$ auto-decides **64.8% of volume with zero attack$\rightarrow$safe deliveries and zero safe$\rightarrow$attack quarantines**, cutting Claude tier inference cost by **63–66%**.
-- See `docs/research/jev-email-triage/REPORT.md` and `docs/research/jev-email-triage/RESULTS-SCALE.md`.
+Pre-registered evaluation of a fast "System One" classifier (`jev`, 224ms p50, $\$0.041/1\text{k}$ emails) as a pre-gate in front of frontier LLM tiers (DeepSeek Flash, Claude Haiku 4.5, Sonnet 5, Opus 5), run first on a 196-email corpus and then re-tested at scale on **$n = 18,314$ public emails**:
+- **First run ($n = 196$, includes a synthetic set):** the registered 2% exact-error floor was missed. A post-hoc harm-weighted view at $t = 0.30$ auto-decided 64.8% of volume with zero attack$\rightarrow$safe deliveries and zero safe$\rightarrow$attack quarantines, cutting Claude tier cost by 63–66%. Post-hoc, small sample: a hypothesis, not a result.
+- **Scale re-test ($n = 18,314$, registered):** 4 of 6 criteria **MISS**. At the registered $t = 0.30$ threshold, 1,301 labeled attacks were auto-delivered and attack recall was 0.48; cost and latency passed. Post-hoc reading traces much of the miss to the CEAS-08 partition, whose "attack" label mostly covers bulk spam, bounces and newsletters, and DeepSeek reads those rows the same way. A sender-recurrence conjunction arm reaches zero delivered attacks at 18% auto-decided, but uses ground-truth labels as stand-ins for prior human dispositions, so it is an upper bound.
+- See `docs/research/jev-email-triage/REPORT.md` (first run), `RESULTS-SCALE.md` (registered scale output), `SCALE-READINGS.md` and `CONJUNCTION-ARM-SCALE.md` (post-hoc readings).
 
 ### 3. Static Malware Triage, Cross-OS Endpoint Forensics & Hunt Pack (`tools/malware_triage/`, `tools/endpoint_forensics/`, `docs/research/malware-endpoint-forensics.html`)
 Zero-execution binary/loader reverse-engineering triage and multi-OS endpoint forensic correlation (`96%–100%` test coverage):
