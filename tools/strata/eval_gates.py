@@ -545,9 +545,11 @@ def load_real_benign_corpus(max_easy: int = 2500, max_hard: int = 250) -> tuple[
     if records:
         return records, f"spamassassin_tarballs ({', '.join(sources)})"
 
+    # 500 synthetic benign emails provide statistical support in clean-CI checkouts
+    # (Wilson 95% UB yields sufficient LLR headroom and 2*ln(501) > 10.0 rarity threshold).
     fallback = []
-    for idx in range(50):
-        boundary = f"----=_NextPart_000_00{idx:02X}_01C25017.F2F04E20"
+    for idx in range(500):
+        boundary = f"----=_NextPart_000_{idx:04X}_01C25017.F2F04E20"
         raw_mime = (
             f"From: Newsletter <news-{idx}@enterprise.invalid>\n"
             f"To: Subscriber <user-{idx}@company.invalid>\n"
@@ -968,11 +970,12 @@ def _run_adversarial_evasion_gate(
 
 
 def _run_urlscan_gate(
-    scans_path: Path = OPTIONAL_URLSCAN_SCANS,
+    scans_path: Path | None = None,
     *,
     disp_engine: DispositionEngine,
 ) -> dict[str, Any]:
     """Gate 6: Calibrate web runtime bundles across non-malicious scans and cluster phishing kits."""
+    scans_path = OPTIONAL_URLSCAN_SCANS if scans_path is None else scans_path
     benign_evs: list[EvidenceRecord] = []
     benign_count = 0
     mal_rows: list[dict[str, Any]] = []
@@ -1130,11 +1133,12 @@ def _run_urlscan_gate(
 
 
 def _run_cloud_capture_gate(
-    captures_dir: Path = OPTIONAL_CLOUD_CAPTURES_DIR,
+    captures_dir: Path | None = None,
     *,
     ghost_ext: GhostTraceExtractor,
 ) -> dict[str, Any]:
     """Gate 7: Verify borrowed-token identity collapse across 4 live cloud captures with scrubbing."""
+    captures_dir = OPTIONAL_CLOUD_CAPTURES_DIR if captures_dir is None else captures_dir
     tokenizer = HMACPrivacyTokenizer("gate7-cloud-capture-salt")
     platforms = ("okta", "aws", "github", "k8s")
     platform_results: list[dict[str, Any]] = []

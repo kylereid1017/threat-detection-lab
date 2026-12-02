@@ -8,6 +8,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import yaml
 import yara
@@ -42,6 +43,7 @@ from tools.strata import (
     wilson_upper_bound,
 )
 from tools.strata.cli import main as strata_cli_main
+import tools.strata.eval_gates as strata_eval_gates
 from tools.strata.eval_gates import UNICODE_QR_SAMPLE, run_all_validation_gates
 
 
@@ -465,6 +467,54 @@ class BipartiteGraphAndGatesTests(unittest.TestCase):
             self.assertEqual(rc2, 0)
             recs = json.loads(inspected_json.read_text(encoding="utf-8"))
             self.assertTrue(any(r["invariant_id"] == "INV_MIME_BOUNDARY_MAILER_CONTRADICTION" for r in recs))
+
+    def test_clean_ci_fallback_mode_passes_all_nine_gates(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            missing = Path(tmpdir) / "nonexistent_corpus"
+            with mock.patch.multiple(
+                strata_eval_gates,
+                EASY_HAM_TAR=missing,
+                HARD_HAM_TAR=missing,
+                SPAM_1_TAR=missing,
+                SPAM_2_TAR=missing,
+                MODERN_2024_MBOX=missing,
+                MODERN_2025_MBOX=missing,
+                MODERN_BENIGN_MBOX=missing,
+                OPTIONAL_URLSCAN_SCANS=missing,
+                OPTIONAL_CLOUD_CAPTURES_DIR=missing,
+            ):
+                report = run_all_validation_gates()
+
+        self.assertTrue(report["all_gates_passed"], msg=json.dumps(report["gates"], indent=2))
+        gates = report["gates"]
+        self.assertEqual(gates["gate_1_historical_anchor_backtest"]["tier1_confirmed_clusters"], 3)
+
+        g3 = gates["gate_3_real_benign_contrast_set"]
+        self.assertEqual(g3["source"], "deterministic_enterprise_fallback")
+        self.assertEqual(g3["benign_emails_evaluated"], 500)
+        self.assertEqual(g3["false_positive_clusters"], 0)
+
+        g5 = gates["gate_5_wild_corpus_discovery"]
+        self.assertTrue(g5["passed"])
+        self.assertEqual(g5["source"], "deterministic_wild_fallback")
+        self.assertGreaterEqual(g5["wild_clusters_discovered"], 3)
+        self.assertGreaterEqual(g5["modern_clusters_discovered"], 1)
+
+        g6 = gates["gate_6_urlscan_web_bundle_clustering"]
+        self.assertTrue(g6["passed"])
+        self.assertEqual(g6["source"], "deterministic_urlscan_fallback")
+
+        g7 = gates["gate_7_multi_platform_cloud_captures"]
+        self.assertTrue(g7["passed"])
+        self.assertEqual(g7["source"], "deterministic_cloud_fallback")
+
+        g8 = gates["gate_8_modern_2024_2025_benign_contrast"]
+        self.assertTrue(g8["passed"])
+        self.assertEqual(g8["source"], "deterministic_modern_benign_fallback")
+
+        g9 = gates["gate_9_adversarial_evasion_stress_test"]
+        self.assertTrue(g9["passed"])
+        self.assertEqual(g9["max_empirical_vs_analytic_error"], 0)
 
 
 class CooperativePluginRegistryTests(unittest.TestCase):
