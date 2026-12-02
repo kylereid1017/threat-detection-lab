@@ -270,7 +270,7 @@
 </section>
 
 <!-- Walk Log Terminal -->
-<section class="panel rounded-xl p-5">
+<section id="walkLogSection" class="panel rounded-xl p-5">
   <div class="flex items-center justify-between mb-3">
     <h2 class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mono">Execution Telemetry Walk Log</h2>
     <span class="text-[10px] mono text-zinc-500">Click any step to inspect payload</span>
@@ -932,20 +932,32 @@ pollEnduranceStatus();
 <script id="lab-guide-data" type="application/json">
 {
   "home": "index.html",
-  "badge": "Detection State Machine",
-  "title": "Adversarial Swarm Workbench",
-  "summary": "Interactive kill-chain DAG showing primary Sigma/YARA detections, adversarial evasion bypasses, and secondary compensating controls.",
+  "badge": "Detection Simulator",
+  "title": "Where Detection Rules Break",
+  "summary": "Interactive kill-chain simulator showing primary detections, attacker evasions, and backup controls.",
+  "intro": {
+    "kicker": "Detection Engineering · Attack Simulation",
+    "headline": "Where Do Detection Rules Break?",
+    "story": "Single detection rules are brittle — an attacker only has to rename a flag or proxy through another system binary to slip past the first check. This simulator lets you switch on real evasion tricks and watch how layered backup detections catch what the primary rule misses.",
+    "takeaway": "Tests multi-stage containment across ClickFix, developer supply-chain theft, and cloud GPU cluster breakouts.",
+    "tryIt": "Toggle one or more Adversary Evasion buttons below, then click RUN KILL CHAIN CAMPAIGN to watch the attack path reroute."
+  },
+  "hideInOverview": ["body > header"],
+  "foldInOverview": [
+    {"selector": "#campaignDossier", "label": "Diamond Model campaign dossier"},
+    {"selector": "#walkLogSection", "label": "raw timestamped execution telemetry log"}
+  ],
   "steps": [
-    "Choose a campaign archetype at the top (ClickFix, Contagious Interview, or Cloud Cluster) to load its DAG topology.",
-    "Toggle one or more Adversary Evasion Profile bypasses to reroute execution onto dashed compensating paths.",
-    "Click RUN KILL CHAIN CAMPAIGN (or click any node) to trace interception points, Depth of Defense, and MTTD."
+    "Pick an attack campaign at the top to load its stage-by-stage detection graph.",
+    "Toggle one or more Adversary Evasion Profile buttons to disable primary detections.",
+    "Click RUN KILL CHAIN CAMPAIGN (or click any node) to see which backup detection stops the attack."
   ],
   "tips": [
-    {"selector": "#btnDag", "text": "Renders the full branching state machine where dashed amber edges show secondary compensating controls."},
-    {"selector": "#btnLinear", "text": "Flattens the active campaign into a sequential stage-by-stage timeline."},
-    {"selector": "#btnRun", "text": "Simulates an intrusion walk across the active evasion profile and logs which rule intercepts it."},
-    {"selector": "#btnLoop", "text": "Continuously randomizes primary bypasses to stress-test multi-layer containment."},
-    {"selector": "#btnReset", "text": "Clears active walk highlights and restores all nodes to their unprobed state."}
+    {"selector": "#btnDag", "text": "Shows the branching attack graph where dashed amber lines represent backup detections triggered after an evasion."},
+    {"selector": "#btnLinear", "text": "Switches to a simple left-to-right stage timeline."},
+    {"selector": "#btnRun", "text": "Walks the simulated attack step-by-step and reports where it was intercepted."},
+    {"selector": "#btnLoop", "text": "Continuously tests randomized evasion combinations across the active campaign."},
+    {"selector": "#btnReset", "text": "Clears the active simulation highlights."}
   ]
 }
 </script>

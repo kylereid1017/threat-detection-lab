@@ -33,16 +33,28 @@ h1{font-family:'Source Serif 4',Georgia,serif;font-size:34px;margin:0} .dek{colo
   "home": "../../../index.html",
   "badge": "Visual Gallery",
   "title": "What Each Reader Sees",
-  "summary": "Side-by-side rendered screenshots and verdicts from link-only (Jev), multimodal embedding (EG2), and vision LLMs (Haiku 4.5 / 5.5).",
+  "summary": "Side-by-side screenshots comparing link-only verdicts against models that inspect the rendered page.",
+  "intro": {
+    "kicker": "Phishing Research · Visual Examples",
+    "headline": "What URL Scanners Miss vs. What Vision Models See",
+    "story": "These real public examples illustrate why link-only classifiers struggle on shared hosting and shorteners, and how reading the rendered page reveals brand impersonation, shared phishing kits, and legitimate login pages.",
+    "takeaway": "66% of phishing pages belong to shared visual kits spanning multiple domains (91.5% brand-pure).",
+    "tryIt": "Scroll the screenshot cards below to compare link-only vs. page-reader verdicts, or toggle Full Technical for pipeline & summary stats."
+  },
+  "hideInOverview": ["main > .eyebrow", "main > h1", "main > .dek"],
+  "foldInOverview": [
+    {"selector": ".flow", "label": "5-step rendering & triage pipeline"},
+    {"selector": ".stats", "label": "headline benchmark statistics"}
+  ],
   "steps": [
-    "Follow the 5-step pipeline strip at the top from incoming link arrival through kit clustering and signal emission.",
-    "Compare each rendered screenshot (left) against the 4 model verdict chips (right) on trusted hosts and real login pages.",
-    "See the multi-domain kit card to understand how shared visual templates link 147 pages across 21 domains."
+    "Compare each screenshot on the left against the 4 model verdict chips on the right.",
+    "Notice how trusted-host phishing stumps the link reader while page readers spot the impersonated brand.",
+    "Inspect the multi-domain kit card showing 147 phishing pages linked across 21 domains."
   ],
   "tips": [
-    {"selector": ".flow", "text": "Pipeline order: link triage -> headless render -> EG2 embedding + LLM fallback -> brand/kit explanation -> detection signal."},
-    {"selector": ".stats", "text": "Headline empirical metrics from the companion pre-registered brief (94-99% recall on trusted hosts)."},
-    {"selector": ".card .chips", "text": "Compares Jev (URL string only) vs EG2 and Claude Haiku models that inspect the rendered page."}
+    {"selector": ".flow", "text": "Shows the path from incoming email link to headless screenshot and brand/kit attribution."},
+    {"selector": ".stats", "text": "Key numbers from the companion study (94-99% trusted-host recall vs 37% link-only)."},
+    {"selector": ".card .chips", "text": "Compares text-only link classification against models that inspect the page screenshot."}
   ]
 }
 </script>

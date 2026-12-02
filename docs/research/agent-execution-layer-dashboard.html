@@ -721,20 +721,31 @@
 <script id="lab-guide-data" type="application/json">
 {
   "home": "../../index.html",
-  "badge": "Empirical Dossier",
-  "title": "AI Agent Execution Layer",
-  "summary": "2,500-package MCP & agent tooling population study across npm and PyPI with an interactive kill-chain simulator.",
+  "badge": "Supply Chain Study",
+  "title": "AI Plugin Ecosystem",
+  "summary": "Empirical study of 2,500 MCP and AI agent packages across npm and PyPI.",
+  "intro": {
+    "kicker": "Supply Chain Intelligence · Population Study",
+    "headline": "Mapping the AI Plugin Supply Chain",
+    "story": "Developers increasingly connect AI assistants to local tools through third-party MCP plugins downloaded straight from npm and PyPI. This study measures 2,500 packages and 232,000 malicious records to show how fast the ecosystem exploded — and how thin its security hygiene is.",
+    "takeaway": "83% of surveyed AI plugins are maintained by a single unverified account, and 26% run install-time hooks automatically.",
+    "tryIt": "Switch across the 5 tabs below to see monthly growth, install-hook risk, a step-by-step infostealer chain, and an interactive config scanner."
+  },
+  "hideInOverview": [],
+  "foldInOverview": [
+    {"selector": "body > header", "label": "study metadata ribbon & 6-card summary metrics"}
+  ],
   "steps": [
-    "Switch between the 5 dossier tabs below to inspect ecosystem growth, install hooks, and OpenSSF forensic triage.",
-    "Open Tab 4 (Exemplar Attack Chain) to step through how an unpinned agent tool triggers credential access.",
-    "Open Tab 5 (Strategic Defense & Scanner) to run the simulated MCP config audit against sample configs."
+    "Switch between the 5 tabs below to inspect growth curves, install hooks, and advisory triage.",
+    "Open Tab 4 (Exemplar Attack Chain) to follow how an unpinned plugin runner steals local credentials.",
+    "Open Tab 5 (Strategic Defense & Scanner) and click Run Scanner to audit a sample config."
   ],
   "tips": [
-    {"selector": "#tab-overview", "text": "Monthly npm/PyPI package growth and single-maintainer concentration (82.95% across 2,000 surveyed packages)."},
-    {"selector": "#tab-privileges", "text": "Breakdown of declared CLI entrypoints (58.7%) and install-time lifecycle hooks (26.0%) in sampled manifests."},
-    {"selector": "#tab-triage", "text": "Forensic classification of 210 'mcp' OpenSSF advisory records into 4 distinct classes."},
-    {"selector": "#tab-killchain", "text": "Step-by-step Bun infostealer execution chain from unpinned uvx/npx runner to credential theft."},
-    {"selector": "#tab-defense", "text": "Client-side config scanner demo checking for plaintext secrets, root mounts, and missing --ignore-scripts."}
+    {"selector": "#tab-overview", "text": "Monthly npm/PyPI growth and single-maintainer concentration (82.95% across 2,000 surveyed packages)."},
+    {"selector": "#tab-privileges", "text": "Share of sampled packages declaring CLI entrypoints (58.7%) and install-time lifecycle hooks (26.0%)."},
+    {"selector": "#tab-triage", "text": "Breaks down 210 'mcp' OpenSSF security advisories into actual agent threats vs pre-MCP naming collisions."},
+    {"selector": "#tab-killchain", "text": "Step-by-step Bun infostealer chain triggered by unpinned package execution."},
+    {"selector": "#tab-defense", "text": "Runs a client-side MCP config check flagging plaintext secrets, root mounts, and missing --ignore-scripts."}
   ]
 }
 </script>

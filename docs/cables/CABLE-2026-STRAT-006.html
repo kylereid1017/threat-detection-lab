@@ -249,17 +249,28 @@
 <script id="lab-guide-data" type="application/json">
 {
   "home": "../../index.html",
-  "badge": "Strategic Cable",
-  "title": "CABLE-2026-STRAT-006",
-  "summary": "Executive brief on why 66.7% of 2024-2025 phishing passes SPF+DKIM and how structural builder invariants still catch it.",
+  "badge": "Executive Brief",
+  "title": "The Authentication Paradox",
+  "summary": "Why two-thirds of modern phishing passes SPF and DKIM, and how structural kit fingerprinting catches it.",
+  "intro": {
+    "kicker": "Executive Brief · STRAT-006",
+    "headline": "Why Modern Phishing Passes Email Authentication — and Still Gets Caught",
+    "story": "Email gateways rely heavily on SPF, DKIM, and domain age. By sending through compromised legitimate mail servers, modern phishing kits pass those checks two-thirds of the time — yet still leak unmistakable structural fingerprints across mail headers, landing-page scripts, and post-login replay.",
+    "takeaway": "590 of 884 real 2024-2025 phishing emails passed both SPF and DKIM, yet clustered cleanly with zero benign false alarms.",
+    "tryIt": "Read the 3-minute brief below, or click Open Interactive STRATA Workbench at the bottom to explore the graphs and live sandbox."
+  },
+  "hideInOverview": [".topnav", ".header-card"],
+  "foldInOverview": [
+    {"selector": ".kpi-grid", "label": "full 6-metric dataset breakdown"}
+  ],
   "steps": [
-    "Read Section 1 (BLUF) and the KPI cards for the 590/884 SPF+DKIM pass rate and 0/3,481 benign false-positive clusters.",
-    "Review Section 2 & 3 to see how MIME/DOM/JS invariants link kits even when domains and lures rotate.",
-    "Follow the link in Section 4 to open the interactive Project STRATA Workbench for live graph and sandbox inspection."
+    "Read Section 1 (BLUF) for the core finding on why SPF+DKIM pass rates no longer separate phishing from benign mail.",
+    "Review Sections 2 and 3 to see how structural invariants hold up under adversarial evasion testing.",
+    "Open the linked Project STRATA Interactive Workbench to test rules and inspect live clusters."
   ],
   "tips": [
-    {"selector": ".kpi-grid", "text": "Headline external gate measurements across 884 modern phishing messages, 3,481 benign emails, and 23,475 URLScan scans."},
-    {"selector": "a[href*='strata-phaas-attribution']", "text": "Opens the interactive 6-tab Project STRATA workbench with bipartite graph exploration and live deconstructor."}
+    {"selector": ".kpi-grid", "text": "Measured across 884 modern phishing messages, 3,481 legitimate emails, and 23,475 URLScan captures."},
+    {"selector": "a[href*='strata-phaas-attribution']", "text": "Launches the interactive 6-tab Project STRATA workbench with bipartite graphs and an in-browser sandbox."}
   ]
 }
 </script>

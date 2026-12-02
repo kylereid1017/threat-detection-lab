@@ -53,10 +53,10 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
   .kpi .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .kpi .val { font-size: 22px; font-weight: 700; margin-top: 4px; }
   .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; align-items: center; }
   .tab-btn {
     background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 2px; padding: 8px 14px; cursor: pointer; font-size: 13px; font-weight: 600;
+    border-radius: 2px; padding: 7px 11px; cursor: pointer; font-size: 12.5px; font-weight: 600;
   }
   .tab-btn.active { background: rgba(217, 79, 48, 0.14); color: #f0ede6; border-color: #d94f30; }
   .view { display: none; }
@@ -518,20 +518,31 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
 <script id="lab-guide-data" type="application/json">
 {
   "home": "../../index.html",
-  "badge": "MCP Runtime Proxy",
-  "title": "GhostWire Workbench",
-  "summary": "Live stdio JSON-RPC proxy enforcing Confidentiality + Integrity taint tracking, canary lineage, and cloud cadence attribution.",
+  "badge": "Runtime Defense",
+  "title": "GhostWire Runtime Proxy",
+  "summary": "Tracks untrusted inputs across live AI tool calls and blocks encoded data theft before it leaves the host.",
+  "intro": {
+    "kicker": "Runtime Defense · Prompt Injection Proxy",
+    "headline": "Blocking Prompt-Injection Data Theft at Runtime",
+    "story": "Checking an AI configuration ahead of time can't stop an attacker who hides malicious instructions inside a webpage or email the assistant reads later. GhostWire sits transparently in front of AI tool servers, marks sessions as tainted whenever untrusted content enters, and blocks encoded secrets from leaking outward.",
+    "takeaway": "Benchmarked against 2,108 real prompt-injection attacks and 336 configs — 5 of 6 pre-registered goals passed, with 1 documented miss.",
+    "tryIt": "Click Next Frame below to watch a prompt injection attempt to smuggle a Base64 secret out, or switch to Tab 4 to wrap your own config."
+  },
+  "hideInOverview": ["header h1", "header .subtitle"],
+  "foldInOverview": [
+    {"selector": "#kpi-row", "label": "pre-registered benchmark KPI strip (n=2,108)"}
+  ],
   "steps": [
-    "In Tab 1 (Wire & Provenance Replay), pick a scenario and click Next Frame to watch taint propagate across MCP tool calls.",
-    "Open Tab 2 and Tab 3 to inspect the pre-registered InjecAgent (n=2,108) scorecard and spoofed-UA cloud cadence separation.",
-    "Open Tab 4 (Client-Side Config Wrapper) to wrap any mcpServers JSON with GhostWire and generate a starter capability manifest."
+    "In Tab 1 (Wire & Provenance Replay), click Next Frame to watch taint propagate and block an encoded leak.",
+    "Open Tabs 2 and 3 to inspect the pre-registered InjecAgent scorecard (including the documented miss) and cloud cadence attribution.",
+    "Open Tab 4 (Client-Side Config Wrapper) to wrap your own mcpServers JSON locally."
   ],
   "tips": [
-    {"selector": ".tab-btn[data-tab='wire']", "text": "Replays intercepted JSON-RPC 2.0 tool calls and shows emitted mcp.tool_call OpenTelemetry attributes."},
-    {"selector": ".tab-btn[data-tab='bench']", "text": "Pre-registered criteria GW-1 through GW-6 across 2,108 InjecAgent cases and 336 public MCP configs (including 1 documented MISS)."},
-    {"selector": ".tab-btn[data-tab='gap']", "text": "Shows why single-event UA inspection fails (k=1) while k>=5 cadence CV separates human vs agent sessions."},
-    {"selector": ".tab-btn[data-tab='wrap']", "text": "Client-side config rewriter: wraps stdio commands under GhostWire without uploading your config."},
-    {"selector": "#wrap-btn", "text": "Rewrites the pasted mcpServers block to route commands through tools.ghostwire.cli wrap and flags unpinned runners."}
+    {"selector": ".tab-btn[data-tab='wire']", "text": "Steps through intercepted JSON-RPC tool calls and shows the emitted telemetry record."},
+    {"selector": ".tab-btn[data-tab='bench']", "text": "Pre-registered criteria GW-1 through GW-6 across 2,108 InjecAgent cases and 336 public MCP configs."},
+    {"selector": ".tab-btn[data-tab='gap']", "text": "Explains why checking a single request User-Agent fails while timing regularity across >=5 calls separates agents from humans."},
+    {"selector": ".tab-btn[data-tab='wrap']", "text": "Rewrites stdio commands in your browser to route through GhostWire with zero uploads."},
+    {"selector": "#wrap-btn", "text": "Generates a wrapped mcpServers config and flags unpinned dynamic runners."}
   ]
 }
 </script>

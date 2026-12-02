@@ -164,18 +164,29 @@ td:first-child{min-width:4.2em}
 <script id="lab-guide-data" type="application/json">
 {
   "home": "../../../index.html",
-  "badge": "Link Triage Brief",
+  "badge": "Link Triage Study",
   "title": "Seeing the Page Behind the Link",
-  "summary": "Pre-registered evaluation (28 criteria: 22 PASS, 6 MISS) comparing link-only, OCR page-text, and multimodal screenshot triage.",
+  "summary": "Pre-registered evaluation showing how reading the webpage catches phishing on trusted hosts.",
+  "intro": {
+    "kicker": "Phishing Research · Pre-Registered Public Benchmark",
+    "headline": "Why Looking at the Webpage Catches Phishing Links That Scanners Miss",
+    "story": "Attackers increasingly host phishing login forms on legitimate services like Canva, Google Sites, and cloud storage, where the URL itself looks clean. This pre-registered study tests what happens when you read the rendered page (via text OCR or a screenshot) instead of judging the bare link alone.",
+    "takeaway": "Reading the page lifts trusted-host phishing detection from 37.5% to 91-99% while cutting false alarms in half.",
+    "tryIt": "Read the Verdict card below for the core findings, or switch to Full Technical to inspect all 28 pre-registered criteria and label audits."
+  },
+  "hideInOverview": ["main > .eyebrow", "main > h1", "main > .dek", "main > .by"],
+  "foldInOverview": [
+    {"selector": "section.appendix", "label": "full technical appendix (28 pre-registered criteria & label audit)"}
+  ],
   "steps": [
-    "Read the Verdict box first for the core finding: page readers lift trusted-host recall from 37.5% to 91-99%.",
-    "Inspect the two-stage routing table (How it would run) to see how self-hosted EG2 hands only the 20% unsure pages to a vision LLM.",
-    "Check the Appendix for all 28 pre-registered criteria (PASS and MISS) plus the post-hoc label audit."
+    "Read the Verdict box for the headline jump from 37.5% to 91-99% recall on trusted hosts.",
+    "Check How it would run to see how a cheap self-hosted model passes only the 20% uncertain pages to a vision LLM.",
+    "Expand the Appendix (or toggle Full Technical) to inspect all 28 pre-registered tests, including the 6 misses."
   ],
   "tips": [
-    {"selector": ".verdict .lbl", "text": "Summary of Batteries A, V, X, and T across 1,995 phishing and legitimate URLs."},
-    {"selector": "table.uses", "text": "Shows the 5-step cascade where EG2 triages confident pages locally and escalates only uncertain ones."},
-    {"selector": "section.appendix h2", "text": "Every pre-registered criterion is reported as registered, including all 6 MISS outcomes and label-audit caveats."}
+    {"selector": ".verdict .lbl", "text": "Summary of 1,995 public phishing and legitimate URLs evaluated under pre-registered criteria."},
+    {"selector": "table.uses", "text": "5-step triage flow where fast local scoring filters out obvious cases before calling a vision model."},
+    {"selector": "section.appendix h2", "text": "Full transparency ledger reporting all 22 PASS and 6 MISS outcomes exactly as pre-registered."}
   ]
 }
 </script>
