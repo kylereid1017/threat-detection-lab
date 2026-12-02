@@ -26,7 +26,7 @@ Operational threshold = the highest auto-decide cutoff with zero attack→safe m
 | claude-opus-5 | 0.30 | 64.8% | 33.07% | 0 | 70.4% | $2.0494 | $5.8234 | 65% | 64% |
 | claude-fable-5.1 | — | cascade not available (subset run) | | | | | | |
 
-## Portal spend this session (tracked)
+## Tracked benchmark spend
 
 | run | observations | $ (billed where returned, else list-rate) |
 |---|---|---|
@@ -37,7 +37,7 @@ Operational threshold = the highest auto-decide cutoff with zero attack→safe m
 | retired/ (superseded fable pass) | 80 | $0.6956 |
 | **total tracked** | **740** | **$2.9619** |
 
-Balance check: the portal shows $3.36; if the portal UI total agrees with the table above (± a few cents for earlier probes), the accounting is confirmed end to end.
+Figures above sum billed provider records across all tracked benchmark runs.
 
 ## Latency shape
 

@@ -1,4 +1,4 @@
-"""Self-contained offline HTML executive pitch & attribution workbench generator."""
+"""Self-contained offline HTML attribution & disposition workbench generator."""
 
 from __future__ import annotations
 
@@ -567,7 +567,7 @@ def _render_html(payload: dict[str, Any]) -> str:
   </div>
 
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" data-tab="tab-pitch">1. Executive Pitch &amp; Auth Paradox</button>
+    <button class="tab-btn active" data-tab="tab-pitch">1. Overview &amp; Auth Paradox</button>
     <button class="tab-btn" data-tab="tab-disposition">2. Disposition &amp; Gate 9 Evasion</button>
     <button class="tab-btn" data-tab="tab-graph">3. Bipartite Graph, v1&rarr;v2 Diff &amp; Rules</button>
     <button class="tab-btn" data-tab="tab-discovery">4. 2024&ndash;25, URLScan &amp; Cloud Discovery</button>
@@ -575,7 +575,7 @@ def _render_html(payload: dict[str, Any]) -> str:
     <button class="tab-btn" data-tab="tab-gates">6. 9 Gates, Shadow CLI &amp; Rollout</button>
   </div>
 
-  <!-- TAB 1: EXECUTIVE PITCH & AUTH PARADOX -->
+  <!-- TAB 1: OVERVIEW & AUTH PARADOX -->
   <section id="tab-pitch" class="tab-panel active">
     <div class="grid-2">
       <div class="card">
@@ -721,7 +721,7 @@ def _render_html(payload: dict[str, Any]) -> str:
           H(F) = &minus;&Sigma;<sub>f</sub> p<sub>f</sub> log<sub>2</sub>(p<sub>f</sub>) &nbsp;&bull;&nbsp; Evasion Cost = min independent families an attacker must break to drop below Tier 2
         </div>
         <div class="callout" style="margin-top:12px;">
-          <strong>Why Counterfactual Cost Matters to Leadership:</strong> Rather than an opaque confidence percentage,
+          <strong>Why Counterfactual Cost Matters:</strong> Rather than an opaque confidence percentage,
           every verdict states the exact engineering burden forced on the PhaaS operator (e.g., <em>VENOM must simultaneously
           rebuild 6 independent families across MIME, DOM, QR, URL fragment, JS gate, and post-auth MFA to escape clustering</em>).
         </div>
@@ -1018,7 +1018,7 @@ def _render_html(payload: dict[str, Any]) -> str:
           <tbody>
             <tr>
               <td><span class="pill pill-slate">Phase 0</span> Shadow Calibration</td>
-              <td>Offline benign + near-miss mail stream + frontline escalations via HMAC tokenizer</td>
+              <td>Offline benign + near-miss mail stream + analyst escalations via HMAC tokenizer</td>
               <td>Calibrate production benign df, populate supernode filter, emit daily shadow cluster dossiers</td>
               <td>Zero Tier 1/2 benign FPs across enterprise baseline; verified line citations on all near-miss clusters</td>
             </tr>
@@ -1026,7 +1026,7 @@ def _render_html(payload: dict[str, Any]) -> str:
               <td><span class="pill pill-teal">Phase 1</span> Auth-Paradox &amp; Kit Alerting</td>
               <td>Inline email + URL sandbox feature pipeline + Threat-Intel Kit Diff feed</td>
               <td>Auto-quarantine <code>TIER_2</code> Auth-Paradox mail; emit <code>v1&rarr;v2</code> kit hardening alerts &amp; YARA/Sigma drafts</td>
-              <td>Catch rotating PhaaS campaigns on Day 0 across customers with SPF/DKIM=pass relays</td>
+              <td>Catch rotating PhaaS campaigns on Day 0 across tenants with SPF/DKIM=pass relays</td>
             </tr>
             <tr>
               <td><span class="pill pill-violet">Phase 2</span> Closed-Loop ATO Correlator</td>

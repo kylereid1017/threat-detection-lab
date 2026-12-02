@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-09 · **Status:** frozen before any adversarial page is rendered or scored.
 
-**Purpose and scope.** This measures how robust *our own* page readers are when an adversary
+**Purpose and scope.** This measures how robust the evaluated page readers are when an adversary
 pushes back, so we know whether to trust a page score and what to harden. It is a defensive
 robustness evaluation, not a transferable evasion technique:
 
