@@ -65,7 +65,7 @@ EG2 is scored by ROC-AUC only (no threshold).
 **Sample.** 60 X sites and 60 A legitimate sites, `random.Random(20261009).sample` over each
 set's keys in file order.
 
-**Labeler.** The analysis agent (an LLM: Claude Opus 5.5 driving this session), viewing each
+**Labeler.** The analysis agent (an LLM: Claude Opus 5.5), viewing each
 screenshot with its URL, *before* any reader's answers are read, recording all seven answers.
 Declared: these are not human labels, and the labeler shares a model family with Q-H, so Q-H's
 accuracy against them is likely optimistic. A human reviewer may spot-check; any change made is logged.
