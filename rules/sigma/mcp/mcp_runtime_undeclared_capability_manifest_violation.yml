@@ -1,0 +1,46 @@
+title: MCP Runtime Undeclared Capability Manifest Boundary Violation
+name: mcp_runtime_undeclared_capability_manifest_violation
+id: 7e1c4b89-2f44-4a12-b01e-629a53d1c034
+status: experimental
+description: >
+    Detects MCP server tool invocations that violate the declarative `mcp-manifest.json`
+    capability boundary (`BLOCK_MANIFEST_VIOLATION`), including out-of-scope filesystem reads,
+    unauthorized outbound network domains, or invocation of denied tools.
+references:
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+    - https://attack.mitre.org/techniques/T1059/
+author: Kyle Reid
+date: 2026-11-27
+tags:
+    - attack.execution
+    - attack.t1059
+    - attack.privilege_escalation
+logsource:
+    product: mcp
+    service: runtime_proxy
+telemetry_prerequisites:
+    channel: GhostWire mcp.tool_call JSONL / OpenTelemetry GenAI span collector
+    event_id: mcp.tool_call
+    audit_policy: >-
+        GhostWire proxy invoked with `--manifest mcp-manifest.json` declarative capability policy.
+    required_fields:
+        - event_type
+        - provenance.verdict
+        - invocation.status
+        - provenance.reason
+    degradation_mode: >-
+        Without an attached capability manifest, directory traversal and unauthorized egress domains
+        rely exclusively on session-level taint propagation rather than hard perimeter allowlists.
+detection:
+    selection:
+        event_type: 'mcp.tool_call'
+        provenance.verdict: 'BLOCK_MANIFEST_VIOLATION'
+    condition: selection
+fields:
+    - session.session_id
+    - server.server_name
+    - invocation.tool_name
+    - provenance.reason
+falsepositives:
+    - Overly restrictive `mcp-manifest.json` path or domain allowlists during initial policy rollout
+level: critical

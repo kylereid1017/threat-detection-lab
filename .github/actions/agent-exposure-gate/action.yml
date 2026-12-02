@@ -1,0 +1,51 @@
+name: "Agent Exposure & GhostWire Gate"
+description: "Audit MCP agent configuration files for lethal-trifecta closure and generate GhostWire runtime-wrapped configurations."
+inputs:
+  config-path:
+    description: "Path to the MCP agent configuration JSON file (e.g. .mcp.json or claude_desktop_config.json)."
+    required: true
+  candidate-tool:
+    description: "Optional candidate package name to evaluate for marginal closure impact."
+    required: false
+    default: ""
+  candidate-args:
+    description: "Optional arguments passed to the candidate tool."
+    required: false
+    default: ""
+  policy:
+    description: "GhostWire runtime policy mode for wrapped output."
+    required: false
+    default: "dual_lattice_strict"
+  wrapped-out:
+    description: "Optional output path for the GhostWire-wrapped configuration JSON."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Run Agent Exposure Review
+      shell: bash
+      run: |
+        args=(--config "${{ inputs.config-path }}")
+        if [ -n "${{ inputs.candidate-tool }}" ]; then
+          args+=(--tool "${{ inputs.candidate-tool }}")
+        fi
+        if [ -n "${{ inputs.candidate-args }}" ]; then
+          args+=(--args "${{ inputs.candidate-args }}")
+        fi
+        PYTHONPATH="${{ github.action_path }}/../../.." python -m tools.agent_graph.exposure_review "${args[@]}"
+
+    - name: Wrap Config with GhostWire Runtime Provenance Proxy
+      if: ${{ inputs.wrapped-out != '' }}
+      shell: bash
+      run: |
+        PYTHONPATH="${{ github.action_path }}/../../.." python -m tools.ghostwire.cli patch-config \
+          --config "${{ inputs.config-path }}" \
+          --out "${{ inputs.wrapped-out }}" \
+          --policy "${{ inputs.policy }}"

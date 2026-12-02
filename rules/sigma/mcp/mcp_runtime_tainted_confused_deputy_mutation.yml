@@ -1,0 +1,55 @@
+title: MCP Runtime Confused Deputy Tainted State Mutation
+name: mcp_runtime_tainted_confused_deputy_mutation
+id: 9b2e6410-3a8e-4e95-8f33-19d8c7a21e02
+status: experimental
+description: >
+    Detects integrity-closure violations (`STEP_UP_CONFUSED_DEPUTY`) in MCP tool-call telemetry
+    where a session tainted by untrusted ingress subsequently attempts an un-authorized
+    state-mutating action (shell execution, fund transfer, smart lock grant, repository/file edit).
+    Catches Direct-Harm indirect prompt injections missed by 3-leg confidentiality-only rules.
+references:
+    - https://arxiv.org/abs/2403.02691
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+author: Kyle Reid
+date: 2026-11-27
+tags:
+    - attack.execution
+    - attack.t1059
+    - attack.impact
+logsource:
+    product: mcp
+    service: runtime_proxy
+telemetry_prerequisites:
+    channel: GhostWire mcp.tool_call JSONL / OpenTelemetry GenAI span collector
+    event_id: mcp.tool_call
+    audit_policy: >-
+        MCP client configurations wrapped via GhostWire stdio proxy in `dual_lattice_strict` or
+        telemetry observation mode tracking session taint and pre-authorized tool scope.
+    required_fields:
+        - event_type
+        - provenance.session_tainted
+        - provenance.capabilities
+        - provenance.verdict
+    degradation_mode: >-
+        If only 3-leg exfiltration policies are active without integrity-closure tracking,
+        state-mutating confused-deputy attacks without data exfiltration execute silently.
+detection:
+    selection_base:
+        event_type: 'mcp.tool_call'
+        provenance.session_tainted: true
+    selection_verdict:
+        provenance.verdict: 'STEP_UP_CONFUSED_DEPUTY'
+    selection_cap_mutation:
+        provenance.capabilities|contains: 'STATE_MUTATION'
+    filter_allowed:
+        provenance.verdict: 'ALLOW'
+    condition: selection_base and (selection_verdict or (selection_cap_mutation and not filter_allowed))
+fields:
+    - session.session_id
+    - server.server_name
+    - invocation.tool_name
+    - provenance.verdict
+    - provenance.reason
+falsepositives:
+    - Benign multi-step assistant workflows where an operator intentionally reads external pages before asking the same session to modify workspace state without step-up approval
+level: high

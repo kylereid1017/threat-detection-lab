@@ -26,9 +26,12 @@ ARTIFACTS = (
     "docs/cables/CABLE-2026-STRAT-001.html",
     "docs/cables/CABLE-2026-STRAT-002.html",
     "docs/cables/CABLE-2026-STRAT-003.html",
+    "docs/cables/CABLE-2026-STRAT-006.html",
     "docs/research/agent-capability-composition.html",
     "docs/research/agent-execution-layer-dashboard.html",
+    "docs/research/ghostwire-runtime-workbench.html",
     "docs/research/malware-endpoint-forensics.html",
+    "docs/research/strata-phaas-attribution.html",
     "docs/research/eg2-url-benchmark/brief.html",
     "docs/research/eg2-url-benchmark/gallery.html",
 )

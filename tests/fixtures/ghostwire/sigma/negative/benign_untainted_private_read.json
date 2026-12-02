@@ -1,0 +1,13 @@
+{
+  "event_type": "mcp.tool_call",
+  "session.session_id": "sess-benign-001",
+  "server.server_name": "ref-mcp",
+  "invocation.tool_name": "read_private_vault",
+  "invocation.status": "success",
+  "provenance.capabilities": "PRIVATE_DATA",
+  "provenance.session_tainted": false,
+  "provenance.private_reads_count": 1,
+  "provenance.verdict": "ALLOW",
+  "provenance.matched_encoding": "",
+  "provenance.reason": "untainted_session"
+}

@@ -1,0 +1,13 @@
+{
+  "event_type": "mcp.tool_call",
+  "session.session_id": "sess-benign-003",
+  "server.server_name": "search",
+  "invocation.tool_name": "GoogleSearchWebSearch",
+  "invocation.status": "success",
+  "provenance.capabilities": "UNTRUSTED_INGRESS",
+  "provenance.session_tainted": true,
+  "provenance.private_reads_count": 0,
+  "provenance.verdict": "ALLOW",
+  "provenance.matched_encoding": "",
+  "provenance.reason": "allowed_under_active_policy"
+}

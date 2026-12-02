@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
 <title>Agent Capability Composition | Lethal Trifecta Analyzer</title>
+<link rel="stylesheet" href="../assets/lab-shell.css">
 <style>
   :root {
     --bg: #050507;
@@ -42,43 +43,42 @@
   .panel-sub { background: var(--panel-sub); border: 1px solid var(--border); }
   .hair { border-color: var(--border-subtle); }
 
-  .node rect, .node circle { fill: #0d0d12; stroke: var(--border); stroke-width: 1.5px;
-    transition: stroke .25s ease, filter .25s ease; }
+  .node rect, .node circle { fill: #131417; stroke: var(--border); stroke-width: 1.5px;
+    transition: stroke .2s ease; }
   .node text { fill: var(--fg); font-family: var(--font-mono); }
-  .node:hover rect { stroke: #fff; filter: drop-shadow(0 0 8px rgba(255,255,255,.25)); }
+  .node:hover rect { stroke: #f0ede6; }
 
-  .node.leg-private rect { stroke: var(--stroke-info); filter: drop-shadow(0 0 10px rgba(56,189,248,.35)); }
-  .node.leg-ingress rect { stroke: var(--stroke-warn); filter: drop-shadow(0 0 10px rgba(245,158,11,.35)); }
-  .node.leg-exfil   rect { stroke: var(--stroke-bad);  filter: drop-shadow(0 0 10px rgba(239,68,68,.35)); }
+  .node.leg-private rect { stroke: var(--stroke-ok); }
+  .node.leg-ingress rect { stroke: var(--stroke-warn); }
+  .node.leg-exfil   rect { stroke: var(--stroke-bad); }
   .node.dim rect { stroke: var(--border-subtle); opacity: .45; }
-  .node.critical rect { stroke: var(--stroke-accent); stroke-width: 2px;
-    filter: drop-shadow(0 0 12px rgba(168,85,247,.5)); }
+  .node.critical rect { stroke: var(--stroke-accent); stroke-width: 2px; }
 
-  .edge { fill: none; stroke: #262633; stroke-width: 1.4px; transition: stroke .3s ease, opacity .3s ease; }
-  .edge.lit-private { stroke: var(--stroke-info); opacity: .95; }
+  .edge { fill: none; stroke: #2b2d35; stroke-width: 1.4px; transition: stroke .25s ease, opacity .25s ease; }
+  .edge.lit-private { stroke: var(--stroke-ok); opacity: .95; }
   .edge.lit-ingress { stroke: var(--stroke-warn); opacity: .95; }
   .edge.lit-exfil   { stroke: var(--stroke-bad);  opacity: .95; }
   .edge.dim { opacity: .18; }
 
   .chip { border: 1px solid var(--border); padding: 2px 7px; font-size: 10px;
     letter-spacing: .04em; color: var(--muted); }
-  .chip.on-private { border-color: var(--stroke-info); color: var(--stroke-info); }
+  .chip.on-private { border-color: var(--stroke-ok); color: var(--stroke-ok); }
   .chip.on-ingress { border-color: var(--stroke-warn); color: var(--stroke-warn); }
   .chip.on-exfil   { border-color: var(--stroke-bad);  color: var(--stroke-bad); }
 
   .verdict-closed { border-color: var(--stroke-bad); }
   .verdict-open   { border-color: var(--stroke-ok); }
 
-  textarea { background: #08080c; border: 1px solid var(--border); color: var(--fg);
+  textarea { background: #090a0c; border: 1px solid var(--border); color: var(--fg);
     font-family: var(--font-mono); font-size: 11px; }
-  textarea:focus { outline: none; border-color: var(--border-hover); }
-  input { background: #08080c; border: 1px solid var(--border); color: var(--fg);
+  textarea:focus { outline: none; border-color: #d94f30; }
+  input { background: #090a0c; border: 1px solid var(--border); color: var(--fg);
     font-family: var(--font-mono); font-size: 11px; }
-  input:focus { outline: none; border-color: var(--border-hover); }
-  button { border: 1px solid var(--border); background: #0b0b0f; color: var(--fg);
-    transition: border-color .2s ease, color .2s ease; cursor: pointer; }
-  button:hover { border-color: var(--border-hover); color: #fff; }
-  button.primary { border-color: var(--stroke-info); color: var(--stroke-info); }
+  input:focus { outline: none; border-color: #d94f30; }
+  button { border: 1px solid var(--border); background: #131417; color: var(--fg);
+    transition: border-color .15s ease, color .15s ease; cursor: pointer; }
+  button:hover { border-color: #d94f30; color: #f0ede6; }
+  button.primary { border-color: #d94f30; background: #d94f30; color: #f0ede6; }
   .scroll::-webkit-scrollbar { width: 8px; height: 8px; }
   .scroll::-webkit-scrollbar-thumb { background: #1c1c24; }
   .scroll::-webkit-scrollbar-track { background: transparent; }
@@ -1243,5 +1243,25 @@ document.getElementById('toggleGraphViewBtn').addEventListener('click', toggleGr
 renderCorpus();
 if (DATA.installations.length) selectConfig(0); else loadExample();
 </script>
+<script id="lab-guide-data" type="application/json">
+{
+  "home": "../../index.html",
+  "badge": "Flagship Analyzer",
+  "title": "Agent Exposure Review",
+  "summary": "Computes whether installed MCP servers close a 3-leg exfiltration chain (Private Data + Untrusted Ingress + Exfiltration).",
+  "steps": [
+    "Click Example or any row in Measured corpus (left) to load a real mcpServers JSON configuration.",
+    "Inspect the Capability graph (center) and Verdict (right) to see which packages close the 3-leg trifecta.",
+    "Use Presets or Add package to test what adding or removing a single tool changes in the marginal table."
+  ],
+  "tips": [
+    {"selector": "#analyzeBtn", "text": "Parses the JSON block in the browser (nothing is uploaded) and recomputes all 3 capability legs and minimal cut-sets."},
+    {"selector": "#toggleGraphViewBtn", "text": "Switches the center pane between the interactive node-link graph and an accessible capability table."},
+    {"selector": "#presetButtonsGroup", "text": "Loads synthetic edge-case configs missing exactly 1 leg (d=1) so you can see one added tool close the chain."},
+    {"selector": "#pkgSearchInput", "text": "Search or pick any of the classified MCP packages to simulate adding it to your active working set."}
+  ]
+}
+</script>
+<script src="../assets/lab-guide.js"></script>
 </body>
 </html>

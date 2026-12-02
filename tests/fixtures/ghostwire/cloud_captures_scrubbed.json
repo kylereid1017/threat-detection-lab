@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "description": "Anonymized two-client cloud audit comparison under spoofed User-Agent / shared egress conditions. Synthetic RFC-reserved principals and RFC 5737 IPs.",
+  "platforms": {
+    "okta": {
+      "human": [
+        {
+          "event_id": "okta-h-0",
+          "actor_identity": "sha256-1111111111111111",
+          "actor_is_bot": false,
+          "credential_type": "USER_API_TOKEN",
+          "operation": "user.session.start",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+          "source_ip": "198.51.100.10"
+        }
+      ],
+      "agent": [
+        {
+          "event_id": "okta-a-0",
+          "actor_identity": "sha256-1111111111111111",
+          "actor_is_bot": false,
+          "credential_type": "USER_API_TOKEN",
+          "operation": "user.session.start",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+          "source_ip": "198.51.100.10"
+        }
+      ]
+    },
+    "aws": {
+      "human": [
+        {
+          "event_id": "aws-h-0",
+          "actor_identity": "sha256-2222222222222222",
+          "actor_is_bot": false,
+          "credential_type": "IAMUser",
+          "operation": "GetCallerIdentity",
+          "user_agent": "aws-cli/2.38.0",
+          "source_ip": "198.51.100.20"
+        }
+      ],
+      "agent": [
+        {
+          "event_id": "aws-a-0",
+          "actor_identity": "sha256-2222222222222222",
+          "actor_is_bot": false,
+          "credential_type": "IAMUser",
+          "operation": "GetCallerIdentity",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+          "source_ip": "203.0.113.20"
+        }
+      ]
+    },
+    "github": {
+      "human": [
+        {
+          "event_id": "github-h-0",
+          "actor_identity": "sha256-3333333333333333",
+          "actor_is_bot": false,
+          "credential_type": "Personal access token (classic)",
+          "operation": "repo.access",
+          "user_agent": "curl/8.4.0",
+          "source_ip": "198.51.100.30"
+        }
+      ],
+      "agent": [
+        {
+          "event_id": "github-a-0",
+          "actor_identity": "sha256-3333333333333333",
+          "actor_is_bot": false,
+          "credential_type": "Personal access token (classic)",
+          "operation": "repo.access",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+          "source_ip": "203.0.113.30"
+        }
+      ]
+    },
+    "k8s": {
+      "human": [
+        {
+          "event_id": "k8s-h-0",
+          "actor_identity": "sha256-4444444444444444",
+          "actor_is_bot": false,
+          "credential_type": "borrowed_bearer_token",
+          "operation": "get:pods",
+          "user_agent": "kubectl/v1.32.0",
+          "source_ip": "198.51.100.40"
+        }
+      ],
+      "agent": [
+        {
+          "event_id": "k8s-a-0",
+          "actor_identity": "sha256-4444444444444444",
+          "actor_is_bot": false,
+          "credential_type": "borrowed_bearer_token",
+          "operation": "get:pods",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+          "source_ip": "198.51.100.40"
+        }
+      ]
+    }
+  }
+}

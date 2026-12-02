@@ -21,6 +21,9 @@ corpus/malicious/*_malicious_packages.jsonl
 corpus/benign/
 corpus/ct/*.jsonl
 corpus/agent/*.jsonl
+corpus/injecagent/*.json
+corpus/injecagent/*.jsonl
+!corpus/injecagent/acquisition-lock.json
 
 # Email triage (Jev) corpus: the public-corpus content is retained locally and is
 # NOT redistributed; only locks/manifests and the inert synthetic corpus are committed.
@@ -46,6 +49,8 @@ docs/swarm/results/records/*.jsonl
 # Local working docs & presentation artifacts — not published in this repo.
 # Handoff/status notes, internal review artifacts, and deck/pitch exports
 # stay local; the public repo carries the work itself.
+AGENTS.md
+.agents/
 HANDOFF*.md
 handoff*.md
 STATUS*.md

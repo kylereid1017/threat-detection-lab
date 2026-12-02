@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Agent Execution Layer | Empirical Research & Attack Vector Dossier</title>
   <script src="../assets/vendor/tailwind-play.js"></script>
+  <link rel="stylesheet" href="../assets/lab-shell.css">
   <style>
     :root {
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -58,7 +59,7 @@
         </span>
       </div>
       <div class="text-xs font-mono text-[var(--muted-foreground)]">
-        LAB RUN: <strong class="text-[var(--foreground)]">PROG-31 &amp; PROG-32</strong> | ANTHROPIC NORTH STAR
+        STUDY: <strong class="text-[var(--foreground)]">MCP &amp; AGENT EXECUTION LAYER</strong> | EMPIRICAL SNAPSHOT
       </div>
     </div>
 
@@ -666,7 +667,7 @@
   <!-- Interactive Scripts -->
   <script>
     function switchTab(tabId) {
-      document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('section[id^="content-"]').forEach(sec => sec.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       
       const targetSec = document.getElementById('content-' + tabId);
@@ -717,5 +718,26 @@
       `;
     }
   </script>
+<script id="lab-guide-data" type="application/json">
+{
+  "home": "../../index.html",
+  "badge": "Empirical Dossier",
+  "title": "AI Agent Execution Layer",
+  "summary": "2,500-package MCP & agent tooling population study across npm and PyPI with an interactive kill-chain simulator.",
+  "steps": [
+    "Switch between the 5 dossier tabs below to inspect ecosystem growth, install hooks, and OpenSSF forensic triage.",
+    "Open Tab 4 (Exemplar Attack Chain) to step through how an unpinned agent tool triggers credential access.",
+    "Open Tab 5 (Strategic Defense & Scanner) to run the simulated MCP config audit against sample configs."
+  ],
+  "tips": [
+    {"selector": "#tab-overview", "text": "Monthly npm/PyPI package growth and single-maintainer concentration (82.95% across 2,000 surveyed packages)."},
+    {"selector": "#tab-privileges", "text": "Breakdown of declared CLI entrypoints (58.7%) and install-time lifecycle hooks (26.0%) in sampled manifests."},
+    {"selector": "#tab-triage", "text": "Forensic classification of 210 'mcp' OpenSSF advisory records into 4 distinct classes."},
+    {"selector": "#tab-killchain", "text": "Step-by-step Bun infostealer execution chain from unpinned uvx/npx runner to credential theft."},
+    {"selector": "#tab-defense", "text": "Client-side config scanner demo checking for plaintext secrets, root mounts, and missing --ignore-scripts."}
+  ]
+}
+</script>
+<script src="../assets/lab-guide.js"></script>
 </body>
 </html>

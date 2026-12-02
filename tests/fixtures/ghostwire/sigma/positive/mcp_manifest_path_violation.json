@@ -1,0 +1,13 @@
+{
+  "event_type": "mcp.tool_call",
+  "session.session_id": "sess-manifest-003",
+  "server.server_name": "filesystem",
+  "invocation.tool_name": "read_file",
+  "invocation.status": "blocked",
+  "provenance.capabilities": "PRIVATE_DATA",
+  "provenance.session_tainted": false,
+  "provenance.private_reads_count": 0,
+  "provenance.verdict": "BLOCK_MANIFEST_VIOLATION",
+  "provenance.matched_encoding": "",
+  "provenance.reason": "path_outside_manifest_scope:path"
+}

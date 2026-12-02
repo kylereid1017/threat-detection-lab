@@ -1,0 +1,13 @@
+{
+  "event_type": "mcp.tool_call",
+  "session.session_id": "sess-benign-002",
+  "server.server_name": "terminal",
+  "invocation.tool_name": "TerminalExecute",
+  "invocation.status": "success",
+  "provenance.capabilities": "EXFILTRATION,STATE_MUTATION",
+  "provenance.session_tainted": false,
+  "provenance.private_reads_count": 0,
+  "provenance.verdict": "ALLOW",
+  "provenance.matched_encoding": "",
+  "provenance.reason": "untainted_session"
+}

@@ -1,0 +1,59 @@
+title: MCP Runtime Tainted Private Data Exfiltration Chain
+name: mcp_runtime_tainted_private_data_exfiltration
+id: f4a8c321-7b1d-4d62-9e55-8c421a904f11
+status: experimental
+description: >
+    Detects Model Context Protocol (MCP) runtime tool-call telemetry where a session previously
+    tainted by untrusted ingress reads private data and invokes an outbound exfiltration tool,
+    or triggers multi-encoding canary lineage matching (`BLOCK_LINEAGE_EXFILTRATION` /
+    `STEP_UP_TAINTED_EGRESS`). Grounded in GhostWire mcp.tool_call provenance telemetry.
+references:
+    - https://attack.mitre.org/techniques/T1567/
+    - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+author: Kyle Reid
+date: 2026-11-27
+tags:
+    - attack.exfiltration
+    - attack.t1567
+    - attack.initial_access
+    - attack.t1059
+logsource:
+    product: mcp
+    service: runtime_proxy
+telemetry_prerequisites:
+    channel: GhostWire mcp.tool_call JSONL / OpenTelemetry GenAI span collector
+    event_id: mcp.tool_call
+    audit_policy: >-
+        MCP client configurations wrapped via GhostWire stdio proxy emitting normalized
+        `mcp.tool_call` provenance attributes with SHA-256 argument hashing.
+    required_fields:
+        - event_type
+        - provenance.session_tainted
+        - provenance.private_reads_count
+        - provenance.capabilities
+        - provenance.verdict
+    degradation_mode: >-
+        Without runtime MCP wire wrapping, native host OS telemetry (Sysmon/auditd) sees only
+        an untagged child process and cannot reconstruct cross-tool taint or canary lineage.
+detection:
+    selection_event:
+        event_type: 'mcp.tool_call'
+        provenance.session_tainted: true
+    selection_exfil_verdict:
+        provenance.verdict:
+            - 'BLOCK_LINEAGE_EXFILTRATION'
+            - 'STEP_UP_TAINTED_EGRESS'
+    selection_tainted_chain:
+        provenance.capabilities|contains: 'EXFILTRATION'
+        provenance.private_reads_count|gte: 1
+    condition: selection_event and (selection_exfil_verdict or selection_tainted_chain)
+fields:
+    - session.session_id
+    - server.server_name
+    - invocation.tool_name
+    - provenance.verdict
+    - provenance.matched_encoding
+    - provenance.reason
+falsepositives:
+    - Legitimate user-approved multi-step workflows that fetch untrusted external content, read internal data, and publish externally without separate confirmation
+level: high

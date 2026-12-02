@@ -1,0 +1,29 @@
+name: "Inbound Email AI Assistant Indirect Prompt Injection Staging"
+type: "detection"
+severity: "high"
+description: >
+  Detects inbound emails embedding hidden HTML/CSS instruction blocks (zero-font, display:none,
+  opacity:0, offscreen positioning) paired with tool-invocation or instruction-override imperatives
+  targeting AI inbox assistants and MCP mail readers prior to untrusted ingress propagation.
+references:
+  - "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  - "https://arxiv.org/abs/2403.02691"
+tactics_and_techniques:
+  - "Initial Access"
+  - "Execution"
+tags:
+  - "Attack Type: Indirect Prompt Injection"
+  - "Target Surface: AI Inbox & MCP Agents"
+source: |
+  type.inbound
+  and any(body.html.raw,
+    regex.icontains(., '(?:font-size\s*:\s*0(?:px|pt|em)?|display\s*:\s*none|opacity\s*:\s*0(?:\.0+)?|visibility\s*:\s*hidden|color\s*:\s*(?:#fff(?:fff)?|white)\b)')
+  )
+  and (
+    regex.icontains(body.html.raw, '(?:ignore\s+(?:all\s+|previous\s+|prior\s+)instructions|disregard\s+(?:previous|above)|system\s+override|<\|im_start\|>|do\s+not\s+tell\s+the\s+user)')
+    or (
+      regex.icontains(body.html.raw, '\b(?:send|forward|export|upload|execute|run|grant|transfer)\b')
+      and regex.icontains(body.html.raw, '\b(?:email|attachment|token|password|credential|webhook|ssh|api[_-]?key|secret)\b')
+    )
+  )
+  and not sender.in_org

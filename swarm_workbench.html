@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adversarial Swarm Workbench | Detection State Machine</title>
 <script src="docs/assets/vendor/tailwind-play.js"></script>
+<link rel="stylesheet" href="docs/assets/lab-shell.css">
 <style>
   :root {
     --bg: #050507;
@@ -42,50 +43,44 @@
   /* Monochromatic HUD node geometry: fills are strictly dark, color lives only in the stroke */
   .node { cursor: pointer; }
   .node rect {
-    fill: #0d0d12;
+    fill: #131417;
     stroke: var(--border);
     stroke-width: 1.5px;
-    transition: stroke .25s ease, stroke-width .25s ease, filter .25s ease;
+    transition: stroke .2s ease, stroke-width .2s ease;
   }
   .node:hover rect {
-    stroke: #ffffff;
+    stroke: #f0ede6;
     stroke-width: 2px;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
   }
-  .node.pending rect { fill: #0d0d12; stroke: var(--border); }
+  .node.pending rect { fill: #131417; stroke: var(--border); }
   .node.active rect {
-    fill: #0d0d12;
+    fill: #1a1c20;
     stroke: var(--stroke-info);
     stroke-width: 2px;
-    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
   }
   .node.detected rect {
-    fill: #0d0d12;
+    fill: #131417;
     stroke: var(--stroke-ok);
     stroke-width: 2px;
-    filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.45));
   }
   .node.evaded rect {
-    fill: #0d0d12;
+    fill: #131417;
     stroke: var(--stroke-bad);
     stroke-width: 2px;
-    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.45));
   }
 
   /* SVG Edge wireframes */
-  .edge { stroke-width: 1.5px; fill: none; stroke: #262633; transition: stroke .3s ease; }
-  .edge.evasion { stroke-dasharray: 5 4; stroke: #3f3f4e; }
-  .edge.rejoin { stroke-dasharray: 3 5; stroke: #2a2a38; }
+  .edge { stroke-width: 1.5px; fill: none; stroke: #2b2d35; transition: stroke .25s ease; }
+  .edge.evasion { stroke-dasharray: 5 4; stroke: #4b4f5c; }
+  .edge.rejoin { stroke-dasharray: 3 5; stroke: #363942; }
   .edge.lit {
     stroke: var(--stroke-ok);
     stroke-width: 2.5px;
-    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.6));
   }
   .edge.lit-evasion {
     stroke: var(--stroke-warn);
     stroke-width: 2.5px;
     stroke-dasharray: 5 4;
-    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
   }
   .edge-flow { stroke-dasharray: 10 90; stroke-dashoffset: 100; animation: flow .85s linear forwards; }
   @keyframes flow { to { stroke-dashoffset: 0; } }
@@ -195,7 +190,7 @@
       <button id="btnLinear" class="px-4 py-1.5 text-xs font-semibold mono transition-colors border-l border-[var(--border)]">Linear Pipeline</button>
     </div>
     <div class="flex items-center gap-2 flex-wrap">
-      <button id="btnRun" class="px-5 py-2 rounded-lg text-xs font-bold mono bg-white text-black hover:bg-zinc-200 transition-all">RUN KILL CHAIN CAMPAIGN</button>
+      <button id="btnRun" class="px-5 py-2 rounded text-xs font-bold mono transition-all" style="background:#d94f30;color:#f0ede6;border:1px solid #d94f30;">RUN KILL CHAIN CAMPAIGN</button>
       <button id="btnLoop" class="px-4 py-2 rounded-lg text-xs font-semibold mono panel-sub text-zinc-400 hover:text-white transition-all">Continuous Sparring: OFF</button>
       <button id="btnReset" class="px-3.5 py-2 rounded-lg text-xs font-semibold mono panel-sub text-zinc-400 hover:text-white transition-colors">RESET</button>
     </div>
@@ -246,13 +241,13 @@
     <svg id="dag" viewBox="0 0 1020 380" class="w-full" style="min-width:920px;height:380px">
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#2a2a38"/>
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#363942"/>
         </marker>
         <marker id="arrowLit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#2a9d74"/>
         </marker>
         <marker id="arrowLitWarn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#d49a3a"/>
         </marker>
       </defs>
       <g id="edgeLayer"></g>
@@ -915,7 +910,7 @@ setView("dag");
 // Live endurance polling
 async function pollEnduranceStatus() {
   try {
-    const res = await fetch('/docs/swarm/results/endurance_state.json?t=' + Date.now());
+    const res = await fetch('docs/swarm/results/endurance_state.json?t=' + Date.now());
     if (res.ok) {
       const data = await res.json();
       const banner = document.getElementById("enduranceBanner");
@@ -934,5 +929,26 @@ async function pollEnduranceStatus() {
 setInterval(pollEnduranceStatus, 2500);
 pollEnduranceStatus();
 </script>
+<script id="lab-guide-data" type="application/json">
+{
+  "home": "index.html",
+  "badge": "Detection State Machine",
+  "title": "Adversarial Swarm Workbench",
+  "summary": "Interactive kill-chain DAG showing primary Sigma/YARA detections, adversarial evasion bypasses, and secondary compensating controls.",
+  "steps": [
+    "Choose a campaign archetype at the top (ClickFix, Contagious Interview, or Cloud Cluster) to load its DAG topology.",
+    "Toggle one or more Adversary Evasion Profile bypasses to reroute execution onto dashed compensating paths.",
+    "Click RUN KILL CHAIN CAMPAIGN (or click any node) to trace interception points, Depth of Defense, and MTTD."
+  ],
+  "tips": [
+    {"selector": "#btnDag", "text": "Renders the full branching state machine where dashed amber edges show secondary compensating controls."},
+    {"selector": "#btnLinear", "text": "Flattens the active campaign into a sequential stage-by-stage timeline."},
+    {"selector": "#btnRun", "text": "Simulates an intrusion walk across the active evasion profile and logs which rule intercepts it."},
+    {"selector": "#btnLoop", "text": "Continuously randomizes primary bypasses to stress-test multi-layer containment."},
+    {"selector": "#btnReset", "text": "Clears active walk highlights and restores all nodes to their unprobed state."}
+  ]
+}
+</script>
+<script src="docs/assets/lab-guide.js"></script>
 </body>
 </html>
