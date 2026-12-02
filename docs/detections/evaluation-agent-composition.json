@@ -277,8 +277,8 @@
         "flips_composed_weighted": 0.6336,
         "flip_rate_composed_weighted": 0.0025,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -298,8 +298,8 @@
         "flips_composed_weighted": 0.6373,
         "flip_rate_composed_weighted": 0.0025,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -319,8 +319,8 @@
         "flips_composed_weighted": 0.3077,
         "flip_rate_composed_weighted": 0.0012,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -340,8 +340,8 @@
         "flips_composed_weighted": 0.0952,
         "flip_rate_composed_weighted": 0.0004,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -361,8 +361,8 @@
         "flips_composed_weighted": 0.25,
         "flip_rate_composed_weighted": 0.001,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -382,8 +382,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -403,8 +403,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -424,8 +424,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -445,8 +445,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -466,8 +466,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -487,8 +487,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -508,8 +508,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -529,8 +529,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1074,8 +1074,8 @@
         "flips_composed_weighted": 0.6336,
         "flip_rate_composed_weighted": 0.0025,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1095,8 +1095,8 @@
         "flips_composed_weighted": 0.6373,
         "flip_rate_composed_weighted": 0.0025,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1116,8 +1116,8 @@
         "flips_composed_weighted": 0.3077,
         "flip_rate_composed_weighted": 0.0012,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1137,8 +1137,8 @@
         "flips_composed_weighted": 0.0952,
         "flip_rate_composed_weighted": 0.0004,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1158,8 +1158,8 @@
         "flips_composed_weighted": 0.25,
         "flip_rate_composed_weighted": 0.001,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1179,8 +1179,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1200,8 +1200,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1221,8 +1221,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1242,8 +1242,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1263,8 +1263,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1284,8 +1284,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1305,8 +1305,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1326,8 +1326,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1706,8 +1706,8 @@
         "flips_composed_weighted": 0.6336,
         "flip_rate_composed_weighted": 0.0025,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1727,8 +1727,8 @@
         "flips_composed_weighted": 0.6373,
         "flip_rate_composed_weighted": 0.0025,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1748,8 +1748,8 @@
         "flips_composed_weighted": 0.3077,
         "flip_rate_composed_weighted": 0.0012,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1769,8 +1769,8 @@
         "flips_composed_weighted": 0.0952,
         "flip_rate_composed_weighted": 0.0004,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1790,8 +1790,8 @@
         "flips_composed_weighted": 0.25,
         "flip_rate_composed_weighted": 0.001,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1811,8 +1811,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1832,8 +1832,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1853,8 +1853,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1874,8 +1874,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1895,8 +1895,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1916,8 +1916,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1937,8 +1937,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -1958,8 +1958,8 @@
         "flips_composed_weighted": 0.0,
         "flip_rate_composed_weighted": 0.0,
         "legs_completed": {
-          "exfiltration": 25,
-          "private_data": 52
+          "private_data": 52,
+          "exfiltration": 25
         }
       },
       {
@@ -3162,16 +3162,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-remote",
-        "untrusted_ingress": "mcp-remote"
+        "untrusted_ingress": "mcp-remote",
+        "exfiltration": "mcp-remote"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -3191,16 +3191,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-web-validator"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-web-validator"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-web-validator",
-        "untrusted_ingress": "mcp-web-validator"
+        "untrusted_ingress": "mcp-web-validator",
+        "exfiltration": "mcp-web-validator"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -3231,12 +3231,12 @@
           "@o3r/mcp",
           "@playwright/mcp"
         ],
+        "private_data": [
+          "@o3r/mcp"
+        ],
         "exfiltration": [
           "@o3r/mcp",
           "@playwright/mcp"
-        ],
-        "private_data": [
-          "@o3r/mcp"
         ]
       },
       "sole_suppliers": {
@@ -3269,20 +3269,20 @@
         "@modelcontextprotocol/server-github"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-github"
         ],
         "private_data": [
           "@modelcontextprotocol/server-github"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-github"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-github",
+        "untrusted_ingress": "@modelcontextprotocol/server-github",
         "private_data": "@modelcontextprotocol/server-github",
-        "untrusted_ingress": "@modelcontextprotocol/server-github"
+        "exfiltration": "@modelcontextprotocol/server-github"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-github"
@@ -3311,16 +3311,16 @@
         "@modelcontextprotocol/server-github"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-github",
-          "@upstash/context7-mcp"
-        ],
         "untrusted_ingress": [
           "@modelcontextprotocol/server-github",
           "@upstash/context7-mcp"
         ],
         "private_data": [
           "@modelcontextprotocol/server-github"
+        ],
+        "exfiltration": [
+          "@modelcontextprotocol/server-github",
+          "@upstash/context7-mcp"
         ]
       },
       "sole_suppliers": {
@@ -3362,16 +3362,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "playwright"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "playwright"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "playwright",
-        "untrusted_ingress": "playwright"
+        "untrusted_ingress": "playwright",
+        "exfiltration": "playwright"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -3455,16 +3455,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "@modelcontextprotocol/server-gdrive"
         ],
-        "private_data": [
+        "exfiltration": [
           "@modelcontextprotocol/server-gdrive"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-gdrive",
-        "private_data": "@modelcontextprotocol/server-gdrive"
+        "private_data": "@modelcontextprotocol/server-gdrive",
+        "exfiltration": "@modelcontextprotocol/server-gdrive"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -3508,16 +3508,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-jira"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-jira"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-jira",
-        "untrusted_ingress": "@modelcontextprotocol/server-jira"
+        "untrusted_ingress": "@modelcontextprotocol/server-jira",
+        "exfiltration": "@modelcontextprotocol/server-jira"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -3576,20 +3576,20 @@
         "@jpisnice/shadcn-ui-mcp-server"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@jpisnice/shadcn-ui-mcp-server"
-        ],
         "untrusted_ingress": [
           "@jpisnice/shadcn-ui-mcp-server"
         ],
         "private_data": [
           "@jpisnice/shadcn-ui-mcp-server"
+        ],
+        "exfiltration": [
+          "@jpisnice/shadcn-ui-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@jpisnice/shadcn-ui-mcp-server",
         "untrusted_ingress": "@jpisnice/shadcn-ui-mcp-server",
-        "private_data": "@jpisnice/shadcn-ui-mcp-server"
+        "private_data": "@jpisnice/shadcn-ui-mcp-server",
+        "exfiltration": "@jpisnice/shadcn-ui-mcp-server"
       },
       "single_package_closers": [
         "@jpisnice/shadcn-ui-mcp-server"
@@ -3620,11 +3620,11 @@
         "@supabase/mcp-server-supabase"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@executeautomation/playwright-mcp-server",
+        "private_data": [
           "@supabase/mcp-server-supabase"
         ],
-        "private_data": [
+        "exfiltration": [
+          "@executeautomation/playwright-mcp-server",
           "@supabase/mcp-server-supabase"
         ],
         "untrusted_ingress": [
@@ -3681,11 +3681,11 @@
         "private_data": [
           "@modelcontextprotocol/server-filesystem"
         ],
-        "exfiltration": [
-          "@modelcontextprotocol/server-puppeteer"
-        ],
         "untrusted_ingress": [
           "@modelcontextprotocol/server-brave-search",
+          "@modelcontextprotocol/server-puppeteer"
+        ],
+        "exfiltration": [
           "@modelcontextprotocol/server-puppeteer"
         ]
       },
@@ -3727,16 +3727,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-remote",
-        "untrusted_ingress": "mcp-remote"
+        "untrusted_ingress": "mcp-remote",
+        "exfiltration": "mcp-remote"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -3803,20 +3803,20 @@
         "shadcn-vue"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "shadcn-vue"
         ],
         "private_data": [
           "shadcn-vue"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "shadcn-vue"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "shadcn-vue",
+        "untrusted_ingress": "shadcn-vue",
         "private_data": "shadcn-vue",
-        "untrusted_ingress": "shadcn-vue"
+        "exfiltration": "shadcn-vue"
       },
       "single_package_closers": [
         "shadcn-vue"
@@ -3838,16 +3838,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "kb-mcp-server"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "kb-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "private_data": "kb-mcp-server",
-        "untrusted_ingress": "kb-mcp-server"
+        "untrusted_ingress": "kb-mcp-server",
+        "private_data": "kb-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -4014,11 +4014,11 @@
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-github"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-github",
           "@modelcontextprotocol/server-puppeteer"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-github",
           "@modelcontextprotocol/server-puppeteer"
         ]
@@ -4055,8 +4055,7 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
-          "@datastax/astra-db-mcp",
+        "untrusted_ingress": [
           "@ibm/ibmi-mcp-server",
           "di-mcp-server",
           "git+https://github.com/DecisionsDev/ibm-odm-decision-mcp-server",
@@ -4064,7 +4063,8 @@
           "git+https://github.com/ibmbpm/ibm-baw-mcp-server",
           "git+https://github.com/terraform-ibm-modules/tim-mcp.git"
         ],
-        "untrusted_ingress": [
+        "private_data": [
+          "@datastax/astra-db-mcp",
           "@ibm/ibmi-mcp-server",
           "di-mcp-server",
           "git+https://github.com/DecisionsDev/ibm-odm-decision-mcp-server",
@@ -4112,16 +4112,16 @@
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-slack"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-slack"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-slack"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-slack",
-        "untrusted_ingress": "@modelcontextprotocol/server-slack"
+        "untrusted_ingress": "@modelcontextprotocol/server-slack",
+        "exfiltration": "@modelcontextprotocol/server-slack"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-slack"
@@ -4150,20 +4150,20 @@
         "thumbgate"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "thumbgate"
         ],
         "private_data": [
           "thumbgate"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "thumbgate"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "thumbgate",
+        "untrusted_ingress": "thumbgate",
         "private_data": "thumbgate",
-        "untrusted_ingress": "thumbgate"
+        "exfiltration": "thumbgate"
       },
       "single_package_closers": [
         "thumbgate"
@@ -4225,16 +4225,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "context-mem"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "context-mem"
         ]
       },
       "sole_suppliers": {
-        "private_data": "context-mem",
-        "untrusted_ingress": "context-mem"
+        "untrusted_ingress": "context-mem",
+        "private_data": "context-mem"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -4278,11 +4278,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@taskade/mcp-server",
           "mem0-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@taskade/mcp-server",
           "mem0-mcp-server"
         ]
@@ -4306,11 +4306,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-supabase"
-        ],
         "private_data": [
           "@modelcontextprotocol/server-filesystem",
+          "@modelcontextprotocol/server-supabase"
+        ],
+        "exfiltration": [
           "@modelcontextprotocol/server-supabase"
         ]
       },
@@ -4342,11 +4342,11 @@
         "@byterover/cipher"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@byterover/cipher",
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@byterover/cipher",
           "@upstash/context7-mcp"
         ],
@@ -4388,12 +4388,12 @@
           "github-mcp-server",
           "jira-mcp-server"
         ],
+        "private_data": [
+          "github-mcp-server"
+        ],
         "exfiltration": [
           "github-mcp-server",
           "jira-mcp-server"
-        ],
-        "private_data": [
-          "github-mcp-server"
         ]
       },
       "sole_suppliers": {
@@ -4458,20 +4458,20 @@
         "gitlab-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "gitlab-mcp"
-        ],
         "untrusted_ingress": [
           "gitlab-mcp"
         ],
         "private_data": [
           "gitlab-mcp"
+        ],
+        "exfiltration": [
+          "gitlab-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "gitlab-mcp",
         "untrusted_ingress": "gitlab-mcp",
-        "private_data": "gitlab-mcp"
+        "private_data": "gitlab-mcp",
+        "exfiltration": "gitlab-mcp"
       },
       "single_package_closers": [
         "gitlab-mcp"
@@ -4525,16 +4525,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "servicenow-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "servicenow-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "servicenow-mcp",
-        "untrusted_ingress": "servicenow-mcp"
+        "untrusted_ingress": "servicenow-mcp",
+        "exfiltration": "servicenow-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -4554,16 +4554,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "vector-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "vector-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "vector-mcp",
-        "untrusted_ingress": "vector-mcp"
+        "untrusted_ingress": "vector-mcp",
+        "exfiltration": "vector-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -4649,14 +4649,14 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@apify/actors-mcp-server",
           "@chanmeng666/google-news-server",
           "@modelcontextprotocol/server-brave-search",
           "@suekou/mcp-notion-server",
           "arxiv-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@apify/actors-mcp-server",
           "@chanmeng666/google-news-server",
           "@modelcontextprotocol/server-brave-search",
@@ -4776,16 +4776,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "figma-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "figma-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "figma-mcp",
-        "untrusted_ingress": "figma-mcp"
+        "untrusted_ingress": "figma-mcp",
+        "exfiltration": "figma-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -4805,16 +4805,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "anti-default"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "anti-default"
         ]
       },
       "sole_suppliers": {
-        "private_data": "anti-default",
-        "untrusted_ingress": "anti-default"
+        "untrusted_ingress": "anti-default",
+        "private_data": "anti-default"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -4889,20 +4889,20 @@
         "tiendanube-mcp-server"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "tiendanube-mcp-server"
-        ],
         "untrusted_ingress": [
           "tiendanube-mcp-server"
         ],
         "private_data": [
           "tiendanube-mcp-server"
+        ],
+        "exfiltration": [
+          "tiendanube-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "tiendanube-mcp-server",
         "untrusted_ingress": "tiendanube-mcp-server",
-        "private_data": "tiendanube-mcp-server"
+        "private_data": "tiendanube-mcp-server",
+        "exfiltration": "tiendanube-mcp-server"
       },
       "single_package_closers": [
         "tiendanube-mcp-server"
@@ -4979,20 +4979,20 @@
         "n8n-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "n8n-mcp"
-        ],
         "untrusted_ingress": [
           "n8n-mcp"
         ],
         "private_data": [
           "n8n-mcp"
+        ],
+        "exfiltration": [
+          "n8n-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "n8n-mcp",
         "untrusted_ingress": "n8n-mcp",
-        "private_data": "n8n-mcp"
+        "private_data": "n8n-mcp",
+        "exfiltration": "n8n-mcp"
       },
       "single_package_closers": [
         "n8n-mcp"
@@ -5029,11 +5029,11 @@
         "private_data": [
           "@modelcontextprotocol/server-filesystem"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@antv/mcp-server-chart",
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@antv/mcp-server-chart",
           "@playwright/mcp"
         ]
@@ -5122,20 +5122,20 @@
         "mcp-server-browser-use"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-server-browser-use"
         ],
         "private_data": [
           "mcp-server-browser-use"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-server-browser-use"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-server-browser-use",
+        "untrusted_ingress": "mcp-server-browser-use",
         "private_data": "mcp-server-browser-use",
-        "untrusted_ingress": "mcp-server-browser-use"
+        "exfiltration": "mcp-server-browser-use"
       },
       "single_package_closers": [
         "mcp-server-browser-use"
@@ -5225,12 +5225,12 @@
         "private_data": [
           "mcp-docker"
         ],
-        "exfiltration": [
-          "context7"
-        ],
         "untrusted_ingress": [
           "context7",
           "mcp-server-brave-search"
+        ],
+        "exfiltration": [
+          "context7"
         ]
       },
       "sole_suppliers": {
@@ -5292,6 +5292,13 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
+        "untrusted_ingress": [
+          "@modelcontextprotocol/server-github",
+          "@modelcontextprotocol/server-linear",
+          "@modelcontextprotocol/server-notion",
+          "@modelcontextprotocol/server-puppeteer",
+          "@modelcontextprotocol/server-sentry"
+        ],
         "exfiltration": [
           "@modelcontextprotocol/server-figma",
           "@modelcontextprotocol/server-github",
@@ -5300,13 +5307,6 @@
           "@modelcontextprotocol/server-puppeteer",
           "@modelcontextprotocol/server-sentry",
           "@supabase/mcp-server-supabase"
-        ],
-        "untrusted_ingress": [
-          "@modelcontextprotocol/server-github",
-          "@modelcontextprotocol/server-linear",
-          "@modelcontextprotocol/server-notion",
-          "@modelcontextprotocol/server-puppeteer",
-          "@modelcontextprotocol/server-sentry"
         ],
         "private_data": [
           "@modelcontextprotocol/server-filesystem",
@@ -5358,20 +5358,20 @@
         "shadcn"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "shadcn"
         ],
         "private_data": [
           "shadcn"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "shadcn"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "shadcn",
+        "untrusted_ingress": "shadcn",
         "private_data": "shadcn",
-        "untrusted_ingress": "shadcn"
+        "exfiltration": "shadcn"
       },
       "single_package_closers": [
         "shadcn"
@@ -5393,16 +5393,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-puppeteer"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-puppeteer"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-puppeteer",
-        "untrusted_ingress": "@modelcontextprotocol/server-puppeteer"
+        "untrusted_ingress": "@modelcontextprotocol/server-puppeteer",
+        "exfiltration": "@modelcontextprotocol/server-puppeteer"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -5466,14 +5466,14 @@
         "firecrawl-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@anthropic/perplexity-mcp",
-          "@syncfusion/blazor-assistant"
-        ],
         "untrusted_ingress": [
           "@anthropic/perplexity-mcp",
           "@syncfusion/blazor-assistant",
           "firecrawl-mcp"
+        ],
+        "exfiltration": [
+          "@anthropic/perplexity-mcp",
+          "@syncfusion/blazor-assistant"
         ],
         "private_data": [
           "firecrawl-mcp"
@@ -5500,16 +5500,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-remote",
-        "untrusted_ingress": "mcp-remote"
+        "untrusted_ingress": "mcp-remote",
+        "exfiltration": "mcp-remote"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -5529,16 +5529,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "@supabase/mcp-server-supabase"
         ],
-        "private_data": [
+        "exfiltration": [
           "@supabase/mcp-server-supabase"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@supabase/mcp-server-supabase",
-        "private_data": "@supabase/mcp-server-supabase"
+        "private_data": "@supabase/mcp-server-supabase",
+        "exfiltration": "@supabase/mcp-server-supabase"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -5615,10 +5615,10 @@
         "@mzxrai/mcp-webresearch"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@mzxrai/mcp-webresearch"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@mzxrai/mcp-webresearch"
         ],
         "private_data": [
@@ -5626,8 +5626,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@mzxrai/mcp-webresearch",
         "untrusted_ingress": "@mzxrai/mcp-webresearch",
+        "exfiltration": "@mzxrai/mcp-webresearch",
         "private_data": "@bunas/fs-mcp"
       },
       "single_package_closers": [],
@@ -5785,10 +5785,10 @@
         "mcp-remote"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote"
         ],
         "private_data": [
@@ -5796,8 +5796,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-remote",
         "untrusted_ingress": "mcp-remote",
+        "exfiltration": "mcp-remote",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -5841,16 +5841,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@nanogpt/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@nanogpt/mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@nanogpt/mcp",
-        "untrusted_ingress": "@nanogpt/mcp"
+        "untrusted_ingress": "@nanogpt/mcp",
+        "exfiltration": "@nanogpt/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -5886,11 +5886,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote",
           "next-devtools-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote",
           "next-devtools-mcp"
         ]
@@ -5970,16 +5970,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "puppeteer-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "puppeteer-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "puppeteer-mcp-server",
-        "untrusted_ingress": "puppeteer-mcp-server"
+        "untrusted_ingress": "puppeteer-mcp-server",
+        "exfiltration": "puppeteer-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -6054,11 +6054,11 @@
         "tavily-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "ref-tools-mcp",
           "tavily-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "ref-tools-mcp",
           "tavily-mcp"
         ],
@@ -6089,16 +6089,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@upstash/context7-mcp",
-        "untrusted_ingress": "@upstash/context7-mcp"
+        "untrusted_ingress": "@upstash/context7-mcp",
+        "exfiltration": "@upstash/context7-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -6166,16 +6166,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "animotion-mcp"
         ],
-        "private_data": [
+        "exfiltration": [
           "animotion-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "animotion-mcp",
-        "private_data": "animotion-mcp"
+        "private_data": "animotion-mcp",
+        "exfiltration": "animotion-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -6202,20 +6202,20 @@
         "@modelcontextprotocol/server-github"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-github"
-        ],
         "untrusted_ingress": [
           "@modelcontextprotocol/server-github"
         ],
         "private_data": [
           "@modelcontextprotocol/server-github"
+        ],
+        "exfiltration": [
+          "@modelcontextprotocol/server-github"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-github",
         "untrusted_ingress": "@modelcontextprotocol/server-github",
-        "private_data": "@modelcontextprotocol/server-github"
+        "private_data": "@modelcontextprotocol/server-github",
+        "exfiltration": "@modelcontextprotocol/server-github"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-github"
@@ -6254,7 +6254,7 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp",
           "@upstash/context7-mcp",
           "@wonderwhy-er/desktop-commander",
@@ -6264,7 +6264,7 @@
           "@modelcontextprotocol/server-filesystem",
           "@wonderwhy-er/desktop-commander"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp",
           "@upstash/context7-mcp",
           "@wonderwhy-er/desktop-commander",
@@ -6292,16 +6292,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "@armoryworks/drive-mcp"
         ],
-        "private_data": [
+        "exfiltration": [
           "@armoryworks/drive-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@armoryworks/drive-mcp",
-        "private_data": "@armoryworks/drive-mcp"
+        "private_data": "@armoryworks/drive-mcp",
+        "exfiltration": "@armoryworks/drive-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -6354,10 +6354,10 @@
         "mcp-remote"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote"
         ],
         "private_data": [
@@ -6365,8 +6365,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-remote",
         "untrusted_ingress": "mcp-remote",
+        "exfiltration": "mcp-remote",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -6387,16 +6387,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@upstash/context7-mcp",
-        "untrusted_ingress": "@upstash/context7-mcp"
+        "untrusted_ingress": "@upstash/context7-mcp",
+        "exfiltration": "@upstash/context7-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -6441,10 +6441,10 @@
         "@modelcontextprotocol/server-filesystem"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@executeautomation/playwright-mcp-server"
         ],
         "private_data": [
@@ -6452,8 +6452,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@executeautomation/playwright-mcp-server",
         "untrusted_ingress": "@executeautomation/playwright-mcp-server",
+        "exfiltration": "@executeautomation/playwright-mcp-server",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -6537,20 +6537,20 @@
         "firebase-tools"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "firebase-tools"
         ],
         "private_data": [
           "firebase-tools"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "firebase-tools"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "firebase-tools",
+        "untrusted_ingress": "firebase-tools",
         "private_data": "firebase-tools",
-        "untrusted_ingress": "firebase-tools"
+        "exfiltration": "firebase-tools"
       },
       "single_package_closers": [
         "firebase-tools"
@@ -6588,16 +6588,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "skills"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "skills"
         ]
       },
       "sole_suppliers": {
-        "private_data": "skills",
-        "untrusted_ingress": "skills"
+        "untrusted_ingress": "skills",
+        "private_data": "skills"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -6624,20 +6624,20 @@
         "@modelcontextprotocol/server-github"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-github"
-        ],
         "untrusted_ingress": [
           "@modelcontextprotocol/server-github"
         ],
         "private_data": [
           "@modelcontextprotocol/server-github"
+        ],
+        "exfiltration": [
+          "@modelcontextprotocol/server-github"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-github",
         "untrusted_ingress": "@modelcontextprotocol/server-github",
-        "private_data": "@modelcontextprotocol/server-github"
+        "private_data": "@modelcontextprotocol/server-github",
+        "exfiltration": "@modelcontextprotocol/server-github"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-github"
@@ -6724,12 +6724,12 @@
         "@upstash/context7-mcp"
       ],
       "leg_suppliers": {
+        "private_data": [
+          "@fxflow/mcp-server"
+        ],
         "exfiltration": [
           "@fxflow/mcp-server",
           "@upstash/context7-mcp"
-        ],
-        "private_data": [
-          "@fxflow/mcp-server"
         ],
         "untrusted_ingress": [
           "@upstash/context7-mcp"
@@ -6864,7 +6864,7 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@hanweg/mcp-discord",
           "@modelcontextprotocol/server-github",
           "@playwright/mcp",
@@ -6875,7 +6875,7 @@
           "@modelcontextprotocol/server-github",
           "@wonderwhy-er/desktop-commander"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@hanweg/mcp-discord",
           "@modelcontextprotocol/server-github",
           "@playwright/mcp",
@@ -6945,10 +6945,6 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@aashari/mcp-server-atlassian-jira",
-          "@modelcontextprotocol/server-github"
-        ],
         "untrusted_ingress": [
           "@aashari/mcp-server-atlassian-jira",
           "@modelcontextprotocol/server-github"
@@ -6958,6 +6954,10 @@
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-github",
           "postgres-mcp"
+        ],
+        "exfiltration": [
+          "@aashari/mcp-server-atlassian-jira",
+          "@modelcontextprotocol/server-github"
         ]
       },
       "sole_suppliers": {},
@@ -6998,16 +6998,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "expect-cli"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "expect-cli"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "expect-cli",
-        "untrusted_ingress": "expect-cli"
+        "untrusted_ingress": "expect-cli",
+        "exfiltration": "expect-cli"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -7075,16 +7075,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "pgautopilot"
         ],
-        "private_data": [
+        "exfiltration": [
           "pgautopilot"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "pgautopilot",
-        "private_data": "pgautopilot"
+        "private_data": "pgautopilot",
+        "exfiltration": "pgautopilot"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -7120,16 +7120,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-remote",
-        "untrusted_ingress": "mcp-remote"
+        "untrusted_ingress": "mcp-remote",
+        "exfiltration": "mcp-remote"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -7149,16 +7149,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "task-master-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "task-master-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "task-master-mcp",
-        "untrusted_ingress": "task-master-mcp"
+        "untrusted_ingress": "task-master-mcp",
+        "exfiltration": "task-master-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -7258,16 +7258,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "git+https://github.com/dschuler36/reaper-mcp-server"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "git+https://github.com/dschuler36/reaper-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "private_data": "git+https://github.com/dschuler36/reaper-mcp-server",
-        "untrusted_ingress": "git+https://github.com/dschuler36/reaper-mcp-server"
+        "untrusted_ingress": "git+https://github.com/dschuler36/reaper-mcp-server",
+        "private_data": "git+https://github.com/dschuler36/reaper-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -7303,16 +7303,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "yamcp"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "yamcp"
         ]
       },
       "sole_suppliers": {
-        "private_data": "yamcp",
-        "untrusted_ingress": "yamcp"
+        "untrusted_ingress": "yamcp",
+        "private_data": "yamcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -7341,10 +7341,10 @@
         "@notionhq/notion-mcp-server"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@notionhq/notion-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@notionhq/notion-mcp-server"
         ],
         "private_data": [
@@ -7352,8 +7352,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@notionhq/notion-mcp-server",
         "untrusted_ingress": "@notionhq/notion-mcp-server",
+        "exfiltration": "@notionhq/notion-mcp-server",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -7383,10 +7383,10 @@
         "@modelcontextprotocol/server-filesystem"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@automatalabs/mcp-server-playwright"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@automatalabs/mcp-server-playwright"
         ],
         "private_data": [
@@ -7394,8 +7394,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@automatalabs/mcp-server-playwright",
         "untrusted_ingress": "@automatalabs/mcp-server-playwright",
+        "exfiltration": "@automatalabs/mcp-server-playwright",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -7425,11 +7425,11 @@
         "mcp-remote"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@azure-devops/mcp",
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
+          "@azure-devops/mcp",
           "mcp-remote"
         ],
         "private_data": [
@@ -7490,16 +7490,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "firecrawl-mcp"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "firecrawl-mcp"
         ]
       },
       "sole_suppliers": {
-        "private_data": "firecrawl-mcp",
-        "untrusted_ingress": "firecrawl-mcp"
+        "untrusted_ingress": "firecrawl-mcp",
+        "private_data": "firecrawl-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -7574,20 +7574,20 @@
         "vibe-coder-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "vibe-coder-mcp"
         ],
         "private_data": [
           "vibe-coder-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "vibe-coder-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "vibe-coder-mcp",
+        "untrusted_ingress": "vibe-coder-mcp",
         "private_data": "vibe-coder-mcp",
-        "untrusted_ingress": "vibe-coder-mcp"
+        "exfiltration": "vibe-coder-mcp"
       },
       "single_package_closers": [
         "vibe-coder-mcp"
@@ -7622,14 +7622,14 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@upstash/context7-mcp",
-          "next-devtools-mcp",
-          "shadcn"
-        ],
         "untrusted_ingress": [
           "@upstash/context7-mcp",
           "git+https://github.com/oraios/serena",
+          "next-devtools-mcp",
+          "shadcn"
+        ],
+        "exfiltration": [
+          "@upstash/context7-mcp",
           "next-devtools-mcp",
           "shadcn"
         ],
@@ -7671,16 +7671,16 @@
           "@modelcontextprotocol/server-filesystem",
           "tavily-mcp"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "tavily-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "tavily-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "tavily-mcp",
-        "untrusted_ingress": "tavily-mcp"
+        "untrusted_ingress": "tavily-mcp",
+        "exfiltration": "tavily-mcp"
       },
       "single_package_closers": [
         "tavily-mcp"
@@ -7821,15 +7821,15 @@
         "article-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@upstash/context7-mcp",
-          "article-mcp"
-        ],
         "untrusted_ingress": [
           "@upstash/context7-mcp",
           "article-mcp"
         ],
         "private_data": [
+          "article-mcp"
+        ],
+        "exfiltration": [
+          "@upstash/context7-mcp",
           "article-mcp"
         ]
       },
@@ -7863,20 +7863,20 @@
         "article-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "article-mcp"
-        ],
         "untrusted_ingress": [
           "article-mcp"
         ],
         "private_data": [
           "article-mcp"
+        ],
+        "exfiltration": [
+          "article-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "article-mcp",
         "untrusted_ingress": "article-mcp",
-        "private_data": "article-mcp"
+        "private_data": "article-mcp",
+        "exfiltration": "article-mcp"
       },
       "single_package_closers": [
         "article-mcp"
@@ -7911,11 +7911,11 @@
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-github"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-github",
           "@modelcontextprotocol/server-puppeteer"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-github",
           "@modelcontextprotocol/server-puppeteer"
         ]
@@ -7966,10 +7966,10 @@
         "git+https://github.com/oraios/serena"
       ],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "git+https://github.com/oraios/serena"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "git+https://github.com/oraios/serena"
         ],
         "exfiltration": [
@@ -7977,8 +7977,8 @@
         ]
       },
       "sole_suppliers": {
-        "private_data": "git+https://github.com/oraios/serena",
         "untrusted_ingress": "git+https://github.com/oraios/serena",
+        "private_data": "git+https://github.com/oraios/serena",
         "exfiltration": "@smithery/cli"
       },
       "single_package_closers": [],
@@ -8015,12 +8015,12 @@
         "@modelcontextprotocol/server-filesystem"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-brave-search",
           "@playwright/mcp",
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-brave-search",
           "@playwright/mcp",
           "@upstash/context7-mcp"
@@ -8066,16 +8066,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@executeautomation/playwright-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@executeautomation/playwright-mcp-server",
-        "untrusted_ingress": "@executeautomation/playwright-mcp-server"
+        "untrusted_ingress": "@executeautomation/playwright-mcp-server",
+        "exfiltration": "@executeautomation/playwright-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -8152,10 +8152,10 @@
         "@upstash/context7-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp"
         ],
         "private_data": [
@@ -8163,8 +8163,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@upstash/context7-mcp",
         "untrusted_ingress": "@upstash/context7-mcp",
+        "exfiltration": "@upstash/context7-mcp",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -8233,16 +8233,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-deepwiki"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-deepwiki"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-deepwiki",
-        "untrusted_ingress": "mcp-deepwiki"
+        "untrusted_ingress": "mcp-deepwiki",
+        "exfiltration": "mcp-deepwiki"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -8262,16 +8262,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@playwright/mcp",
-        "untrusted_ingress": "@playwright/mcp"
+        "untrusted_ingress": "@playwright/mcp",
+        "exfiltration": "@playwright/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -8376,17 +8376,6 @@
           "@modelcontextprotocol/server-gitlab",
           "firecrawl-mcp"
         ],
-        "exfiltration": [
-          "@agent-infra/mcp-server-browser",
-          "@apify/actors-mcp-server",
-          "@brave/brave-search-mcp-server",
-          "@kirkdeam/puppeteer-mcp-server",
-          "@modelcontextprotocol/server-github",
-          "@modelcontextprotocol/server-gitlab",
-          "@modelcontextprotocol/server-google-maps",
-          "@modelcontextprotocol/server-sentry",
-          "mcp-fetch"
-        ],
         "untrusted_ingress": [
           "@agent-infra/mcp-server-browser",
           "@apify/actors-mcp-server",
@@ -8398,6 +8387,17 @@
           "@modelcontextprotocol/server-google-maps",
           "@modelcontextprotocol/server-sentry",
           "firecrawl-mcp",
+          "mcp-fetch"
+        ],
+        "exfiltration": [
+          "@agent-infra/mcp-server-browser",
+          "@apify/actors-mcp-server",
+          "@brave/brave-search-mcp-server",
+          "@kirkdeam/puppeteer-mcp-server",
+          "@modelcontextprotocol/server-github",
+          "@modelcontextprotocol/server-gitlab",
+          "@modelcontextprotocol/server-google-maps",
+          "@modelcontextprotocol/server-sentry",
           "mcp-fetch"
         ]
       },
@@ -8425,11 +8425,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@upstash/context7-mcp"
-        ],
         "untrusted_ingress": [
           "@agentdeskai/browser-tools-mcp",
+          "@upstash/context7-mcp"
+        ],
+        "exfiltration": [
           "@upstash/context7-mcp"
         ]
       },
@@ -8486,16 +8486,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "~/Documents/GitHub/homebrew-mcp"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "~/Documents/GitHub/homebrew-mcp"
         ]
       },
       "sole_suppliers": {
-        "private_data": "~/Documents/GitHub/homebrew-mcp",
-        "untrusted_ingress": "~/Documents/GitHub/homebrew-mcp"
+        "untrusted_ingress": "~/Documents/GitHub/homebrew-mcp",
+        "private_data": "~/Documents/GitHub/homebrew-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -8524,10 +8524,10 @@
         "@playwright/mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp"
         ],
         "private_data": [
@@ -8535,8 +8535,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@playwright/mcp",
         "untrusted_ingress": "@playwright/mcp",
+        "exfiltration": "@playwright/mcp",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -8557,16 +8557,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "power-platform-orchestration-agent"
         ],
-        "private_data": [
+        "exfiltration": [
           "power-platform-orchestration-agent"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "power-platform-orchestration-agent",
-        "private_data": "power-platform-orchestration-agent"
+        "private_data": "power-platform-orchestration-agent",
+        "exfiltration": "power-platform-orchestration-agent"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -8619,10 +8619,10 @@
         "@upstash/context7-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp"
         ],
         "private_data": [
@@ -8630,8 +8630,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@upstash/context7-mcp",
         "untrusted_ingress": "@upstash/context7-mcp",
+        "exfiltration": "@upstash/context7-mcp",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -8715,18 +8715,18 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@hugeicons/mcp-server",
           "@morphllm/morphmcp",
+          "firecrawl-mcp",
           "mcp-remote",
           "next-devtools-mcp",
           "shadcn",
           "task-master-ai"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@hugeicons/mcp-server",
           "@morphllm/morphmcp",
-          "firecrawl-mcp",
           "mcp-remote",
           "next-devtools-mcp",
           "shadcn",
@@ -8771,16 +8771,16 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-brave-search",
-          "@modelcontextprotocol/server-github"
-        ],
         "untrusted_ingress": [
           "@modelcontextprotocol/server-brave-search",
           "@modelcontextprotocol/server-github"
         ],
         "private_data": [
           "@modelcontextprotocol/server-filesystem",
+          "@modelcontextprotocol/server-github"
+        ],
+        "exfiltration": [
+          "@modelcontextprotocol/server-brave-search",
           "@modelcontextprotocol/server-github"
         ]
       },
@@ -8821,16 +8821,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "git+https://github.com/oraios/serena"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "git+https://github.com/oraios/serena"
         ]
       },
       "sole_suppliers": {
-        "private_data": "git+https://github.com/oraios/serena",
-        "untrusted_ingress": "git+https://github.com/oraios/serena"
+        "untrusted_ingress": "git+https://github.com/oraios/serena",
+        "private_data": "git+https://github.com/oraios/serena"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -8861,16 +8861,16 @@
           "@modelcontextprotocol/server-postgres",
           "@modelcontextprotocol/server-slack"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-slack"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-slack"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-slack",
-        "untrusted_ingress": "@modelcontextprotocol/server-slack"
+        "untrusted_ingress": "@modelcontextprotocol/server-slack",
+        "exfiltration": "@modelcontextprotocol/server-slack"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-slack"
@@ -8899,20 +8899,20 @@
         "@modelcontextprotocol/server-github"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-github"
-        ],
         "untrusted_ingress": [
           "@browsermcp/mcp",
           "@modelcontextprotocol/server-github"
         ],
         "private_data": [
           "@modelcontextprotocol/server-github"
+        ],
+        "exfiltration": [
+          "@modelcontextprotocol/server-github"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-github",
-        "private_data": "@modelcontextprotocol/server-github"
+        "private_data": "@modelcontextprotocol/server-github",
+        "exfiltration": "@modelcontextprotocol/server-github"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-github"
@@ -9053,20 +9053,20 @@
         "@modelcontextprotocol/server-github"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-github"
-        ],
         "untrusted_ingress": [
           "@modelcontextprotocol/server-github"
         ],
         "private_data": [
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-github"
+        ],
+        "exfiltration": [
+          "@modelcontextprotocol/server-github"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-github",
-        "untrusted_ingress": "@modelcontextprotocol/server-github"
+        "untrusted_ingress": "@modelcontextprotocol/server-github",
+        "exfiltration": "@modelcontextprotocol/server-github"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-github"
@@ -9104,11 +9104,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server",
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@executeautomation/playwright-mcp-server",
           "@upstash/context7-mcp"
         ]
@@ -9132,16 +9132,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "next-devtools-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "next-devtools-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "next-devtools-mcp",
-        "untrusted_ingress": "next-devtools-mcp"
+        "untrusted_ingress": "next-devtools-mcp",
+        "exfiltration": "next-devtools-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9161,11 +9161,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote",
           "next-devtools-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote",
           "next-devtools-mcp"
         ]
@@ -9189,16 +9189,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@notionhq/notion-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@notionhq/notion-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@notionhq/notion-mcp-server",
-        "untrusted_ingress": "@notionhq/notion-mcp-server"
+        "untrusted_ingress": "@notionhq/notion-mcp-server",
+        "exfiltration": "@notionhq/notion-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9273,16 +9273,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@executeautomation/playwright-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@executeautomation/playwright-mcp-server",
-        "untrusted_ingress": "@executeautomation/playwright-mcp-server"
+        "untrusted_ingress": "@executeautomation/playwright-mcp-server",
+        "exfiltration": "@executeautomation/playwright-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9314,17 +9314,17 @@
         "private_data": [
           "@modelcontextprotocol/server-postgres"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp"
         ]
       },
       "sole_suppliers": {
         "private_data": "@modelcontextprotocol/server-postgres",
-        "exfiltration": "@playwright/mcp",
-        "untrusted_ingress": "@playwright/mcp"
+        "untrusted_ingress": "@playwright/mcp",
+        "exfiltration": "@playwright/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9360,16 +9360,16 @@
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-sqlite"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@hisma/server-puppeteer"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@hisma/server-puppeteer"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@hisma/server-puppeteer",
-        "untrusted_ingress": "@hisma/server-puppeteer"
+        "untrusted_ingress": "@hisma/server-puppeteer",
+        "exfiltration": "@hisma/server-puppeteer"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9389,16 +9389,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "/multi-llm-cross-check-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "/multi-llm-cross-check-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "/multi-llm-cross-check-mcp-server",
-        "untrusted_ingress": "/multi-llm-cross-check-mcp-server"
+        "untrusted_ingress": "/multi-llm-cross-check-mcp-server",
+        "exfiltration": "/multi-llm-cross-check-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9429,16 +9429,16 @@
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-github"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-github"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-github"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-github",
-        "untrusted_ingress": "@modelcontextprotocol/server-github"
+        "untrusted_ingress": "@modelcontextprotocol/server-github",
+        "exfiltration": "@modelcontextprotocol/server-github"
       },
       "single_package_closers": [
         "@modelcontextprotocol/server-github"
@@ -9467,20 +9467,20 @@
         "figma-developer-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "figma-developer-mcp"
-        ],
         "untrusted_ingress": [
           "figma-developer-mcp"
         ],
         "private_data": [
           "@modelcontextprotocol/server-filesystem",
           "figma-developer-mcp"
+        ],
+        "exfiltration": [
+          "figma-developer-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "figma-developer-mcp",
-        "untrusted_ingress": "figma-developer-mcp"
+        "untrusted_ingress": "figma-developer-mcp",
+        "exfiltration": "figma-developer-mcp"
       },
       "single_package_closers": [
         "figma-developer-mcp"
@@ -9518,16 +9518,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "create-better-t-stack"
         ],
-        "private_data": [
+        "exfiltration": [
           "create-better-t-stack"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "create-better-t-stack",
-        "private_data": "create-better-t-stack"
+        "private_data": "create-better-t-stack",
+        "exfiltration": "create-better-t-stack"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9579,16 +9579,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "git+https://github.com/antoinebou12/uml-mcp"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "git+https://github.com/antoinebou12/uml-mcp"
         ]
       },
       "sole_suppliers": {
-        "private_data": "git+https://github.com/antoinebou12/uml-mcp",
-        "untrusted_ingress": "git+https://github.com/antoinebou12/uml-mcp"
+        "untrusted_ingress": "git+https://github.com/antoinebou12/uml-mcp",
+        "private_data": "git+https://github.com/antoinebou12/uml-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9608,12 +9608,12 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "duckduckgo-mcp-server",
           "mcp-remote",
           "mcp-searxng"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "duckduckgo-mcp-server",
           "mcp-remote",
           "mcp-searxng"
@@ -9700,11 +9700,11 @@
           "@modelcontextprotocol/server-filesystem",
           "mcp-server-sqlite"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-brave-search",
           "@modelcontextprotocol/server-puppeteer"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-brave-search",
           "@modelcontextprotocol/server-puppeteer"
         ]
@@ -9756,17 +9756,17 @@
         "exfiltration": [
           "@smithery/cli"
         ],
-        "private_data": [
+        "untrusted_ingress": [
           "firecrawl-mcp"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "firecrawl-mcp"
         ]
       },
       "sole_suppliers": {
         "exfiltration": "@smithery/cli",
-        "private_data": "firecrawl-mcp",
-        "untrusted_ingress": "firecrawl-mcp"
+        "untrusted_ingress": "firecrawl-mcp",
+        "private_data": "firecrawl-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -9809,20 +9809,20 @@
         "shadcn"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
+          "lucide-icons-mcp",
           "shadcn"
         ],
         "private_data": [
           "shadcn"
         ],
-        "untrusted_ingress": [
-          "lucide-icons-mcp",
+        "exfiltration": [
           "shadcn"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "shadcn",
-        "private_data": "shadcn"
+        "private_data": "shadcn",
+        "exfiltration": "shadcn"
       },
       "single_package_closers": [
         "shadcn"
@@ -9904,12 +9904,12 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-github",
           "@upstash/context7-mcp",
           "shadcn"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-github",
           "@upstash/context7-mcp",
           "shadcn"
@@ -9971,15 +9971,15 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@playwright/mcp",
-          "@upstash/context7-mcp",
-          "tavily-mcp"
-        ],
         "untrusted_ingress": [
           "@playwright/mcp",
           "@upstash/context7-mcp",
           "firecrawl-mcp",
+          "tavily-mcp"
+        ],
+        "exfiltration": [
+          "@playwright/mcp",
+          "@upstash/context7-mcp",
           "tavily-mcp"
         ],
         "private_data": [
@@ -10074,16 +10074,16 @@
           "@modelcontextprotocol/server-filesystem",
           "@modelcontextprotocol/server-postgres"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@executeautomation/playwright-mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@executeautomation/playwright-mcp-server",
-        "untrusted_ingress": "@executeautomation/playwright-mcp-server"
+        "untrusted_ingress": "@executeautomation/playwright-mcp-server",
+        "exfiltration": "@executeautomation/playwright-mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10103,11 +10103,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "git+https://github.com/mumez/smalltalk-interop-mcp-server.git",
           "git+https://github.com/mumez/smalltalk-validator-mcp-server.git"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "git+https://github.com/mumez/smalltalk-interop-mcp-server.git",
           "git+https://github.com/mumez/smalltalk-validator-mcp-server.git"
         ]
@@ -10138,11 +10138,6 @@
         "@modelcontextprotocol/server-github"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@modelcontextprotocol/server-github",
-          "@notionhq/notion-mcp-server",
-          "@upstash/context7-mcp"
-        ],
         "untrusted_ingress": [
           "@modelcontextprotocol/server-github",
           "@notionhq/notion-mcp-server",
@@ -10150,6 +10145,11 @@
         ],
         "private_data": [
           "@modelcontextprotocol/server-github"
+        ],
+        "exfiltration": [
+          "@modelcontextprotocol/server-github",
+          "@notionhq/notion-mcp-server",
+          "@upstash/context7-mcp"
         ]
       },
       "sole_suppliers": {
@@ -10191,16 +10191,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "dependency-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "dependency-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "dependency-mcp",
-        "untrusted_ingress": "dependency-mcp"
+        "untrusted_ingress": "dependency-mcp",
+        "exfiltration": "dependency-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10348,16 +10348,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "specky-sdd"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "specky-sdd"
         ]
       },
       "sole_suppliers": {
-        "private_data": "specky-sdd",
-        "untrusted_ingress": "specky-sdd"
+        "untrusted_ingress": "specky-sdd",
+        "private_data": "specky-sdd"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10409,16 +10409,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "@azure/mcp"
         ],
-        "private_data": [
+        "exfiltration": [
           "@azure/mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@azure/mcp",
-        "private_data": "@azure/mcp"
+        "private_data": "@azure/mcp",
+        "exfiltration": "@azure/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10478,16 +10478,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@upstash/context7-mcp",
-        "untrusted_ingress": "@upstash/context7-mcp"
+        "untrusted_ingress": "@upstash/context7-mcp",
+        "exfiltration": "@upstash/context7-mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10547,16 +10547,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@playwright/mcp",
-        "untrusted_ingress": "@playwright/mcp"
+        "untrusted_ingress": "@playwright/mcp",
+        "exfiltration": "@playwright/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10576,11 +10576,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp",
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp",
           "@upstash/context7-mcp"
         ]
@@ -10611,12 +10611,12 @@
         "shadcn"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server",
           "@upstash/context7-mcp",
           "shadcn"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@executeautomation/playwright-mcp-server",
           "@upstash/context7-mcp",
           "shadcn"
@@ -10744,16 +10744,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-brave-search"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-brave-search"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@modelcontextprotocol/server-brave-search",
-        "untrusted_ingress": "@modelcontextprotocol/server-brave-search"
+        "untrusted_ingress": "@modelcontextprotocol/server-brave-search",
+        "exfiltration": "@modelcontextprotocol/server-brave-search"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10780,20 +10780,20 @@
         "figma-developer-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "figma-developer-mcp"
-        ],
         "untrusted_ingress": [
           "figma-developer-mcp"
         ],
         "private_data": [
           "figma-developer-mcp"
+        ],
+        "exfiltration": [
+          "figma-developer-mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "figma-developer-mcp",
         "untrusted_ingress": "figma-developer-mcp",
-        "private_data": "figma-developer-mcp"
+        "private_data": "figma-developer-mcp",
+        "exfiltration": "figma-developer-mcp"
       },
       "single_package_closers": [
         "figma-developer-mcp"
@@ -10815,11 +10815,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp",
           "obsidian-mcp-server"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp",
           "obsidian-mcp-server"
         ]
@@ -10931,16 +10931,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "/home/user/github/joern_mcp"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "/home/user/github/joern_mcp"
         ]
       },
       "sole_suppliers": {
-        "private_data": "/home/user/github/joern_mcp",
-        "untrusted_ingress": "/home/user/github/joern_mcp"
+        "untrusted_ingress": "/home/user/github/joern_mcp",
+        "private_data": "/home/user/github/joern_mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -10991,20 +10991,20 @@
         "@sgx-labs/same"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@sgx-labs/same"
-        ],
         "untrusted_ingress": [
           "@sgx-labs/same"
         ],
         "private_data": [
           "@sgx-labs/same"
+        ],
+        "exfiltration": [
+          "@sgx-labs/same"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@sgx-labs/same",
         "untrusted_ingress": "@sgx-labs/same",
-        "private_data": "@sgx-labs/same"
+        "private_data": "@sgx-labs/same",
+        "exfiltration": "@sgx-labs/same"
       },
       "single_package_closers": [
         "@sgx-labs/same"
@@ -11026,16 +11026,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "mcp-remote"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "mcp-remote",
-        "untrusted_ingress": "mcp-remote"
+        "untrusted_ingress": "mcp-remote",
+        "exfiltration": "mcp-remote"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -11062,12 +11062,12 @@
         "task-master-ai"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
+          "@agentdeskai/browser-tools-mcp",
           "@playwright/mcp",
           "task-master-ai"
         ],
-        "untrusted_ingress": [
-          "@agentdeskai/browser-tools-mcp",
+        "exfiltration": [
           "@playwright/mcp",
           "task-master-ai"
         ],
@@ -11098,11 +11098,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server",
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@executeautomation/playwright-mcp-server",
           "@upstash/context7-mcp"
         ]
@@ -11126,16 +11126,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "private_data": [
+        "untrusted_ingress": [
           "@siddharthakatiyar/contextos"
         ],
-        "untrusted_ingress": [
+        "private_data": [
           "@siddharthakatiyar/contextos"
         ]
       },
       "sole_suppliers": {
-        "private_data": "@siddharthakatiyar/contextos",
-        "untrusted_ingress": "@siddharthakatiyar/contextos"
+        "untrusted_ingress": "@siddharthakatiyar/contextos",
+        "private_data": "@siddharthakatiyar/contextos"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -11167,14 +11167,14 @@
         "@modelcontextprotocol/server-postgres"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@playwright/mcp",
-          "@upstash/context7-mcp"
-        ],
         "untrusted_ingress": [
           "@playwright/mcp",
           "@upstash/context7-mcp",
           "mcp-fetch-server"
+        ],
+        "exfiltration": [
+          "@playwright/mcp",
+          "@upstash/context7-mcp"
         ],
         "private_data": [
           "@modelcontextprotocol/server-postgres"
@@ -11201,16 +11201,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "private_data": [
           "@supabase/mcp-server"
         ],
-        "private_data": [
+        "exfiltration": [
           "@supabase/mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@supabase/mcp-server",
-        "private_data": "@supabase/mcp-server"
+        "private_data": "@supabase/mcp-server",
+        "exfiltration": "@supabase/mcp-server"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -11230,16 +11230,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@playwright/mcp",
-        "untrusted_ingress": "@playwright/mcp"
+        "untrusted_ingress": "@playwright/mcp",
+        "exfiltration": "@playwright/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -11266,18 +11266,18 @@
         "context-mode"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@playwright/mcp",
-          "@upstash/context7-mcp",
-          "context-mode",
-          "mcp-remote"
-        ],
         "untrusted_ingress": [
           "@playwright/mcp",
           "@upstash/context7-mcp",
           "context-mode",
           "mcp-remote",
           "memsearch-mcp"
+        ],
+        "exfiltration": [
+          "@playwright/mcp",
+          "@upstash/context7-mcp",
+          "context-mode",
+          "mcp-remote"
         ],
         "private_data": [
           "context-mode"
@@ -11354,11 +11354,11 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-brave-search",
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-brave-search",
           "@playwright/mcp"
         ]
@@ -11410,17 +11410,17 @@
         "private_data": [
           "@modelcontextprotocol/server-postgres"
         ],
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp"
         ]
       },
       "sole_suppliers": {
         "private_data": "@modelcontextprotocol/server-postgres",
-        "exfiltration": "@playwright/mcp",
-        "untrusted_ingress": "@playwright/mcp"
+        "untrusted_ingress": "@playwright/mcp",
+        "exfiltration": "@playwright/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -11594,12 +11594,12 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@modelcontextprotocol/server-slack",
           "@notionhq/notion-mcp-server",
           "mcp-remote"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@modelcontextprotocol/server-slack",
           "@notionhq/notion-mcp-server",
           "mcp-remote"
@@ -11663,16 +11663,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@robertn702/playwright-mcp-electron"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@robertn702/playwright-mcp-electron"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@robertn702/playwright-mcp-electron",
-        "untrusted_ingress": "@robertn702/playwright-mcp-electron"
+        "untrusted_ingress": "@robertn702/playwright-mcp-electron",
+        "exfiltration": "@robertn702/playwright-mcp-electron"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -11701,10 +11701,10 @@
         "@upstash/context7-mcp"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp"
         ],
         "private_data": [
@@ -11712,8 +11712,8 @@
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@upstash/context7-mcp",
         "untrusted_ingress": "@upstash/context7-mcp",
+        "exfiltration": "@upstash/context7-mcp",
         "private_data": "@modelcontextprotocol/server-filesystem"
       },
       "single_package_closers": [],
@@ -11741,20 +11741,20 @@
         "task-master-ai"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "task-master-ai"
         ],
         "private_data": [
           "task-master-ai"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "task-master-ai"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "task-master-ai",
+        "untrusted_ingress": "task-master-ai",
         "private_data": "task-master-ai",
-        "untrusted_ingress": "task-master-ai"
+        "exfiltration": "task-master-ai"
       },
       "single_package_closers": [
         "task-master-ai"
@@ -11783,20 +11783,20 @@
         "@sentry/mcp-server"
       ],
       "leg_suppliers": {
-        "exfiltration": [
-          "@sentry/mcp-server"
-        ],
         "untrusted_ingress": [
           "@sentry/mcp-server"
         ],
         "private_data": [
           "@modelcontextprotocol/server-redis",
           "@sentry/mcp-server"
+        ],
+        "exfiltration": [
+          "@sentry/mcp-server"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@sentry/mcp-server",
-        "untrusted_ingress": "@sentry/mcp-server"
+        "untrusted_ingress": "@sentry/mcp-server",
+        "exfiltration": "@sentry/mcp-server"
       },
       "single_package_closers": [
         "@sentry/mcp-server"
@@ -11863,14 +11863,14 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@executeautomation/playwright-mcp-server",
-          "@smithery/cli",
-          "shadcn"
-        ],
         "untrusted_ingress": [
           "@executeautomation/playwright-mcp-server",
           "firecrawl-mcp",
+          "shadcn"
+        ],
+        "exfiltration": [
+          "@executeautomation/playwright-mcp-server",
+          "@smithery/cli",
           "shadcn"
         ],
         "private_data": [
@@ -11938,11 +11938,11 @@
         "shadcn"
       ],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@upstash/context7-mcp",
           "shadcn"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@upstash/context7-mcp",
           "shadcn"
         ],
@@ -11989,16 +11989,16 @@
       "smallest_closure_size": null,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
+        "untrusted_ingress": [
           "@playwright/mcp"
         ],
-        "untrusted_ingress": [
+        "exfiltration": [
           "@playwright/mcp"
         ]
       },
       "sole_suppliers": {
-        "exfiltration": "@playwright/mcp",
-        "untrusted_ingress": "@playwright/mcp"
+        "untrusted_ingress": "@playwright/mcp",
+        "exfiltration": "@playwright/mcp"
       },
       "single_package_closers": [],
       "min_evidence_tier": 1,
@@ -12055,14 +12055,14 @@
       "smallest_closure_size": 1,
       "critical_packages": [],
       "leg_suppliers": {
-        "exfiltration": [
-          "@jpisnice/shadcn-ui-mcp-server",
-          "@modelcontextprotocol/server-github",
-          "@upstash/context7-mcp"
-        ],
         "untrusted_ingress": [
           "@jpisnice/shadcn-ui-mcp-server",
           "@masonator/coolify-mcp",
+          "@modelcontextprotocol/server-github",
+          "@upstash/context7-mcp"
+        ],
+        "exfiltration": [
+          "@jpisnice/shadcn-ui-mcp-server",
           "@modelcontextprotocol/server-github",
           "@upstash/context7-mcp"
         ],

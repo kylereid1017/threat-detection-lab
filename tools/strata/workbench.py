@@ -1674,19 +1674,30 @@ loadPreset("venom");
 <script id="lab-guide-data" type="application/json">
 {{
   "home": "../../index.html",
-  "badge": "PhaaS Attribution",
+  "badge": "Phishing Attribution",
   "title": "Project STRATA Workbench",
-  "summary": "Glass-box bipartite attribution connecting Stage 1 MIME/Auth Paradoxes, JS anti-analysis gates, and post-auth replay across 29,769 artifacts.",
+  "summary": "Fingerprints phishing toolkit structure across email headers, landing pages, and post-auth replay.",
+  "intro": {{
+    "kicker": "Phishing Attribution · Detection Engineering",
+    "headline": "Tracking Phishing Kits That Pass Every Email Check",
+    "story": "Two-thirds of modern phishing emails now pass both SPF and DKIM because attackers send through compromised legitimate mail servers. Project STRATA ignores spoofed domains and looks deeper — linking campaigns by the underlying kit's MIME serialization, evasion scripts, and post-login behavior.",
+    "takeaway": "Clustered 54 active phishing kits with zero false alarms across 3,481 legitimate emails (29,769 total artifacts tested).",
+    "tryIt": "Click through the 3 attack stages in Tab 1, explore the interactive campaign graph in Tab 3, or test a sample live in Tab 5."
+  }},
+  "hideInOverview": [".topnav", ".eyebrow", ".container > h1", ".container > .subtitle"],
+  "foldInOverview": [
+    {{"selector": ".kpi-grid", "label": "full 9-gate telemetry breakdown (29,769 artifacts)"}}
+  ],
   "steps": [
-    "Click the 3 seam stages in Tab 1 (LureDNA, GateLens, GhostTrace) to see which invariants survive brand and domain rotation.",
-    "Explore Tab 2 and Tab 3 to click bipartite graph nodes, inspect line-cited proofs, and check Gate 9 counterfactual evasion cost.",
-    "Open Tab 5 (Live Deconstructor) and click Run Live STRATA Deconstructor on any preset or your own synthetic MIME/HTML/logs."
+    "Click the 3 stages in Tab 1 to see what structural clues survive when attackers rotate domains and brands.",
+    "Open Tabs 2 and 3 to inspect the interactive campaign graph, line-cited proofs, and evasion cost.",
+    "Open Tab 5 (Live Deconstructor) and click Run Live STRATA Deconstructor on any preset."
   ],
   "tips": [
-    {{"selector": "button[data-tab='tab-disposition']", "text": "Ranks clusters by Benign LLR, 95% Wilson false-positive upper bound, and Gate 9 counterfactual evasion cost (k)."}},
-    {{"selector": "button[data-tab='tab-graph']", "text": "Interactive bipartite SVG linking phishing artifacts to shared builder invariants, with v1->v2 kit diff and YARA/Sigma drafts."}},
-    {{"selector": "button[data-tab='tab-live']", "text": "Runs LureDNA, GateLens, GhostTrace, and DispositionEngine 100% locally in your browser with zero network calls."}},
-    {{"selector": "#run-live-btn", "text": "Parses the 3 stage inputs and outputs line-cited EvidenceRecords, Disposition tier, and synthesized YARA/Sigma rules."}}
+    {{"selector": "button[data-tab='tab-disposition']", "text": "Ranks phishing clusters by rarity likelihood, false-positive bounds, and how many independent layers an attacker must rewrite to evade."}},
+    {{"selector": "button[data-tab='tab-graph']", "text": "Interactive bipartite graph linking phishing samples to shared kit traits, plus auto-generated YARA/Sigma drafts."}},
+    {{"selector": "button[data-tab='tab-live']", "text": "Runs the full STRATA detector 100% locally in your browser with zero network calls."}},
+    {{"selector": "#run-live-btn", "text": "Evaluates the 3 stage inputs and outputs cited evidence records, verdict tier, and draft rules."}}
   ]
 }}
 </script>

@@ -12,8 +12,12 @@
       return;
     }
 
-    // Closed by default: on-demand drawer never pushes content down
     var isHidden = true;
+    var hasProgressive = Boolean(
+      (cfg.hideInOverview && cfg.hideInOverview.length) ||
+      (cfg.foldInOverview && cfg.foldInOverview.length)
+    );
+    var currentMode = "overview";
 
     // Remove redundant legacy top back-links when the unified shell bar renders
     var legacy = document.querySelectorAll("[data-lab-legacy-back], a.back-link");
@@ -38,16 +42,16 @@
     } else {
       var hubTitle = document.createElement("span");
       hubTitle.className = "lab-topbar-home";
-      hubTitle.textContent = "TDL // INDEX";
+      hubTitle.textContent = "THREAT DETECTION LAB";
       left.appendChild(hubTitle);
     }
 
-    var sep = document.createElement("span");
-    sep.className = "lab-topbar-sep";
-    sep.setAttribute("aria-hidden", "true");
-    left.appendChild(sep);
-
     if (cfg.badge) {
+      var sep = document.createElement("span");
+      sep.className = "lab-topbar-sep";
+      sep.setAttribute("aria-hidden", "true");
+      left.appendChild(sep);
+
       var badge = document.createElement("span");
       badge.className = "lab-topbar-badge";
       badge.textContent = cfg.badge;
@@ -61,14 +65,43 @@
       left.appendChild(pageTitle);
     }
 
+    var right = document.createElement("div");
+    right.className = "lab-topbar-right";
+
+    var btnOverview = null;
+    var btnTechnical = null;
+    if (hasProgressive) {
+      var modeSwitch = document.createElement("div");
+      modeSwitch.className = "lab-mode-switch";
+      modeSwitch.setAttribute("role", "group");
+      modeSwitch.setAttribute("aria-label", "Detail level");
+
+      btnOverview = document.createElement("button");
+      btnOverview.type = "button";
+      btnOverview.className = "lab-mode-btn";
+      btnOverview.textContent = "Overview";
+      btnOverview.setAttribute("aria-pressed", "true");
+
+      btnTechnical = document.createElement("button");
+      btnTechnical.type = "button";
+      btnTechnical.className = "lab-mode-btn";
+      btnTechnical.textContent = "Full Technical";
+      btnTechnical.setAttribute("aria-pressed", "false");
+
+      modeSwitch.appendChild(btnOverview);
+      modeSwitch.appendChild(btnTechnical);
+      right.appendChild(modeSwitch);
+    }
+
     var toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "lab-topbar-btn";
     toggleBtn.textContent = "? GUIDE";
     toggleBtn.setAttribute("aria-expanded", "false");
+    right.appendChild(toggleBtn);
 
     topbar.appendChild(left);
-    topbar.appendChild(toggleBtn);
+    topbar.appendChild(right);
 
     // On-demand 3-step guide drawer
     var guide = document.createElement("aside");
@@ -82,7 +115,7 @@
     var headText = document.createElement("div");
     var heading = document.createElement("div");
     heading.className = "lab-guide-heading";
-    heading.textContent = "OPERATOR GUIDE // 3 STEPS";
+    heading.textContent = "QUICK START // 3 STEPS";
     headText.appendChild(heading);
 
     if (cfg.summary) {
@@ -122,7 +155,7 @@
 
     var foot = document.createElement("div");
     foot.className = "lab-guide-foot";
-    foot.textContent = "TIP: Hover or click any [?] badge on controls for inline technical notes.";
+    foot.textContent = "TIP: Hover or click any [?] badge on controls for inline notes.";
     guide.appendChild(foot);
 
     function setGuideHidden(nextHidden) {
@@ -141,6 +174,162 @@
 
     document.body.insertBefore(guide, document.body.firstChild);
     document.body.insertBefore(topbar, guide);
+
+    // Optional plain-English Intro Card for child artifacts
+    if (cfg.intro && cfg.intro.headline) {
+      var introWrap = document.createElement("div");
+      introWrap.className = "lab-intro-wrap";
+
+      var introCard = document.createElement("section");
+      introCard.className = "lab-intro";
+      introCard.setAttribute("aria-label", "Project overview");
+
+      if (cfg.intro.kicker) {
+        var kicker = document.createElement("div");
+        kicker.className = "lab-intro-kicker";
+        kicker.textContent = cfg.intro.kicker;
+        introCard.appendChild(kicker);
+      }
+
+      var h1 = document.createElement("h1");
+      h1.className = "lab-intro-h1";
+      h1.textContent = cfg.intro.headline;
+      introCard.appendChild(h1);
+
+      if (cfg.intro.story) {
+        var story = document.createElement("p");
+        story.className = "lab-intro-story";
+        story.textContent = cfg.intro.story;
+        introCard.appendChild(story);
+      }
+
+      if (cfg.intro.takeaway || cfg.intro.tryIt) {
+        var grid = document.createElement("div");
+        grid.className = "lab-intro-grid";
+
+        if (cfg.intro.takeaway) {
+          var colA = document.createElement("div");
+          var lblA = document.createElement("div");
+          lblA.className = "lab-intro-lbl pine";
+          lblA.textContent = "KEY TAKEAWAY";
+          var valA = document.createElement("p");
+          valA.className = "lab-intro-val";
+          valA.textContent = cfg.intro.takeaway;
+          colA.appendChild(lblA);
+          colA.appendChild(valA);
+          grid.appendChild(colA);
+        }
+
+        if (cfg.intro.tryIt) {
+          var colB = document.createElement("div");
+          var lblB = document.createElement("div");
+          lblB.className = "lab-intro-lbl signal";
+          lblB.textContent = "HOW TO TRY IT";
+          var valB = document.createElement("p");
+          valB.className = "lab-intro-val";
+          valB.textContent = cfg.intro.tryIt;
+          colB.appendChild(lblB);
+          colB.appendChild(valB);
+          grid.appendChild(colB);
+        }
+
+        introCard.appendChild(grid);
+      }
+
+      introWrap.appendChild(introCard);
+      guide.insertAdjacentElement("afterend", introWrap);
+    }
+
+    // Progressive disclosure setup
+    var overviewHiddenEls = [];
+    (cfg.hideInOverview || []).forEach(function (sel) {
+      try {
+        document.querySelectorAll(sel).forEach(function (el) {
+          overviewHiddenEls.push(el);
+        });
+      } catch (e) {}
+    });
+
+    var foldEntries = [];
+    (cfg.foldInOverview || []).forEach(function (item) {
+      if (!item || !item.selector || !item.label) return;
+      var target = null;
+      try {
+        target = document.querySelector(item.selector);
+      } catch (e) {
+        return;
+      }
+      if (!target || !target.parentNode) return;
+
+      var bar = document.createElement("button");
+      bar.type = "button";
+      bar.className = "lab-fold-bar";
+      bar.setAttribute("aria-expanded", "false");
+
+      var titleSpan = document.createElement("span");
+      titleSpan.textContent = "+ Show " + item.label;
+      var hintSpan = document.createElement("span");
+      hintSpan.className = "lab-fold-hint";
+      hintSpan.textContent = "TECHNICAL DETAIL";
+
+      bar.appendChild(titleSpan);
+      bar.appendChild(hintSpan);
+      target.parentNode.insertBefore(bar, target);
+
+      var entry = { el: target, bar: bar, titleSpan: titleSpan, label: item.label, expanded: false };
+      foldEntries.push(entry);
+
+      bar.addEventListener("click", function () {
+        entry.expanded = !entry.expanded;
+        if (entry.expanded) {
+          entry.el.classList.remove("lab-folded-hidden");
+          entry.titleSpan.textContent = "\u2212 Hide " + entry.label;
+          entry.bar.setAttribute("aria-expanded", "true");
+        } else {
+          entry.el.classList.add("lab-folded-hidden");
+          entry.titleSpan.textContent = "+ Show " + entry.label;
+          entry.bar.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    function applyMode(mode) {
+      currentMode = mode;
+      if (btnOverview && btnTechnical) {
+        btnOverview.setAttribute("aria-pressed", String(mode === "overview"));
+        btnTechnical.setAttribute("aria-pressed", String(mode === "technical"));
+      }
+      if (mode === "technical") {
+        overviewHiddenEls.forEach(function (el) {
+          el.classList.remove("lab-overview-hidden");
+        });
+        foldEntries.forEach(function (entry) {
+          entry.el.classList.remove("lab-folded-hidden");
+          entry.bar.hidden = true;
+        });
+      } else {
+        overviewHiddenEls.forEach(function (el) {
+          el.classList.add("lab-overview-hidden");
+        });
+        foldEntries.forEach(function (entry) {
+          entry.expanded = false;
+          entry.el.classList.add("lab-folded-hidden");
+          entry.bar.hidden = false;
+          entry.titleSpan.textContent = "+ Show " + entry.label;
+          entry.bar.setAttribute("aria-expanded", "false");
+        });
+      }
+    }
+
+    if (hasProgressive) {
+      applyMode("overview");
+      btnOverview.addEventListener("click", function () {
+        if (currentMode !== "overview") applyMode("overview");
+      });
+      btnTechnical.addEventListener("click", function () {
+        if (currentMode !== "technical") applyMode("technical");
+      });
+    }
 
     // Floating viewport-clamped tooltip popover
     var pop = document.createElement("div");
@@ -178,7 +367,6 @@
       pop.style.left = Math.round(leftPos) + "px";
     }
 
-    // Attach ? badges to target controls/metrics
     (cfg.tips || []).forEach(function (tip) {
       if (!tip || !tip.selector || !tip.text) return;
       var target = null;

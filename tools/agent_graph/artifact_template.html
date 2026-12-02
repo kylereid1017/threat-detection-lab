@@ -320,7 +320,7 @@
   </section>
 
   <!-- Ecosystem Population Findings: Distance Distribution & Co-Installation Network -->
-  <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5">
+  <section id="ecosystemSection" class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5">
     <div class="panel p-4">
       <h2 class="text-[11px] tracking-[0.18em] uppercase mb-2 font-semibold" style="color: var(--muted)">Distance-to-Closure Distribution</h2>
       <p class="text-[10px] mb-3" style="color: var(--subtle)">Empirical distance (missing legs to lethal trifecta) across 336 deduplicated configurations.</p>
@@ -1246,19 +1246,31 @@ if (DATA.installations.length) selectConfig(0); else loadExample();
 <script id="lab-guide-data" type="application/json">
 {
   "home": "../../index.html",
-  "badge": "Flagship Analyzer",
+  "badge": "AI Agent Security",
   "title": "Agent Exposure Review",
-  "summary": "Computes whether installed MCP servers close a 3-leg exfiltration chain (Private Data + Untrusted Ingress + Exfiltration).",
+  "summary": "Maps how combined AI plugins create hidden data-leak chains and finds the single plugin to remove.",
+  "intro": {
+    "kicker": "AI Agent Security · Configuration Analyzer",
+    "headline": "Stopping AI Agents From Quietly Leaking Secrets",
+    "story": "Individual AI plugins often look harmless on their own. When you combine a plugin that reads private files, one that pulls untrusted web content, and one that can send data outward, they quietly form an end-to-end leak path. Paste any AI assistant setup below to map those chains.",
+    "takeaway": "Across 336 real public AI setups, 1 in 4 were silently exposed — and 68 more were one plugin away.",
+    "tryIt": "Click Example (left) or pick any setup from Measured corpus to map the chain, then add or remove a plugin in the sandbox below."
+  },
+  "hideInOverview": ["body > header"],
+  "foldInOverview": [
+    {"selector": "#corpusStats", "label": "336-config corpus summary metrics"},
+    {"selector": "#presetButtonsGroup", "label": "edge-case precipice presets"},
+    {"selector": "#ecosystemSection", "label": "ecosystem population distribution & co-install charts"}
+  ],
   "steps": [
     "Click Example or any row in Measured corpus (left) to load a real mcpServers JSON configuration.",
-    "Inspect the Capability graph (center) and Verdict (right) to see which packages close the 3-leg trifecta.",
-    "Use Presets or Add package to test what adding or removing a single tool changes in the marginal table."
+    "Inspect the Capability graph (center) and Verdict (right) to see which tools close the 3-part leak chain.",
+    "Use Add tool below to test what adding or removing a single plugin changes, or switch to Full Technical in the top bar."
   ],
   "tips": [
-    {"selector": "#analyzeBtn", "text": "Parses the JSON block in the browser (nothing is uploaded) and recomputes all 3 capability legs and minimal cut-sets."},
-    {"selector": "#toggleGraphViewBtn", "text": "Switches the center pane between the interactive node-link graph and an accessible capability table."},
-    {"selector": "#presetButtonsGroup", "text": "Loads synthetic edge-case configs missing exactly 1 leg (d=1) so you can see one added tool close the chain."},
-    {"selector": "#pkgSearchInput", "text": "Search or pick any of the classified MCP packages to simulate adding it to your active working set."}
+    {"selector": "#analyzeBtn", "text": "Evaluates your JSON setup locally in the browser (nothing is uploaded) and finds minimal sets of plugins to break any leak chain."},
+    {"selector": "#toggleGraphViewBtn", "text": "Switches the center pane between the visual node-link graph and a compact table."},
+    {"selector": "#pkgSearchInput", "text": "Search any classified MCP package to simulate adding it to your active toolset."}
   ]
 }
 </script>

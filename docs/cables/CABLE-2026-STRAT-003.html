@@ -637,15 +637,26 @@
   "home": "../../index.html",
   "badge": "Archived Cable",
   "title": "CABLE-2026-STRAT-003",
-  "summary": "Historical provenance brief (retracted aggregate figures noted above) with interactive evasion cluster inspector and chain simulator.",
+  "summary": "Archived provenance record (aggregate figures retracted 2026-09-10) with interactive evasion inspector.",
+  "intro": {
+    "kicker": "Provenance Archive · Retracted Figures Noted",
+    "headline": "Archived Simulation Brief (STRAT-003)",
+    "story": "This earlier simulation brief is preserved for historical transparency after an internal audit flagged that its aggregate denominators mixed benign noise-floor events with attack probes. Corrected figures live in ERRATA-2026-09-10 and STRAT-004.",
+    "takeaway": "Preserved openly as part of the lab's anti-circular measurement and errata policy.",
+    "tryIt": "Use the 4 evasion cluster buttons (A-D) and chain simulator below to explore how individual evasion patterns operate."
+  },
+  "hideInOverview": [],
+  "foldInOverview": [
+    {"selector": "body > header", "label": "archived cable classification header & metadata"}
+  ],
   "steps": [
-    "Note the 2026-09-10 retraction banner at the top and follow ERRATA-2026-09-10 / STRAT-004 for corrected figures.",
-    "Click any of the 4 Evasion Cluster cards (A through D) to inspect its attack vector, blindspot, and mitigation.",
-    "Click Run Intrusion Chain Simulation to step through how primary evasions get intercepted by downstream gates."
+    "Review the 2026-09-10 retraction notice and follow ERRATA-2026-09-10 / STRAT-004 for corrected numbers.",
+    "Click any of the 4 Evasion Cluster cards (A through D) to inspect its attack vector and mitigation.",
+    "Click Run Intrusion Chain Simulation to step through downstream detection gates."
   ],
   "tips": [
-    {"selector": "#btn-cluster-A", "text": "Selects evasion cluster A-D to populate the forensic breakdown and linked detection cable below."},
-    {"selector": "#sim-gate-1", "text": "Interactive 5-gate simulation showing early evasion followed by downstream interception."}
+    {"selector": "#btn-cluster-A", "text": "Selects evasion cluster A-D to show its attack command, blindspot, and fix."},
+    {"selector": "#sim-gate-1", "text": "Interactive 5-gate simulation demonstrating early evasion followed by downstream containment."}
   ]
 }
 </script>
