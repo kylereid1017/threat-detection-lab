@@ -25,7 +25,7 @@ class ThreatHuntQuery:
 HUNT_QUERY_PACK: tuple[ThreatHuntQuery, ...] = (
     ThreatHuntQuery(
         query_id="HUNT-OSQ-WIN-001",
-        title="Windows Registry RunMRU & User-Writable Run Key Persistence",
+        title="Windows Registry RunMRU (Win+R History) & User-Writable Run Key Persistence",
         engine="osquery",
         platform="windows",
         mitre_technique="T1204.004",
@@ -40,15 +40,14 @@ HUNT_QUERY_PACK: tuple[ThreatHuntQuery, ...] = (
     ),
     ThreatHuntQuery(
         query_id="HUNT-OSQ-LIN-001",
-        title="Linux Fileless Execution (memfd_create) & ld.so.preload Rootkit Check",
+        title="Linux Fileless Execution (memfd_create & Deleted Binaries)",
         engine="osquery",
         platform="linux",
         mitre_technique="T1620",
-        hypothesis="In-memory ELF implants execute from anonymous /memfd: descriptors or hijack dynamic linking via /etc/ld.so.preload.",
+        hypothesis="In-memory ELF implants execute from anonymous /memfd: descriptors or delete their binary after launch. osquery cannot see environment variables in cmdline, so LD_PRELOAD hijacking needs a separate check of /etc/ld.so.preload.",
         query_text=(
-            "SELECT p.pid, p.name, p.path, p.cmdline, p.cwd FROM processes p "
-            "WHERE p.path LIKE '/memfd:%' OR p.path LIKE '%(deleted)%' "
-            "OR p.cmdline LIKE '%LD_PRELOAD%';"
+            "SELECT p.pid, p.name, p.path, p.cmdline, p.on_disk FROM processes p "
+            "WHERE p.on_disk = 0 OR p.path LIKE '/memfd:%' OR p.path LIKE '%(deleted)%';"
         ),
     ),
     ThreatHuntQuery(
@@ -63,7 +62,7 @@ HUNT_QUERY_PACK: tuple[ThreatHuntQuery, ...] = (
             "FROM launchd l LEFT JOIN signature s ON l.program = s.path "
             "WHERE l.run_at_load = '1' AND (l.program_arguments LIKE '%/tmp/%' "
             "OR l.program_arguments LIKE '%/Users/Shared/%' OR l.program_arguments LIKE '%osascript%' "
-            "OR s.authority = '' OR s.authority IS NULL);"
+            "OR s.signed = 0);"
         ),
     ),
     ThreatHuntQuery(
@@ -74,9 +73,9 @@ HUNT_QUERY_PACK: tuple[ThreatHuntQuery, ...] = (
         mitre_technique="T1055.012",
         hypothesis="Reflective DLL loaders (Cobalt Strike, Lumma Stealer) allocate private PAGE_EXECUTE_READWRITE memory regions not backed by disk.",
         query_text=(
-            "SELECT Pid, Name, CommandLine, Address, Size, Protection "
-            "FROM Artifact.Windows.Detection.Yara.Process() "
-            "WHERE Protection =~ 'rwx' AND MappingName = ''"
+            # Windows.Detection.Yara.Process returns YARA hits and has no
+            # Protection/MappingName columns; Malfind reports private executable memory.
+            "SELECT * FROM Artifact.Windows.Detection.Malfind()"
         ),
     ),
     ThreatHuntQuery(
