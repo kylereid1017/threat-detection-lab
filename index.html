@@ -262,7 +262,7 @@
       focused on AI agent security, modern phishing attribution, and where detection rules actually break.
     </p>
     <p class="orient">
-      Every project below runs right in your browser with real sample data and zero external dependencies. Start with any of the three below.
+      Every project below runs right in your browser with zero external dependencies. Each page says which numbers come from public real-world data and which come from synthetic test cases. Start with any of the three below.
     </p>
   </header>
 
@@ -285,7 +285,7 @@
           </div>
         </div>
         <div class="case-foot">
-          <span class="impact">Impact: Evaluated 336 real public setups &mdash; <strong>1 in 4 were silently exposed</strong> through combined tools.</span>
+          <span class="impact">Impact: In 336 real public setups, <strong>1 in 4 had every ingredient of a leak path</strong>. In 8%, it only happened because of how tools were combined.</span>
           <span class="cta">Explore analyzer &rarr;</span>
         </div>
       </a>
@@ -306,7 +306,7 @@
           </div>
         </div>
         <div class="case-foot">
-          <span class="impact">Impact: Tested honestly against <strong>2,100+ prompt-injection attacks</strong>, including where it still misses.</span>
+          <span class="impact">Impact: Tested against <strong>2,108 prompt-injection cases</strong> from a public research benchmark, including the ones it still misses.</span>
           <span class="cta">Try live wire replay &rarr;</span>
         </div>
       </a>
@@ -315,19 +315,19 @@
         <div class="case-top">
           <span class="case-theme">Phishing Attribution &middot; Detection Engineering</span>
         </div>
-        <h2>Tracking Phishing Kits That Pass Every Email Check</h2>
+        <h2>Tracking Phishing Kits That Pass SPF and DKIM</h2>
         <div class="case-grid">
           <div class="case-field">
             <div class="case-field-lbl">The Problem</div>
-            <p>Two-thirds of modern phishing emails now pass both SPF and DKIM by abusing compromised legitimate mail relays.</p>
+            <p>In 884 public 2024&ndash;25 phishing samples, two-thirds passed both SPF and DKIM, so sender authentication alone would not have stopped them.</p>
           </div>
           <div class="case-field">
             <div class="case-field-lbl">What I Built</div>
-            <p>An attribution engine that ignores spoofed domains and fingerprints the underlying phishing kit&rsquo;s structure instead.</p>
+            <p>An attribution engine that ignores sender domains and links campaigns by how their emails and landing pages were built.</p>
           </div>
         </div>
         <div class="case-foot">
-          <span class="impact">Impact: Clustered <strong>54 active phishing kits</strong> with <strong>zero false alarms</strong> across 3,481 legitimate emails.</span>
+          <span class="impact">Impact: Grouped <strong>340 of 884 phishing emails into 54 clusters</strong>. Of 3,481 legitimate emails, none were blocked and 7.6% were held for inspection.</span>
           <span class="cta">Open attribution workbench &rarr;</span>
         </div>
       </a>
@@ -340,7 +340,7 @@
       <a class="more-row" href="docs/research/eg2-url-benchmark/brief.html">
         <div>
           <h3>Seeing the Page Behind a Phishing Link</h3>
-          <p>Why looking at the rendered webpage catches over 90% of phishing hosted on trusted sites like Canva and Google Sites, where link-only scanners catch just 37%.</p>
+          <p>Why looking at the rendered webpage caught over 90% of phishing hosted on trusted sites like Canva and Google Sites, where the same classifier reading only the link caught 37%.</p>
         </div>
         <span class="more-cta">Read study &rarr;</span>
       </a>
@@ -348,7 +348,7 @@
       <a class="more-row" href="docs/research/malware-endpoint-forensics.html">
         <div>
           <h3>Static Malware Triage &amp; Cross-OS Forensics</h3>
-          <p>Inspects packed Windows binaries without executing them, unpacks multi-layer loaders, and pairs findings with ready-to-run endpoint hunt queries.</p>
+          <p>Inspects packed Windows binaries without executing them (demonstrated on synthetic specimens), unpacks multi-layer loaders, and pairs findings with ready-to-run endpoint hunt queries.</p>
         </div>
         <span class="more-cta">Open workbench &rarr;</span>
       </a>
@@ -356,7 +356,7 @@
       <a class="more-row" href="docs/research/agent-execution-layer-dashboard.html">
         <div>
           <h3>Mapping the AI Plugin Supply Chain</h3>
-          <p>A 2,500-package empirical study of how fast the MCP plugin ecosystem grew &mdash; and why 83% of packages come from single unverified maintainers.</p>
+          <p>A 2,500-package empirical study of how fast the MCP plugin ecosystem grew &mdash; and why it matters that 83% of the npm packages sampled have a single maintainer.</p>
         </div>
         <span class="more-cta">View study &rarr;</span>
       </a>
@@ -380,7 +380,7 @@
       </div>
       <div>
         <a href="docs/cables/CABLE-2026-STRAT-006.html">Executive Brief: The 2024&ndash;2025 Authentication Paradox (STRAT-006)</a>
-        <span class="archive-sub">&mdash; Concise summary of how modern phishing bypasses SPF/DKIM and how structural fingerprinting catches it.</span>
+        <span class="archive-sub">&mdash; Concise summary of why most phishing in a 2024&ndash;25 public sample passed SPF/DKIM, and how structural fingerprinting groups it.</span>
       </div>
       <div>
         <span class="archive-sub" style="margin-left:0;">Archived provenance cables (retracted aggregate denominators &mdash; see errata):</span>

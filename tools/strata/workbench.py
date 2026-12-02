@@ -582,7 +582,7 @@ def _render_html(payload: dict[str, Any]) -> str:
         <h2>The Core Finding: The 2024&ndash;2025 Authentication Paradox</h2>
         <p class="small-muted">
           Legacy mail defense heavily weights domain age, sender reputation, and SPF/DKIM alignment.
-          Running STRATA on <strong>{k['modern_msgs']}</strong> real 2024&ndash;2025 Nazario phishing messages proves why that perimeter fails:
+          Running STRATA on <strong>{k['modern_msgs']}</strong> real 2024&ndash;2025 Nazario phishing messages shows how often sender authentication passed in this sample:
         </p>
         <div style="margin: 14px 0;">
           <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
@@ -591,15 +591,16 @@ def _render_html(payload: dict[str, Any]) -> str:
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:{k['modern_auth_pct']}%;background:var(--crimson);"></div></div>
           <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:10px;">
-            <span>Modern Phishing Linked into Verified Structural Kit Clusters</span>
+            <span>2024&ndash;25 Phishing Linked into Structural Clusters</span>
             <span>{k['modern_clustered']} / {k['modern_msgs']} ({round(100.0 * k['modern_clustered'] / max(1, k['modern_msgs']), 1)}%) across {k['modern_clusters']} clusters</span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:{round(100.0 * k['modern_clustered'] / max(1, k['modern_msgs']), 1)}%;background:var(--accent);"></div></div>
         </div>
         <div class="callout callout-crimson">
-          <strong>Key Insight:</strong> Compromised SMTP relays and SaaS esp routers give attackers clean <code>SPF=pass</code> + <code>DKIM=pass</code>,
-          creating an <em>Auth Paradox</em>: high-trust relay authentication paired with unmistakable programmatic sending serialization
+          <strong>Key Insight:</strong> <code>SPF=pass</code> + <code>DKIM=pass</code> only shows the sender was authorized to send for that domain, not that the sender is trustworthy:
+          attacker-registered domains, compromised accounts and abused sending services all pass. So STRATA clusters on how each message was built instead
           (Go <code>multipart.Writer</code>, Python <code>email.mime</code> 19-digit boundaries + stdlib <code>make_msgid</code>, PHPMailer coupled MD5 boundaries, JavaMail UUID Message-IDs).
+          <br/><strong>Limit:</strong> legitimate SaaS mail can use the same libraries, and the legitimate-mail test set here (SpamAssassin ham from 2002&ndash;03 plus Apache mailing-list posts) contains little of it, so false positives on current enterprise mail are untested.
         </div>
       </div>
 
@@ -624,7 +625,7 @@ def _render_html(payload: dict[str, Any]) -> str:
               <tr>
                 <td><strong>Post-Auth Token Replay</strong></td>
                 <td>Borrowed cookies &amp; <code>BAV2ROPC</code> blend into legitimate M365/SaaS logins</td>
-                <td><span class="pill pill-teal">GhostTrace</span> Proves cross-arm (<code>human</code> vs <code>agent</code>/<code>paas</code>) identity collapse</td>
+                <td><span class="pill pill-teal">GhostTrace</span> Flags cross-arm (<code>human</code> vs <code>agent</code>/<code>paas</code>) identity collapse</td>
               </tr>
               <tr>
                 <td><strong>Noise Control</strong></td>
@@ -688,22 +689,22 @@ def _render_html(payload: dict[str, Any]) -> str:
               <tr>
                 <td><span class="pill pill-crimson">TIER_1_CONFIRMED_PHAAS_CAMPAIGN</span><br/><code>AUTO_INTERDICT_AND_PUBLISH_RULE</code></td>
                 <td>Clusters: &ge;3 families, &ge;2 stages (or &ge;4 families), &ge;2 artifacts, LLR &ge;14.0.<br/>Singletons: &ge;4 families across &ge;2 stages, LLR &ge;18.0.</td>
-                <td>{k['tier1_anchors']}/{g1['clusters_recovered']} anchor suites; MOD-CLU-002/004/005; <strong>{t1_count}/{k['benign_evaluated']:,}</strong> benign ham.</td>
+                <td>{k['tier1_anchors']}/{g1['clusters_recovered']} anchor suites; MOD-CLU-002/004/005; <strong>{t1_count}/{k['combined_benign_evaluated']:,}</strong> legitimate emails.</td>
               </tr>
               <tr>
                 <td><span class="pill pill-amber">TIER_2_HIGH_CONFIDENCE_KIT_CLUSTER</span><br/><code>QUARANTINE_AND_KIT_DIFF_ALERT</code></td>
                 <td>Clusters: &ge;2 families, &ge;2 artifacts, LLR &ge;9.0.<br/>Singletons: &ge;3 families + LLR &ge;13.5, or &ge;2 families + LLR &ge;10.2 with high-specificity invariant.</td>
-                <td>MOD-CLU-001/003/006; WEB-KIT-001..004; <strong>{t2_count}/{k['benign_evaluated']:,}</strong> benign ham.</td>
+                <td>MOD-CLU-001/003/006; WEB-KIT-001..004; <strong>{t2_count}/{k['combined_benign_evaluated']:,}</strong> legitimate emails.</td>
               </tr>
               <tr>
                 <td><span class="pill pill-violet">TIER_3_STRUCTURAL_ANOMALY_HOLD</span><br/><code>SANDBOX_DEEP_INSPECT_OR_HOLD</code></td>
                 <td>Non-suppressed structural signal below multi-family quorum (e.g., passive DOM hash + benign JavaMail boundary, LLR &lt; 10.2).</td>
-                <td>{t3_count} hard-to-classify benign emails safely held out of auto-quarantine.</td>
+                <td>{t3_count} of {k['combined_benign_evaluated']:,} legitimate emails ({round(100.0 * t3_count / max(1, k['combined_benign_evaluated']), 1)}%) held for inspection: not quarantined, but delivery is delayed.</td>
               </tr>
               <tr>
                 <td><span class="pill pill-slate">TIER_4_BENIGN_SUPPRESSED</span><br/><code>ALLOW_NORMAL_DELIVERY</code></td>
                 <td>All observed invariants calibrated as benign supernodes (df &gt; 2% or &gt; 25) or zero structural triggers.</td>
-                <td>{t4_count:,} / {k['benign_evaluated']:,} real benign ham allowed without inspection overhead.</td>
+                <td>{t4_count:,} / {k['combined_benign_evaluated']:,} legitimate emails delivered normally.</td>
               </tr>
             </tbody>
           </table>
@@ -1679,9 +1680,9 @@ loadPreset("venom");
   "summary": "Fingerprints phishing toolkit structure across email headers, landing pages, and post-auth replay.",
   "intro": {{
     "kicker": "Phishing Attribution · Detection Engineering",
-    "headline": "Tracking Phishing Kits That Pass Every Email Check",
-    "story": "Two-thirds of modern phishing emails now pass both SPF and DKIM because attackers send through compromised legitimate mail servers. Project STRATA ignores spoofed domains and looks deeper — linking campaigns by the underlying kit's MIME serialization, evasion scripts, and post-login behavior.",
-    "takeaway": "Clustered 54 active phishing kits with zero false alarms across 3,481 legitimate emails (29,769 total artifacts tested).",
+    "headline": "Tracking Phishing Kits That Pass SPF and DKIM",
+    "story": "In 884 public 2024–25 phishing emails, two-thirds passed both SPF and DKIM, so sender authentication alone would not have stopped them. Project STRATA ignores sender domains and looks deeper, linking campaigns by the underlying kit's MIME serialization, evasion scripts, and post-login behavior.",
+    "takeaway": "Grouped 340 of 884 phishing emails into 54 structural clusters. Of 3,481 legitimate emails, none were blocked or quarantined and 266 (7.6%) were held for inspection.",
     "tryIt": "Click through the 3 attack stages in Tab 1, explore the interactive campaign graph in Tab 3, or test a sample live in Tab 5."
   }},
   "hideInOverview": [".topnav", ".eyebrow", ".container > h1", ".container > .subtitle"],

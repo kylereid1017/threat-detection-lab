@@ -1253,7 +1253,7 @@ if (DATA.installations.length) selectConfig(0); else loadExample();
     "kicker": "AI Agent Security · Configuration Analyzer",
     "headline": "Stopping AI Agents From Quietly Leaking Secrets",
     "story": "Individual AI plugins often look harmless on their own. When you combine a plugin that reads private files, one that pulls untrusted web content, and one that can send data outward, they quietly form an end-to-end leak path. Paste any AI assistant setup below to map those chains.",
-    "takeaway": "Across 336 real public AI setups, 1 in 4 were silently exposed — and 68 more were one plugin away.",
+    "takeaway": "Across 336 real public AI setups, 1 in 4 had every ingredient of a leak path (in 8%, only because tools were combined), and 68 more were one capability away. Capabilities are tagged statically at 73% precision and 53% recall.",
     "tryIt": "Click Example (left) or pick any setup from Measured corpus to map the chain, then add or remove a plugin in the sandbox below."
   },
   "hideInOverview": ["body > header"],
