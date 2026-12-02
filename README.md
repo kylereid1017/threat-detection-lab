@@ -1,12 +1,33 @@
 # Threat Detection Lab
 
-A public-safe, test-driven detection engineering and AI agent execution security lab.
+**Kyle Reid** · Senior Security Analyst, Threat Intelligence · [LinkedIn](https://www.linkedin.com/in/kylereidsec) · [Live site](https://kylereid1017.github.io/threat-detection-lab/)
+
+Independent research on phishing, detection engineering and AI-agent security, measured on
+public data with the misses kept in. Built on my own time: no employer systems, data or
+detection content.
+
+## Start here
+
+Four results, each a few minutes to check. The last column opens the study behind each one.
+
+| Study | Result | Open |
+|---|---|---|
+| **Phishing on trusted sites** (pre-registered) | On 387 phishing pages hosted on services like Canva and Google Sites, reading the rendered page lifted catches from **37% to 91–99%**, with fewer false alarms on 672 legitimate pages. | [Brief](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html) |
+| **Phishing kit attribution** | Grouped **340 of 884** real 2024–25 phishing emails into 54 structural clusters. Of 3,481 legitimate emails, none were blocked and 7.6% were held for inspection. | [Workbench](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html) |
+| **Detection rule durability** | Scored all **3,144** public SigmaHQ rules for hidden dependencies: 31% can't fire without command-line logging. | [Benchmark](docs/brittleness/README.md) |
+| **A study that didn't survive scale** | A cheap email pre-filter that looked good on 196 messages missed **4 of 6** pre-registered criteria on 18,314. | [Results](docs/research/jev-email-triage/SCALE-READINGS.md) |
+
+**How to read the numbers.** External measurements (data this repo didn't write) are the only
+ones that support a real-world claim. Internal ones (the repo testing its own rules) are
+regression signals. See [Measurement policy](#measurement-policy).
+
+---
+
+## AI Agent Security Tools
 
 > **"What changes if I add this tool to my agent?"**
 >
 > Most agent tools appear harmless in isolation. Risk emerges through **capability composition**: connecting a routine web fetcher alongside an outbound communication tool and a local filesystem reader completes the lethal trifecta (Private Data + Untrusted Ingress + Exfiltration), creating an autonomous exfiltration path without requiring a software vulnerability.
-
----
 
 ### Quick Start: Agent Exposure Review
 
