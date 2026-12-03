@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project STRATA — Glass-Box PhaaS Attribution &amp; Disposition Workbench</title>
+<title>Project STRATA &middot; Phishing Kit Attribution &amp; Disposition Workbench</title>
 <link rel="stylesheet" href="../assets/lab-shell.css">
 <style>
   :root {
@@ -398,7 +398,7 @@
   </div>
 
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" data-tab="tab-pitch">1. Overview &amp; Auth Paradox</button>
+    <button class="tab-btn active" data-tab="tab-pitch">1. Overview &amp; SPF/DKIM Findings</button>
     <button class="tab-btn" data-tab="tab-disposition">2. Disposition &amp; Gate 9 Evasion</button>
     <button class="tab-btn" data-tab="tab-graph">3. Bipartite Graph, v1&rarr;v2 Diff &amp; Rules</button>
     <button class="tab-btn" data-tab="tab-discovery">4. 2024&ndash;25, URLScan &amp; Cloud Discovery</button>
@@ -410,7 +410,7 @@
   <section id="tab-pitch" class="tab-panel active">
     <div class="grid-2">
       <div class="card">
-        <h2>The Core Finding: The 2024&ndash;2025 Authentication Paradox</h2>
+        <h2>The Core Finding: Why Phishing Passes SPF and DKIM</h2>
         <p class="small-muted">
           Legacy mail defense heavily weights domain age, sender reputation, and SPF/DKIM alignment.
           Running STRATA on <strong>884</strong> real 2024&ndash;2025 Nazario phishing messages shows how often sender authentication passed in this sample:
@@ -451,22 +451,22 @@
               <tr>
                 <td><strong>Anti-Crawler JS Gates</strong></td>
                 <td>Benign HVAC decoys, AES-GCM &amp; <code>#SandBox</code> stall headless scanners</td>
-                <td><span class="pill pill-teal">GateLens AST</span> Extracts gate DNA &amp; activation hashes without tripping traps</td>
+                <td><span class="pill pill-teal">Static Page Parser</span> Extracts cloaking-script structure &amp; URL-fragment keys without executing traps</td>
               </tr>
               <tr>
                 <td><strong>Post-Auth Token Replay</strong></td>
                 <td>Borrowed cookies &amp; <code>BAV2ROPC</code> blend into legitimate M365/SaaS logins</td>
-                <td><span class="pill pill-teal">GhostTrace</span> Flags cross-arm (<code>human</code> vs <code>agent</code>/<code>paas</code>) identity collapse</td>
+                <td><span class="pill pill-teal">Session Telemetry</span> Flags stolen human login tokens replayed by automated scripts across cloud services</td>
               </tr>
               <tr>
                 <td><strong>Noise Control</strong></td>
                 <td>Common headers trigger analyst alert fatigue</td>
-                <td><span class="pill pill-teal">Benign IDF</span> Auto-suppresses supernodes; 0/2,750 ham FPs &amp; 166 JS bundles filtered</td>
+                <td><span class="pill pill-teal">Rarity Weighting</span> Suppresses common mailer traits; 0 benign FP clusters &amp; 166 shared JS bundles filtered</td>
               </tr>
               <tr>
                 <td><strong>Audit &amp; Dispositions</strong></td>
                 <td>Opaque ML score without raw line proof</td>
-                <td><span class="pill pill-teal">Glass-Box Tiers</span> Wilson LLR + Shannon H + Counterfactual cost + auto-YARA/Sigma</td>
+                <td><span class="pill pill-teal">Auditable Tiers</span> Log-likelihood score, 95% false-positive bound, evasion cost &amp; draft YARA/Sigma</td>
               </tr>
             </tbody>
           </table>
@@ -475,33 +475,33 @@
     </div>
 
     <div class="card">
-      <h2>Five-Stage Cross-Seam Causal Architecture</h2>
-      <p class="small-muted">Click any stage below to inspect exact emitted invariants, statistical weighting, and output contract.</p>
+      <h2>Five-Stage Attribution Pipeline (Email Delivery to Post-Login Replay)</h2>
+      <p class="small-muted">Click any stage below to see which signals it extracts (module names in parentheses match <code>tools/strata/</code>).</p>
       <div class="seam-strip">
         <div class="seam-node selected" data-stage="luredna">
-          <span class="pill pill-teal">Module 1 &middot; Stage 1</span>
-          <h3>LureDNA (MIME &amp; DOM)</h3>
-          <p class="small-muted">Serializer boundary/Msg-ID grammars, auth paradoxes, QR bitmaps, URL fragments.</p>
+          <span class="pill pill-teal">Stage 1 &middot; Delivery</span>
+          <h3>Email Headers &amp; Body (<code>luredna</code>)</h3>
+          <p class="small-muted">MIME boundary &amp; Message-ID formats, SPF/DKIM pass mismatches, QR matrices, URL fragments.</p>
         </div>
         <div class="seam-node" data-stage="gatelens">
-          <span class="pill pill-amber">Module 2 &middot; Stages 2&ndash;3</span>
-          <h3>GateLens (JS &amp; Bundles)</h3>
-          <p class="small-muted">DOM honeypots, WebCrypto, <code>ipapi.is</code>, <code>PageValidator</code>, OAuth/AiTM, SHA-256 bundles.</p>
+          <span class="pill pill-amber">Stages 2&ndash;3 &middot; Landing</span>
+          <h3>Cloaking &amp; Harvester JS (<code>gatelens</code>)</h3>
+          <p class="small-muted">Hidden DOM traps, WebCrypto workers, IP/ASN checks, OAuth/AiTM relays, shared JS hashes.</p>
         </div>
         <div class="seam-node" data-stage="ghosttrace">
-          <span class="pill pill-crimson">Module 3 &middot; Stages 4&ndash;5</span>
-          <h3>GhostTrace (Token &amp; Cloud)</h3>
-          <p class="small-muted"><code>NO_DEVICE</code> MFA, <code>BAV2ROPC</code> replay cadence, LLM sweeps, human-vs-agent collapse.</p>
+          <span class="pill pill-crimson">Stages 4&ndash;5 &middot; Post-Login</span>
+          <h3>Token Replay &amp; Cloud (<code>ghosttrace</code>)</h3>
+          <p class="small-muted">Device-less MFA registration, scripted token replay timing, fast mailbox sweeps, stolen-token reuse.</p>
         </div>
         <div class="seam-node" data-stage="graph">
-          <span class="pill pill-violet">Core &middot; Bipartite Graph</span>
+          <span class="pill pill-violet">Core &middot; Graph</span>
           <h3>Rarity-Weighted Graph</h3>
-          <p class="small-muted">Benign-IDF supernode suppression + multi-family quorum + line-cited pairwise proofs.</p>
+          <p class="small-muted">Suppresses common benign traits, requires &ge;2 independent feature families, cites exact line numbers.</p>
         </div>
         <div class="seam-node" data-stage="disposition">
-          <span class="pill pill-slate">Decision &middot; Counterfactual</span>
-          <h3>DispositionEngine</h3>
-          <p class="small-muted">4 operational tiers via empirical LLR, 95% Wilson FP upper bound &amp; evasion cost.</p>
+          <span class="pill pill-slate">Decision &middot; Tiers</span>
+          <h3>Disposition Tiers</h3>
+          <p class="small-muted">4 action tiers scored by benign rarity, 95% Wilson false-positive bound &amp; evasion cost.</p>
         </div>
       </div>
       <div class="callout" id="stage-detail-box"></div>
@@ -753,7 +753,7 @@
       </div>
       <div style="margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         <button class="btn-primary" id="run-live-btn" type="button">Run Live STRATA Deconstructor &amp; Disposition Engine</button>
-        <span class="small-muted">Deterministic regex/DOM/entropy evaluation &mdash; zero network calls.</span>
+        <span class="small-muted">Deterministic regex/DOM/entropy evaluation &middot; zero network calls.</span>
       </div>
     </div>
 
@@ -3641,23 +3641,23 @@ const STRATA_REPORT = JSON.parse(document.getElementById("strata-live-report").t
 
 const STAGE_COPY = {
   luredna: {
-    title: "Module 1: LureDNA (Stage 1 Delivery & Transport Serialization)",
-    body: "Parses raw RFC-822 MIME headers, boundary grammars (Python 10/19-digit, PHPMailer b1_<md5>, Go hex60, JavaMail _Part_), Message-ID syntax, SMTP Auth-Relay Paradoxes (SPF+DKIM pass vs programmatic kit serialization), hidden junk DOM sequences, Unicode/table QR matrices, and multi-layer Base64 URL fragments."
+    title: "Stage 1: Email Delivery & Transport Serialization (tools/strata/luredna.py)",
+    body: "Parses raw RFC-822 MIME headers, boundary formats (Python 10/19-digit, PHPMailer b1_<md5>, Go 60-hex, JavaMail _Part_), Message-ID syntax, SPF+DKIM pass paired with programmatic kit serializers, hidden junk DOM attributes, Unicode/table QR matrices, and Base64 URL #fragments."
   },
   gatelens: {
-    title: "Module 2: GateLens (Stages 2-3 Evasion Gates & Harvester Sinks)",
+    title: "Stages 2-3: Cloaking Gates & Harvester Sinks (tools/strata/gatelens.py)",
     body: "Statically inspects landing HTML/JS without executing cloaked traps: .hp-trap CSS honeypots, ipapi.is ASN checks, event.isTrusted + HMAC proof-of-work, PageValidator telemetry, AES-GCM decrypting workers, #SandBox fragment switches, OAuth/AiTM handlers, HMAC-hashed exfil endpoints, and URLScan SHA-256 shared JS bundles."
   },
   ghosttrace: {
-    title: "Module 3: GhostTrace (Stages 4-5 Post-Auth Automation & Cross-Cloud Collapse)",
-    body: "Models behavioral invariants independent of identity strings: silent SoftwareTokenActivated(NO_DEVICE) + dormancy, BAV2ROPC 12-hour PaaS token replay cadence, machine-speed LLM mailbox sweeps, and live human-vs-agent borrowed-token collapse across Okta, AWS, GitHub, and Kubernetes."
+    title: "Stages 4-5: Post-Login Token Replay (tools/strata/ghosttrace.py)",
+    body: "Checks post-login audit signals that survive IP and User-Agent rotation: device-less MFA registration (SoftwareTokenActivated NO_DEVICE) followed by dormancy, 12-hour BAV2ROPC token replay cadence, machine-speed mailbox sweeps, and stolen-token reuse (an interactive human browser login token replayed from cloud/script infrastructure across Okta, AWS, GitHub, and Kubernetes)."
   },
   graph: {
-    title: "Core Attribution Graph: Benign-IDF Supernode Suppression + Line-Cited Proofs",
-    body: "Constructs an undirected Artifact <-> (invariant_id, value_norm) bipartite graph weighted by w = ln((N + 1)/(df + 0.5)). Auto-suppresses common headers (>2% df or >25 docs), requires >=2 distinct invariant families to draw an edge, and generates pairwise proofs with exact line/byte/DOM locators."
+    title: "Core Attribution Graph: Benign Rarity Weighting + Line-Cited Proofs (tools/strata/bipartite_graph.py)",
+    body: "Builds an undirected artifact-to-feature bipartite graph weighted by w = ln((N + 1)/(df + 1)). Suppresses common traits (>2% benign prevalence or >25 benign messages), requires >=2 distinct feature families to link two artifacts, and records exact line/byte/DOM citations."
   },
   disposition: {
-    title: "Decision Layer: DispositionEngine (Wilson Bounds, Empirical LLR, Counterfactual Cost)",
+    title: "Decision Layer: Four Auditable Action Tiers (tools/strata/disposition.py)",
     body: "Transforms raw graph signals into 4 auditable tiers (TIER_1 through TIER_4). Computes per-family one-sided 95% Wilson upper bounds, sums capped family LLRs (rejecting double-counting inside one family), measures Shannon family entropy H(F), and calculates Counterfactual Evasion Cost (independent families an operator must rewrite to evade)."
   }
 };
@@ -3795,7 +3795,7 @@ function selectDispRow(idx) {
   if (!r) return;
   document.querySelectorAll("#disp-leaderboard-body tr").forEach((tr, i) => tr.classList.toggle("selected-row", i === idx));
   document.getElementById("disp-detail-card").innerHTML = `
-    <strong>${escHtml(r.id)} (${escHtml(r.label)})</strong> &mdash; <span class="pill ${tierPillClass(r.tier)}">${escHtml(r.tier)}</span><br/>
+    <strong>${escHtml(r.id)} (${escHtml(r.label)})</strong> &middot; <span class="pill ${tierPillClass(r.tier)}">${escHtml(r.tier)}</span><br/>
     Active Families (${r.activeFams.length}): <code>${escHtml(r.activeFams.join(", "))}</code><br/>
     Counterfactual Evasion Families: <code>${escHtml(Array.from(new Set(r.minimalFams)).join(", "))}</code><br/>
     ${escHtml(r.explanation)}
@@ -3875,7 +3875,7 @@ function renderClusterUI(idx) {
         if (match && !connected.includes(e.dataset.inv)) connected.push(e.dataset.inv);
       });
       document.getElementById("svg-node-inspector").innerHTML =
-        `<strong>Artifact <code>${escHtml(aid)}</code></strong> &mdash; Connected to <strong>${connected.length}</strong> core shared invariants:<br/><code>${escHtml(connected.join(" | "))}</code>`;
+        `<strong>Artifact <code>${escHtml(aid)}</code></strong> &middot; Connected to <strong>${connected.length}</strong> core shared invariants:<br/><code>${escHtml(connected.join(" | "))}</code>`;
     });
   });
 
@@ -3891,7 +3891,7 @@ function renderClusterUI(idx) {
         if (match && !connectedArts.includes(e.dataset.art)) connectedArts.push(e.dataset.art);
       });
       document.getElementById("svg-node-inspector").innerHTML =
-        `<strong>Invariant <code>${escHtml(invKey)}</code></strong> &mdash; Observed across artifacts: <code>${escHtml(connectedArts.join(", "))}</code>`;
+        `<strong>Invariant <code>${escHtml(invKey)}</code></strong> &middot; Observed across artifacts: <code>${escHtml(connectedArts.join(", "))}</code>`;
     });
   });
 
@@ -3914,7 +3914,7 @@ function renderProofPair(pairIdx) {
   if (!clu || !clu.proofs || !clu.proofs.length) return;
   const proof = clu.proofs[pairIdx] || clu.proofs[0];
   document.getElementById("proof-banner").innerHTML =
-    `<strong>${escHtml(proof.pair)}</strong> &mdash; Linked across <strong>${proof.families.length}</strong> independent families ` +
+    `<strong>${escHtml(proof.pair)}</strong> &middot; Linked across <strong>${proof.families.length}</strong> independent families ` +
     `(<code>${escHtml(proof.families.join(", "))}</code>), cumulative rarity score <strong>${Number(proof.score).toFixed(2)}</strong>.`;
   document.getElementById("proof-table-body").innerHTML = (proof.items || []).map(it =>
     `<tr><td><code>${escHtml(it.id)}</code></td><td><span class="pill pill-slate">${escHtml(it.fam)}</span></td><td><code>${escHtml(it.val)}</code></td><td><code>${escHtml(it.src)}</code></td><td><code>${escHtml(it.tgt)}</code></td><td>${escHtml(it.prev)}</td><td><strong>${escHtml(it.w)}</strong></td></tr>`

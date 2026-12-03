@@ -1,5 +1,10 @@
 # EmbeddingGemma 2: Multimodal URL Phishing Benchmark Report
 
+> [!WARNING]
+> **Superseded initial run (unregistered, 2026-10-08).** This document preserves the first exploratory URL benchmark (`tools/eg2_triage/benchmark_urls.py`), which ran before pre-registration and did not save per-sample prediction records. On pre-registered reproduction (`tools/eg2_triage/PLAN-addendum-A-urls.md`), Arm 3 recorded 49 false positives under standard 5-fold cross-validation (44 under site-grouped cross-validation) rather than 43, and three details in Section 3 and Section 4 ("caught 7 of those 23 missed attacks", the specific shared-hosting brand examples, and the T4/A10 GPU latency estimate) are withdrawn as unsupported by saved run records.
+>
+> **Study of record:** See [`brief.html`](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html) and `tools/eg2_triage/ERRATA.md` for all 28 pre-registered criteria, committed per-sample JSONL records, the post-hoc label audit of this 2026 benchmark, and out-of-distribution evaluation on 2019–20 Phishpedia pages (where EG2's 2026-trained head and zero-shot Claude Haiku arms serve as independent controls against dataset-era shortcuts).
+
 **Date:** 2026-10-08  
 **Model:** `google/embeddinggemma-2` (440M active parameters: 270M text backbone + 170M vision encoder, SigLIP-style vision architecture, 768-dim embeddings, `torch.float32` CPU execution)  
 **Dataset:** `shresthsamyak/phishing-website-screenshots` (Hugging Face)  

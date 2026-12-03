@@ -14,13 +14,17 @@ Four results, each a few minutes to check. The last column opens the study behin
 | Study | Result | Open |
 |---|---|---|
 | **Phishing on trusted sites** (pre-registered) | On 387 phishing pages hosted on services like Canva and Google Sites, reading the rendered page lifted catches from **37% to 91–99%**, with fewer false alarms on 672 legitimate pages. | [Brief](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html) |
-| **Phishing kit attribution** | Grouped **340 of 884** real 2024–25 phishing emails into 54 structural clusters. Of 3,481 legitimate emails, none were blocked and 7.6% were held for inspection. | [Workbench](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html) |
+| **Phishing kit attribution** | Grouped **340 of 884** real 2024–25 phishing emails into 54 structural clusters. Of 3,481 legitimate emails, none were blocked and 7.6% were held for inspection. | [Workbench](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html) · [Methodology](docs/research/strata-methodology.md) |
 | **Detection rule durability** | Scored all **3,144** public SigmaHQ rules for hidden dependencies: 31% can't fire without command-line logging. | [Benchmark](docs/brittleness/README.md) |
 | **A study that didn't survive scale** | A cheap email pre-filter that looked good on 196 messages missed **4 of 6** pre-registered criteria on 18,314. | [Results](docs/research/jev-email-triage/SCALE-READINGS.md) |
 
 **How to read the numbers.** External measurements (data this repo didn't write) are the only
 ones that support a real-world claim. Internal ones (the repo testing its own rules) are
 regression signals. See [Measurement policy](#measurement-policy).
+
+## How this was built
+
+This lab was built with AI coding assistants (Claude Code and Gemini) under a strict human-in-the-loop protocol: work ships in small slices, every design choice is reviewed before code is written, and I have to be able to explain every component and failure mode cold. Before scoring any public dataset, hypotheses and pass/fail thresholds are committed up front, and failed criteria stay in the published tables alongside the passes (for example, the email pre-filter missing 4 of 6 criteria at scale, and 6 of 28 URL benchmark criteria missing). Automated tests (`tests/test_honesty_guards.py` and `tests/test_cable_claim_discipline.py`) enforce the line between external measurements on third-party data and internal regression checks on synthetic fixtures. Nothing in this repository uses employer systems, data, or detection logic.
 
 ---
 
@@ -39,7 +43,8 @@ plus a gallery of real pages and what each model said about them.
 **Phishing kit attribution (STRATA).** Groups phishing campaigns by how their emails and
 landing pages were built, with the evidence behind every grouping.
 [Workbench](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html) ·
-[One-page summary](https://kylereid1017.github.io/threat-detection-lab/docs/cables/CABLE-2026-STRAT-006.html)
+[One-page summary](https://kylereid1017.github.io/threat-detection-lab/docs/cables/CABLE-2026-STRAT-006.html) ·
+[Methodology](docs/research/strata-methodology.md)
 [![Phishing kit attribution workbench](docs/assets/screenshots/strata-workbench.png)](https://kylereid1017.github.io/threat-detection-lab/docs/research/strata-phaas-attribution.html)
 
 **Leak paths in AI assistant setups.** Paste a setup; see whether its plugins add up to a
@@ -118,11 +123,11 @@ GitHub CI integration for any repository is available via the composite action a
 |---|---|---|---|
 | **GhostWire Runtime MCP Provenance & Cadence (`ghostwire`)** | **Tested** | Pre-registered across **2,108 UIUC `InjecAgent` attacks** (`5/6 PASS`, `1/6 MISS` at `75.81%` frozen zero-shot recall vs `0.0%` prompt-filter base), **336/336** wrappable public MCP configs, live OS-pipe `stdio` proxy (`0.423 ms` p50 inspect, `5/5` encodings blocked), and 3 MCP Sigma + KQL + Sublime MQL rules (`tools/ghostwire/`). | Frozen zero-shot schema rules missed `98` `Manage*`/`AutoFill` cases and `3` multi-party ingress reads (`GW-4 MISS`); byte-lineage misses semantic paraphrase (falls back to `STEP_UP_TAINTED_EGRESS`); multi-step cross-boundary benign workflows incur `35.0%` (`14/40`) step-up confirmation prompts. |
 | **Phishing Kit Attribution (`strata`)** | **Tested** | Tested across 9 gates and **29,769 artifacts**: `590/884` real 2024–2025 phishing emails passed SPF+DKIM; `340/884` grouped into 54 structural clusters; of `3,481` legitimate emails, `0` reached the block or quarantine tiers and `266` (7.6%) were held for inspection; 23,475 URLScan captures; 4-cloud token collapse. | Legitimate-mail calibration uses public archives only: SpamAssassin ham (2002–03) and Apache mailing-list posts. It contains no modern transactional SaaS mail, which shares the mailer fingerprints the clusters use, so the false-positive rate on current enterprise mail is untested. |
-| **Agent Exposure Review & Composition** | **Tested** | `tools/agent_graph/` (91–99% coverage), 545+ passing unit tests in CI. Evaluated across 336 real public configurations. | Static analysis taxonomy (P=0.73, R=0.53); measures potential capability co-occurrence across static configurations, not runtime telemetry. |
+| **Agent Exposure Review & Composition** | **Tested** | Evaluated across **336 real public MCP configurations**: 80 (23.8%) had all three leak ingredients present, including 26 (7.7%) closed only by combining tools (`tools/agent_graph/`). | Static analysis taxonomy (P=0.73, R=0.53); measures potential capability co-occurrence across static configurations, not runtime telemetry. |
 | **Multimodal Link & Email Triage (`eg2_triage`, `jev_triage`)** | **Tested** | Pre-registered across **18,314 public emails** (`docs/research/jev-email-triage/`; 4 of 6 criteria MISS at scale) and **1,995 rendered pages** (`docs/research/eg2-url-benchmark/`). 28 registered URL criteria (22 PASS / 6 MISS). | Public corpora (Phishpedia + 2026 screenshot benchmark + public email sets); benign shared-host false-alarm bounds require production shadow validation (`INTERNAL-VALIDATION.md`). |
-| **Static Malware Triage & Cross-OS Forensics (`malware_triage`, `endpoint_forensics`)** | **Tested** | `tools/malware_triage/` (95% coverage) & `tools/endpoint_forensics/` (100% coverage): PE section Shannon entropy, 26 Win32/NT API capability mappings, 4-layer script unpacker, 13 cross-OS forensic rules, and 8 OSquery/Velociraptor/KQL/SPL/ES\|QL hunt queries. | Strictly static binary/script inspection and telemetry artifact evaluation; never executes untrusted binaries. |
+| **Static Malware Triage & Cross-OS Forensics (`malware_triage`, `endpoint_forensics`)** | **Tested** | `tools/malware_triage/` and `tools/endpoint_forensics/`: PE section Shannon entropy, 26 Win32/NT API capability mappings, 4-layer script unpacker, anchored YARA rule generator demonstrated on synthetic teaching specimens, 13 cross-OS forensic rules, and 8 OSquery/Velociraptor/KQL/SPL/ES\|QL hunt queries. | Strictly static binary/script inspection and telemetry artifact evaluation; never executes untrusted binaries. |
 | **Detection Engineering & Swarm Sparring** | **Tested** | 23 Sigma/YARA rules, with 0 false positives on 1,755 real benign package manifests and 2,079 real SVG files; closed-loop multi-campaign DAG engine for boundary testing. | Closed-loop mutations test detection boundaries; does not represent live adversary operational campaigns. |
-| **CTI Collection & Protected Names** | **Tested** | `tools/cti/` pipeline (96–99% coverage), Certificate Transparency live acquisition, inventory-derived typosquat detection evaluated on 232k OpenSSF records. | Zero recall on packages outside local inventory; complete SBOM is a prerequisite. |
+| **CTI Collection & Protected Names** | **Tested** | `tools/cti/` pipeline: Certificate Transparency live acquisition and inventory-derived typosquat detection evaluated on 232k OpenSSF malicious-package records. | Zero recall on packages outside local inventory; complete SBOM is a prerequisite. |
 | **Host Confinement & Agent Sandbox** | **Experimental (Linux/macOS) / Blocked (Windows)** | Bubblewrap (`bwrap`) on Linux, Seatbelt (`sandbox-exec`) on macOS. | Windows provides advisory environment sanitization and isolated temp trees; **disclaims kernel-level containment** without virtualization/JobObjects. |
 | **Dynamic Sandboxed Live Malware Execution** | **Deferred** | Static analysis, manifest audits, and synthetic telemetry fixtures only. | Strict safety policy: zero unvetted binary execution or payload downloads. |
 
@@ -138,15 +143,15 @@ Evaluates whether reading the rendered destination page closes the gap left by l
 - Interactive brief: [`docs/research/eg2-url-benchmark/brief.html`](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/brief.html) · Visual gallery: [`docs/research/eg2-url-benchmark/gallery.html`](https://kylereid1017.github.io/threat-detection-lab/docs/research/eg2-url-benchmark/gallery.html) · Production shadow validation plan: `docs/research/eg2-url-benchmark/INTERNAL-VALIDATION.md`.
 
 ### 2. High-Volume Email Triage Cascade (`tools/jev_triage/`, `docs/research/jev-email-triage/`)
-Pre-registered evaluation of a fast "System One" classifier (`jev`, 224ms p50, $\$0.041/1\text{k}$ emails) as a pre-gate in front of frontier LLM tiers (DeepSeek Flash, Claude Haiku 4.5, Sonnet 5, Opus 5), run first on a 196-email corpus and then re-tested at scale on **$n = 18,314$ public emails**:
+Pre-registered evaluation of a fast link-and-text classifier (`jev`, 224ms p50, $\$0.041/1\text{k}$ emails) as a pre-gate in front of frontier LLM tiers (DeepSeek Flash, Claude Haiku 4.5, Sonnet 5, Opus 5), run first on a 196-email corpus and then re-tested at scale on **$n = 18,314$ public emails**:
 - **First run ($n = 196$, includes a synthetic set):** the registered 2% exact-error floor was missed. A post-hoc harm-weighted view at $t = 0.30$ auto-decided 64.8% of volume with zero attack$\rightarrow$safe deliveries and zero safe$\rightarrow$attack quarantines, cutting Claude tier cost by 63–66%. Post-hoc, small sample: a hypothesis, not a result.
 - **Scale re-test ($n = 18,314$, registered):** 4 of 6 criteria **MISS**. At the registered $t = 0.30$ threshold, 1,301 labeled attacks were auto-delivered and attack recall was 0.48; cost and latency passed. Post-hoc reading traces much of the miss to the CEAS-08 partition, whose "attack" label mostly covers bulk spam, bounces and newsletters, and DeepSeek reads those rows the same way. A sender-recurrence conjunction arm reaches zero delivered attacks at 18% auto-decided, but uses ground-truth labels as stand-ins for prior human dispositions, so it is an upper bound.
 - See `docs/research/jev-email-triage/REPORT.md` (first run), `RESULTS-SCALE.md` (registered scale output), `SCALE-READINGS.md` and `CONJUNCTION-ARM-SCALE.md` (post-hoc readings).
 
 ### 3. Static Malware Triage, Cross-OS Endpoint Forensics & Hunt Pack (`tools/malware_triage/`, `tools/endpoint_forensics/`, `docs/research/malware-endpoint-forensics.html`)
-Zero-execution binary/loader reverse-engineering triage and multi-OS endpoint forensic correlation (`96%–100%` test coverage):
+Zero-execution binary and loader triage demonstrated on synthetic teaching specimens, paired with multi-OS endpoint forensic correlation:
 - **PE Binary Attributes & Packer Detection (`pe_analyzer.py`):** Parses DOS/COFF PE headers, calculates per-section **Shannon entropy** ($\ge 7.2$ bits/byte), detects `RWX` self-modifying sections and minimal-IAT dynamic resolvers (`LoadLibraryA` + `GetProcAddress`), and maps **26 Windows Win32 / Native NT APIs** (`NtUnmapViewOfSection`, `VirtualAllocEx`, `MiniDumpWriteDump`, `CryptUnprotectData`, `AmsiScanBuffer`, `EtwEventWrite`) to adversary capabilities.
-- **Staged Loader Deobfuscator (`loader_unpacker.py`):** Unpacks PowerShell UTF-16LE `-EncodedCommand`, standard Base64 (`atob`), JS `fromCharCode` arrays, and single-byte XOR payloads to classify **Lumma Stealer**, **Cobalt Strike Beacon**, **ClickFix**, **EvilProxy / Tycoon 2FA**, and **RMM Abuse (ScreenConnect / AnyDesk)** and auto-synthesize YARA rules.
+- **Staged Loader Deobfuscator & Anchored YARA Generator (`loader_unpacker.py`, `yara_generator.py`):** Unpacks PowerShell UTF-16LE `-EncodedCommand`, standard Base64 (`atob`), JS `fromCharCode` arrays, and single-byte XOR payloads on synthetic teaching specimens modeled on **Lumma Stealer**, **Cobalt Strike Beacon**, **ClickFix**, **EvilProxy / Tycoon 2FA**, and **RMM Abuse (ScreenConnect / AnyDesk)**, and generates anchored draft YARA rules (requiring at least one family-specific indicator so generic browser or OS strings alone cannot fire).
 - **Cross-OS Forensic Timeline & Live-Response Queries (`artifact_triage.py`, `hunt_queries.py`):** Correlates **Windows** (`EVTX` Sysmon/Security/PowerShell, Registry `RunMRU`/`Run`/`Services`, Prefetch/Amcache modeled on Hayabusa, Chainsaw, RegRipper, and EZ Tools), **Linux** (`ld.so.preload`, `systemd`, `memfd_create`), **macOS** (`LaunchAgents`, `TCC.db`/Keychain), and **Cloud** (`Microsoft 365`, `Azure / Entra ID`, `AWS`, `Google Workspace`), paired with **OSquery SQL**, **Velociraptor VQL**, **KQL**, **Splunk SPL**, and **Elastic ES|QL** hunt queries.
 - Interactive workbench: [`docs/research/malware-endpoint-forensics.html`](https://kylereid1017.github.io/threat-detection-lab/docs/research/malware-endpoint-forensics.html).
 
@@ -254,7 +259,7 @@ ledger and reconciles back to it:
 
 ## Detection Boundary Harness
 
-A sandboxed, deterministic testing harness (`tools/swarm/`) implementing a closed feedback loop across specialized roles (Craftsmen, Critic, Detectors, Analyst, Adapter) that systematically probes detection boundaries across structural, syntactic, and LOLBin evasion axes. Every mutation, safety gate, and verdict is deterministic code; no language model runs in the loop.
+A sandboxed, deterministic testing harness (`tools/swarm/`) that probes detection rules across structural, syntactic, and living-off-the-land binary (LOLBin) evasions. Five plain-Python modules run in a closed loop: rule-mutation generators (`Craftsmen`), an RFC-reserved destination safety gate (`Critic`), Sigma/YARA evaluators (`Detectors`), a failure-axis grouper (`Analyst`), and a candidate-patch verifier (`Adapter`). Every mutation, safety gate, and verdict is deterministic code; no language model runs in the loop.
 
 ### Multi-Campaign Intrusion Archetypes
 The harness models three canonical adversary campaigns:
@@ -264,25 +269,25 @@ The harness models three canonical adversary campaigns:
 
 ## Repository layout
 
-- `rules/yara/` — YARA rules (active content SVG, supply chain hooks)
-- `rules/sigma/` — Sigma rules (process creation, macOS credential theft, cloud cluster defense)
-- `rules/sigma/cloud/` — CloudTrail and Kubernetes audit control-plane rules
-- `rules/sigma/correlation/` — multi-event temporal correlation rules
-- `tools/cti/` — CTI collection, enrichment, pivoting, and operationalization pipeline
-- `tools/swarm/` — deterministic mutation craftsmen and the closed-loop boundary testing engine
-- `tools/swarm/craftsmen/` — specialized adversarial generators (`ProcessCraftsman`, `SvgCraftsman`, `SupplyChainCraftsman`, `CloudClusterCraftsman`)
-- `docs/cables/` — structured threat intelligence cables (ICD 203 / Sherman Kent doctrine)
-- `docs/research/` — original research notes
-- `docs/detections/` — methodology, rationale, limitations, and ATT&CK mapping
-- `docs/swarm/` — architecture notes and empirical boundary maps
-- `tests/fixtures/` — inert synthetic samples and telemetry events (positive and negative)
-- `tests/test_yara_rules.py` — YARA regression tests
-- `tests/test_sigma_rules.py` — Sigma schema validation, regression tests, and SIEM conversion tests
-- `tests/test_swarm.py` — Swarm safety gates, mutators, and orchestration tests
-- `tests/test_multi_campaign_graphs.py` — Multi-campaign DAG state machine regression suite
-- `docs/assets/` — vendored assets (single Tailwind build) and README screenshots
-- `index.html` — landing page for the interactive artifacts
-- `ROADMAP.md` — project delivery roadmap
+- `rules/yara/`: YARA rules (active content SVG, supply chain hooks)
+- `rules/sigma/`: Sigma rules (process creation, macOS credential theft, cloud cluster defense)
+- `rules/sigma/cloud/`: CloudTrail and Kubernetes audit control-plane rules
+- `rules/sigma/correlation/`: multi-event temporal correlation rules
+- `tools/cti/`: CTI collection, enrichment, pivoting, and operationalization pipeline
+- `tools/swarm/`: deterministic mutation craftsmen and the closed-loop boundary testing engine
+- `tools/swarm/craftsmen/`: specialized adversarial generators (`ProcessCraftsman`, `SvgCraftsman`, `SupplyChainCraftsman`, `CloudClusterCraftsman`)
+- `docs/cables/`: structured threat intelligence cables (ICD 203 / Sherman Kent doctrine)
+- `docs/research/`: original research notes
+- `docs/detections/`: methodology, rationale, limitations, and ATT&CK mapping
+- `docs/swarm/`: architecture notes and empirical boundary maps
+- `tests/fixtures/`: inert synthetic samples and telemetry events (positive and negative)
+- `tests/test_yara_rules.py`: YARA regression tests
+- `tests/test_sigma_rules.py`: Sigma schema validation, regression tests, and SIEM conversion tests
+- `tests/test_swarm.py`: Swarm safety gates, mutators, and orchestration tests
+- `tests/test_multi_campaign_graphs.py`: Multi-campaign DAG state machine regression suite
+- `docs/assets/`: vendored assets (single Tailwind build) and README screenshots
+- `index.html`: landing page for the interactive artifacts
+- `ROADMAP.md`: project delivery roadmap
 
 ## Run locally
 
@@ -291,43 +296,15 @@ Requires Python 3.11+.
 ```powershell
 python -m pip install -r requirements-dev.txt
 
-# Run all unit and regression tests (YARA, Sigma, Swarm)
+# Run all unit and regression tests (YARA, Sigma, boundary harness, research suites)
 python -m unittest discover -s tests -v
 
-# Run the boundary harness against detections (closed-loop)
+# Run the deterministic boundary harness against YARA and Sigma rules
 python -m tools.swarm.cli --target yara --max-cycles 3
 python -m tools.swarm.cli --target sigma --max-cycles 3
-
-# Run continuous sparring with the patch-proposal loop (candidate patches + cables for verified ones)
-python -m tools.swarm.cli --target sigma --continuous --iterations 10 --propose-patches
-
-# Run simulated multi-stage intrusion campaign across 5 MITRE ATT&CK stages
-python -m tools.swarm.cli --campaign infostealer
-
-# Synthesize accumulated threat cables into an ICD 203 Strategic Intelligence Cable
-python -m tools.swarm.cli --synthesize-trends
-
-# Test a custom threat simulation prompt
-python -m tools.swarm.cli --target sigma --prompt "Test PowerShell execution with short -w h switch"
-
-# Walk the DAG correlation state machine (defense-in-depth, DoD + MTTD scoring)
-python -m tools.swarm.cli --graph --iterations 6
-
-# Run the deterministic zero-false-positive validation gate (ICD 203 summary)
-python -m tools.swarm.cli --validate-gate
-
-# Export a MITRE ATT&CK Navigator coverage layer (docs/swarm/results/layer.json)
-python -m tools.swarm.cli --export-layer
-
-# Benchmark signal-to-noise against a high-volume benign enterprise corpus
-python -m tools.swarm.cli --benchmark-snr --events 2500
-
-# Profile query cost across CrowdStrike LogScale, Splunk SPL, and Elastic Lucene
-python -m tools.swarm.cli --profile-siem
-
-# Export the dual-layer MITRE ATT&CK / D3FEND countermeasure matrix
-python -m tools.swarm.cli --export-d3fend
 ```
+
+See `python -m tools.swarm.cli --help` and `docs/swarm/architecture.md` for multi-stage campaign walks, ATT&CK / D3FEND exports, benign noise-floor benchmarks, and SIEM query-cost profiling.
 
 Open `swarm_workbench.html` in a browser for the interactive state-machine DAG canvas,
 which animates a kill-chain walk, branches to secondary telemetry paths on evasion, and
@@ -337,14 +314,14 @@ reports live Depth-of-Defense, Mean Time-to-Detect, and Path-to-Objective metric
 
 The harness is a graph-based, continuously validated Detection-as-Code platform:
 
-- **`telemetry_generator.py`** — schema-driven builder for inert Windows telemetry (Sysmon EID 1 / Security 4688 and correlation event families 7, 10, 11, 4104) with programmatic command-line mutation (argument reordering, integer switch aliases, whitespace, wrapper hosts). Every record is validated against RFC 2606 / RFC 5737 reserved endpoints before evaluation.
-- **`graph_engine.py`** — a directed-acyclic-graph state machine over the intrusion lifecycle (Ingress → Execution → Defense Impairment → Credential Telemetry → Persistence). On a primary-analytic miss it branches to an adjacent secondary telemetry path and scores Depth-of-Defense, Mean Time-to-Detect, and path-to-objective containment.
-- **`evaluator.py`** — a multi-event Sigma evaluator with temporal correlation windows, requiring several component detections to fire in order within a bounded timespan. Correlation component rules live in `rules/sigma/correlation/`.
-- **`validate_gate.py`** / **`export_layer.py`** — the zero-false-positive CI gate and the ATT&CK Navigator layer exporter, wired into `.github/workflows/detection-validation.yml`.
-- **`noise_floor.py`** — generates a high-volume corpus of realistic benign Windows background telemetry (Defender, Intune, SCCM, maintenance, administrative PowerShell) and computes precision, recall, F1, and false discovery rate against it. Per-analytic recall is scored only over the events each analytic owns, and corpus metrics are counted per event rather than pooled across rules. The corpus deliberately includes ambiguous administrative activity that genuinely resembles attacker tradecraft, because that is what produces real false positives.
-- **`siem_profiler.py`** — compiles every analytic to LogScale, Splunk, and Lucene, then statically scores query cost, flagging leading wildcards, unanchored regexes, and wide OR expansions.
-- **`d3fend_mapper.py`** — crosswalks covered ATT&CK techniques onto MITRE D3FEND countermeasures and emits a dual-layer matrix. Mappings carry provenance, and identifier collisions are reported rather than silently resolved.
-- **`swarm_workbench.html`** — the interactive state-machine DAG canvas. Its walk constants are regression-tested against the Python engine so the visualiser cannot silently drift from the code it depicts.
+- **`telemetry_generator.py`**: schema-driven builder for inert Windows telemetry (Sysmon EID 1 / Security 4688 and correlation event families 7, 10, 11, 4104) with programmatic command-line mutation (argument reordering, integer switch aliases, whitespace, wrapper hosts). Every record is validated against RFC 2606 / RFC 5737 reserved endpoints before evaluation.
+- **`graph_engine.py`**: a directed-acyclic-graph state machine over the intrusion lifecycle (Ingress → Execution → Defense Impairment → Credential Telemetry → Persistence). On a primary-analytic miss it branches to an adjacent secondary telemetry path and scores Depth-of-Defense, Mean Time-to-Detect, and path-to-objective containment.
+- **`evaluator.py`**: a multi-event Sigma evaluator with temporal correlation windows, requiring several component detections to fire in order within a bounded timespan. Correlation component rules live in `rules/sigma/correlation/`.
+- **`validate_gate.py`** / **`export_layer.py`**: the zero-false-positive CI gate and the ATT&CK Navigator layer exporter, wired into `.github/workflows/detection-validation.yml`.
+- **`noise_floor.py`**: generates a high-volume corpus of realistic benign Windows background telemetry (Defender, Intune, SCCM, maintenance, administrative PowerShell) and computes precision, recall, F1, and false discovery rate against it. Per-analytic recall is scored only over the events each analytic owns, and corpus metrics are counted per event rather than pooled across rules. The corpus deliberately includes ambiguous administrative activity that genuinely resembles attacker tradecraft, because that is what produces real false positives.
+- **`siem_profiler.py`**: compiles every analytic to LogScale, Splunk, and Lucene, then statically scores query cost, flagging leading wildcards, unanchored regexes, and wide OR expansions.
+- **`d3fend_mapper.py`**: crosswalks covered ATT&CK techniques onto MITRE D3FEND countermeasures and emits a dual-layer matrix. Mappings carry provenance, and identifier collisions are reported rather than silently resolved.
+- **`swarm_workbench.html`**: the interactive state-machine DAG canvas. Its walk constants are regression-tested against the Python engine so the visualiser cannot silently drift from the code it depicts.
 
 ## Safety and provenance
 
@@ -356,5 +333,5 @@ Experimental. These detections are transparent lab exercises, not production sec
 
 ## Threat Intelligence & Research
 
-- [CABLE-2026-001: Adversary Initial Access Analysis: Multi-Stage ClickFix Social Engineering and Active-Content SVG Lures Delivering InfoStealer Malware](docs/cables/CABLE-2026-001-clickfix-initial-access.md) — comprehensive campaign analysis, Diamond Model mapping, facts vs. judgments matrix, and MITRE ATT&CK alignment.
-- [Active Content in SVG Phishing Attachments: Detection Opportunities and Evasion Tradeoffs](docs/research/active-content-svg-phishing.md) — original research note: mechanism, tested detection, measured results, evasion tradeoffs, and layered defenses.
+- [CABLE-2026-001: Adversary Initial Access Analysis: Multi-Stage ClickFix Social Engineering and Active-Content SVG Lures Delivering InfoStealer Malware](docs/cables/CABLE-2026-001-clickfix-initial-access.md): comprehensive campaign analysis, Diamond Model mapping, facts vs. judgments matrix, and MITRE ATT&CK alignment.
+- [Active Content in SVG Phishing Attachments: Detection Opportunities and Evasion Tradeoffs](docs/research/active-content-svg-phishing.md): original research note: mechanism, tested detection, measured results, evasion tradeoffs, and layered defenses.

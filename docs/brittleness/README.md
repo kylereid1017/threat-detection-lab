@@ -109,7 +109,7 @@ what has to be switched on for them to see anything.
 The right-hand column is seventeen rules, so a single rule moves a rate by about six points;
 read it as a sketch, not a ranking. The honest read is that **this repository's rules declare
 their telemetry dependencies far better than the public corpus does** (`documentation_gap`
-0.047 vs 0.603), and are not better on the mechanics of matching — on the repaired scorer the
+0.047 vs 0.603), and are not better on the mechanics of matching: on the repaired scorer the
 local corpus is more command-line bound than the public average (41% vs 31%), because it
 deliberately contains process-creation rules of exactly the brittle kind the corpus study is
 about.

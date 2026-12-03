@@ -156,9 +156,9 @@
       <div class="kpi-sub">340 msgs deterministically linked</div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">Combined Benign FPs</div>
-      <div class="kpi-val">0 / 3,481</div>
-      <div class="kpi-sub">0 TIER_1 or TIER_2 interdicts</div>
+      <div class="kpi-lbl">Benign Block / Hold</div>
+      <div class="kpi-val">0 / 7.6%</div>
+      <div class="kpi-sub">0 blocked; 266 of 3,481 held</div>
     </div>
     <div class="kpi">
       <div class="kpi-lbl">URLScan Web Kits</div>
@@ -173,11 +173,11 @@
   </section>
 
   <section class="card">
-    <h2>1. Bottom Line Up Front (BLUF)</h2>
+    <h2>1. Core Finding: What Survives After SPF and DKIM Pass</h2>
     <p>
       Perimeter mail security still leans heavily on domain age, sender reputation, and cryptographic authentication. Across
       <strong>884</strong> real 2024&ndash;2025 RFC-822 phishing emails from the Nazario archive, <strong>590 messages (66.7%) pass both
-      <code>SPF=pass</code> and <code>DKIM=pass</code></strong> through compromised relays and legitimate mail routers.
+      <code>SPF=pass</code> and <code>DKIM=pass</code></strong> through attacker-registered domains, compromised accounts, and abused sending services.
       Yet while operators swap domains and brand lures daily, programmatic sending code continues leaking builder-level serializer invariants.
     </p>
     <div class="callout">
@@ -185,7 +185,8 @@
       <strong>glass-box builder invariants</strong> spanning Stage 1 delivery (<code>LureDNA</code>), Stages 2&ndash;3 gate JS/bundles (<code>GateLens</code>),
       and Stages 4&ndash;5 token replay (<code>GhostTrace</code>), gated by empirical benign prevalence (<code>DispositionEngine</code>).
       Calibrated against <strong>3,481 benign RFC-822 emails</strong> (2,750 historical SpamAssassin ham + 731 real 2024&ndash;2025 Apache developer/user messages,
-      489 DKIM/SPF authenticated), STRATA produced <strong>0 false-positive clusters and 0 Tier 1/Tier 2 auto-quarantine errors</strong>.
+      489 DKIM/SPF authenticated), STRATA produced <strong>0 false-positive clusters, 0 Tier 1/Tier 2 block or quarantine actions, and 266 (7.6%) Tier 3 holds for inspection</strong>.
+      Because those benign archives contain little modern SaaS transactional mail, false positives on current enterprise mail remain untested.
     </div>
   </section>
 
@@ -251,12 +252,12 @@
   "home": "../../index.html",
   "badge": "Executive Brief",
   "title": "The Authentication Paradox",
-  "summary": "Why two-thirds of modern phishing passes SPF and DKIM, and how structural kit fingerprinting catches it.",
+  "summary": "Why two-thirds of a 2024–25 public phishing sample passed SPF and DKIM, and how structural kit fingerprinting groups it.",
   "intro": {
     "kicker": "Executive Brief · STRAT-006",
-    "headline": "Why Modern Phishing Passes Email Authentication — and Still Gets Caught",
-    "story": "Email gateways rely heavily on SPF, DKIM, and domain age. By sending through compromised legitimate mail servers, modern phishing kits pass those checks two-thirds of the time — yet still leak unmistakable structural fingerprints across mail headers, landing-page scripts, and post-login replay.",
-    "takeaway": "590 of 884 real 2024-2025 phishing emails passed both SPF and DKIM, yet clustered cleanly with zero benign false alarms.",
+    "headline": "Why Phishing Passes SPF and DKIM, and How Kit Structure Links It",
+    "story": "Email gateways lean heavily on SPF, DKIM, and domain age. By sending from attacker-registered domains, compromised accounts, or abused mail services, two-thirds of the 884 phishing emails in this 2024–25 public sample passed both checks, yet still shared builder-level fingerprints across headers, scripts, and post-login replay.",
+    "takeaway": "590 of 884 public 2024–25 phishing emails passed both SPF and DKIM; STRATA grouped 340 into 54 clusters, with 0 of 3,481 legitimate emails blocked and 7.6% held for inspection.",
     "tryIt": "Read the 3-minute brief below, or click Open Interactive STRATA Workbench at the bottom to explore the graphs and live sandbox."
   },
   "hideInOverview": [".topnav", ".header-card"],
@@ -264,7 +265,7 @@
     {"selector": ".kpi-grid", "label": "full 6-metric dataset breakdown"}
   ],
   "steps": [
-    "Read Section 1 (BLUF) for the core finding on why SPF+DKIM pass rates no longer separate phishing from benign mail.",
+    "Read Section 1 for the core finding on why SPF+DKIM pass rates no longer separate phishing from benign mail.",
     "Review Sections 2 and 3 to see how structural invariants hold up under adversarial evasion testing.",
     "Open the linked Project STRATA Interactive Workbench to test rules and inspect live clusters."
   ],
