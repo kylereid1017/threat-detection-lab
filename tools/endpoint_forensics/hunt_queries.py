@@ -80,7 +80,7 @@ HUNT_QUERY_PACK: tuple[ThreatHuntQuery, ...] = (
     ),
     ThreatHuntQuery(
         query_id="HUNT-VQL-WIN-002",
-        title="Velociraptor VQL: Parse Windows Prefetch & Amcache for RMM / Intrusion Tooling",
+        title="Velociraptor VQL: Parse Windows Prefetch for RMM / Intrusion Tooling",
         engine="velociraptor_vql",
         platform="windows",
         mitre_technique="T1219",

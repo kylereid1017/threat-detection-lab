@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Threat Detection Lab — Kyle Reid</title>
+<title>Threat Detection Lab · Kyle Reid</title>
 <!-- Link previews (Slack, LinkedIn, email, ATS notes). Meta tags are not fetched by
      the page itself, so they do not break the offline/self-contained guarantee. -->
 <meta name="description" content="Kyle Reid's threat detection lab: phishing, detection engineering and AI-agent security research, measured on public data, with the misses kept in.">
@@ -445,14 +445,14 @@
     <div class="archive-items">
       <div>
         <a href="docs/research/eg2-url-benchmark/gallery.html">Shared-Host Phishing Visual Gallery</a>
-        <span class="archive-sub">&mdash; Side-by-side screenshots showing what link scanners miss vs. what page readers see.</span>
+        <span class="archive-sub">&middot; Side-by-side screenshots showing what a link-only classifier sees vs. what page readers see.</span>
       </div>
       <div>
         <a href="docs/cables/CABLE-2026-STRAT-006.html">Executive Brief: The 2024&ndash;2025 Authentication Paradox (STRAT-006)</a>
-        <span class="archive-sub">&mdash; Concise summary of why most phishing in a 2024&ndash;25 public sample passed SPF/DKIM, and how structural fingerprinting groups it.</span>
+        <span class="archive-sub">&middot; Concise summary of why most phishing in a 2024&ndash;25 public sample passed SPF/DKIM, and how structural fingerprinting groups it.</span>
       </div>
       <div>
-        <span class="archive-sub" style="margin-left:0;">Archived provenance cables (retracted aggregate denominators &mdash; see errata):</span>
+        <span class="archive-sub" style="margin-left:0;">Archived provenance cables (retracted aggregate denominators; see errata):</span>
         <a href="docs/cables/CABLE-2026-STRAT-001.html">STRAT-001</a> &middot;
         <a href="docs/cables/CABLE-2026-STRAT-002.html">STRAT-002</a> &middot;
         <a href="docs/cables/CABLE-2026-STRAT-003.html">STRAT-003</a> &middot;
@@ -477,14 +477,14 @@
   "title": "Threat Detection Lab",
   "summary": "Self-contained interactive demos and empirical security research. Pick any project to try it live.",
   "steps": [
-    "Start with any of the three Featured Projects to test a live in-browser tool (config analyzer, runtime proxy, or phishing attribution).",
+    "Start with any of the three Featured Projects (phishing on trusted sites, phishing kit attribution, or detection rule durability).",
     "Inside every module, pages open in a clean Overview mode; use the top-bar Full Technical toggle whenever you want raw telemetry and deeper metrics.",
     "Click [? GUIDE] or any [?] badge on a control for quick plain-English explanations."
   ],
   "tips": [
-    {"selector": "a[href*='agent-capability-composition'] h2", "text": "Paste any AI assistant MCP config to spot hidden data-leak combinations across tools."},
-    {"selector": "a[href*='ghostwire-runtime-workbench'] h2", "text": "Replay live AI tool calls and watch runtime taint tracking block prompt-injected data theft."},
-    {"selector": "a[href*='strata-phaas-attribution'] h2", "text": "Explore how structural kit fingerprinting catches phishing campaigns that pass SPF and DKIM."}
+    {"selector": "a[href*='eg2-url-benchmark'] h2", "text": "Pre-registered evaluation of reading rendered web pages behind links on trusted hosts (22 PASS, 6 MISS)."},
+    {"selector": "a[href*='strata-phaas-attribution'] h2", "text": "Explore how structural kit fingerprinting catches phishing campaigns that pass SPF and DKIM."},
+    {"selector": "a[href*='docs/brittleness'] h2", "text": "Static durability scoring across all 3,144 public SigmaHQ rules, mapping hidden telemetry dependencies."}
   ]
 }
 </script>

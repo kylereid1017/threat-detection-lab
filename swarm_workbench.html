@@ -719,11 +719,11 @@ async function runKillChainCampaign(){
     if(detected){
       earned += LAYER_WEIGHTS[node.depth];
       setNodeState(id, "detected", `detected @ ${tOffset}s`);
-      log(`[t+${tOffset}s] ${node.label} (${node.tech}) — DETECTED by primary analytic`, "hit", id);
+      log(`[t+${tOffset}s] ${node.label} (${node.tech}): DETECTED by primary analytic`, "hit", id);
       if(!intercepted){ intercepted=true; interceptNode=node.label; interceptTech=node.tech; mttd=tOffset; }
     } else {
       setNodeState(id, "evaded", `evaded @ ${tOffset}s`);
-      log(`[t+${tOffset}s] ${node.label} (${node.tech}) — EVADED primary analytic`, "miss", id);
+      log(`[t+${tOffset}s] ${node.label} (${node.tech}): EVADED primary analytic`, "miss", id);
 
       const secId = currentCampaign.secondaryOf[id];
       if(secId){
@@ -737,7 +737,7 @@ async function runKillChainCampaign(){
 
         earned += LAYER_WEIGHTS[sec.depth] * SECONDARY_DISCOUNT;
         setNodeState(secId, "detected", `detected @ ${secOffset}s`);
-        log(`[t+${secOffset}s] ${sec.label} (${sec.tech}) — DETECTED by compensating correlation`, "hit", secId);
+        log(`[t+${secOffset}s] ${sec.label} (${sec.tech}): DETECTED by compensating correlation`, "hit", secId);
         if(!intercepted){ intercepted=true; interceptNode=sec.label; interceptTech=sec.tech; mttd=secOffset; }
 
         const rejoinTo = primaryOrder[i+1];
@@ -753,8 +753,8 @@ async function runKillChainCampaign(){
   updateMetrics(dod, mttd, intercepted, interceptNode, interceptTech);
 
   log(reachedObjective
-    ? `Walk complete [${currentCampaign.id}]. UNCONTAINED BREACH — objective reached without interception.`
-    : `Walk complete [${currentCampaign.id}]. CONTAINED — first intercepted at ${interceptNode} (${interceptTech}).`,
+    ? `Walk complete [${currentCampaign.id}]. UNCONTAINED BREACH: objective reached without interception.`
+    : `Walk complete [${currentCampaign.id}]. CONTAINED: first intercepted at ${interceptNode} (${interceptTech}).`,
     reachedObjective ? "miss" : "hit");
 
   runBtn.disabled = false; runBtn.style.opacity = 1;
@@ -938,7 +938,7 @@ pollEnduranceStatus();
   "intro": {
     "kicker": "Detection Engineering · Attack Simulation",
     "headline": "Where Do Detection Rules Break?",
-    "story": "Single detection rules are brittle — an attacker only has to rename a flag or proxy through another system binary to slip past the first check. This simulator lets you switch on real evasion tricks and watch how layered backup detections catch what the primary rule misses.",
+    "story": "Single detection rules are brittle: an attacker only has to rename a flag or proxy through another system binary to slip past the first check. This simulator lets you switch on real evasion tricks and watch how layered backup detections catch what the primary rule misses.",
     "takeaway": "Tests multi-stage containment across ClickFix, developer supply-chain theft, and cloud GPU cluster breakouts.",
     "tryIt": "Toggle one or more Adversary Evasion buttons below, then click RUN KILL CHAIN CAMPAIGN to watch the attack path reroute."
   },

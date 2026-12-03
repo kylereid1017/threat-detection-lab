@@ -16,7 +16,7 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GhostWire — Runtime MCP Provenance &amp; Dual-Lattice Workbench</title>
+<title>GhostWire &middot; Runtime MCP Session-Taint &amp; Policy Workbench</title>
 <link rel="stylesheet" href="../assets/lab-shell.css">
 <style>
   :root {
@@ -109,7 +109,7 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
 <body>
 <div class="wrap">
   <header>
-    <h1>GhostWire — Runtime MCP Provenance &amp; Dual-Lattice Taint Workbench</h1>
+    <h1>GhostWire &middot; Runtime MCP Session-Taint &amp; Policy Workbench</h1>
     <p class="subtitle">
       Live <code>stdio</code> JSON-RPC proxy implementing the <code>mcp.tool_call</code> telemetry RFC,
       Confidentiality + Integrity taint tracking, multi-encoding canary lineage, and spoofed-UA cloud
@@ -118,7 +118,7 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
     </p>
     <div id="kpi-row" class="kpi-row"></div>
     <div class="tabs">
-      <button class="tab-btn active" data-tab="wire">1. Wire &amp; Provenance Replay</button>
+      <button class="tab-btn active" data-tab="wire">1. Live Tool-Call &amp; Taint Replay</button>
       <button class="tab-btn" data-tab="bench">2. Pre-Registered Benchmark (n=2,108 + 336)</button>
       <button class="tab-btn" data-tab="gap">3. Spoofed-UA Evidence Gap (k=1 vs k&ge;5)</button>
       <button class="tab-btn" data-tab="wrap">4. Client-Side Config Wrapper</button>
@@ -127,7 +127,8 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
 
   <section id="view-wire" class="view active">
     <div class="card">
-      <h2>Interactive JSON-RPC &amp; Dual-Lattice Execution Replay</h2>
+      <h2>Interactive Tool-Call Replay (Data-Access &amp; Untrusted-Input Tracking)</h2>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 12px;">Tracks two states per session ("dual-lattice" in the benchmark table): whether private data was read (confidentiality) and whether untrusted external text entered the context (integrity), alongside where each tool call originated (session provenance).</p>
       <div class="step-controls">
         <label for="scenario-select">Scenario:</label>
         <select id="scenario-select" style="background:#070b12;color:#e5e7eb;border:1px solid #374151;border-radius:6px;padding:6px 10px;"></select>
@@ -525,7 +526,7 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
     "kicker": "Runtime Defense · Prompt Injection Proxy",
     "headline": "Blocking Prompt-Injection Data Theft at Runtime",
     "story": "Checking an AI configuration ahead of time can't stop an attacker who hides malicious instructions inside a webpage or email the assistant reads later. GhostWire sits transparently in front of AI tool servers, marks sessions as tainted whenever untrusted content enters, and blocks encoded secrets from leaking outward.",
-    "takeaway": "Benchmarked against 2,108 prompt-injection cases from the InjecAgent research benchmark and 336 real public configs — 5 of 6 pre-registered goals passed, with 1 documented miss.",
+    "takeaway": "Benchmarked against 2,108 prompt-injection cases from the InjecAgent research benchmark and 336 real public configs: 5 of 6 pre-registered goals passed, with 1 documented miss.",
     "tryIt": "Click Next Frame below to watch a prompt injection attempt to smuggle a Base64 secret out, or switch to Tab 4 to wrap your own config."
   },
   "hideInOverview": ["header h1", "header .subtitle"],
@@ -533,7 +534,7 @@ _WORKBENCH_HTML_TEMPLATE = """<!DOCTYPE html>
     {"selector": "#kpi-row", "label": "pre-registered benchmark KPI strip (n=2,108)"}
   ],
   "steps": [
-    "In Tab 1 (Wire & Provenance Replay), click Next Frame to watch taint propagate and block an encoded leak.",
+    "In Tab 1 (Live Tool-Call & Taint Replay), click Next Frame to watch taint propagate and block an encoded leak.",
     "Open Tabs 2 and 3 to inspect the pre-registered InjecAgent scorecard (including the documented miss) and cloud cadence attribution.",
     "Open Tab 4 (Client-Side Config Wrapper) to wrap your own mcpServers JSON locally."
   ],
